@@ -173,7 +173,14 @@ html{color-scheme:dark}
       <button class="btn" data-d="2">つよい</button>
     </div>
     <div class="row"><button class="btn start" id="startBtn">CPUと戦う</button></div>
-    <div class="row"><button class="btn" id="onlineBtn">友達とオンライン対戦</button></div>
+    <div class="row"><button class="btn" id="onlineBtn">友達とオンライン対戦</button><button class="btn" id="ruleBtn">ルール設定</button></div>
+    <div id="rulePanel" hidden>
+      <div class="row"><span class="lab">本数</span><button class="btn" data-r="win" data-v="1">1本</button><button class="btn on" data-r="win" data-v="2">2本先取</button><button class="btn" data-r="win" data-v="3">3本先取</button></div>
+      <div class="row"><span class="lab">時間</span><button class="btn" data-r="time" data-v="30">30秒</button><button class="btn on" data-r="time" data-v="60">60秒</button><button class="btn" data-r="time" data-v="90">90秒</button><button class="btn" data-r="time" data-v="0">なし</button></div>
+      <div class="row"><span class="lab">必殺ゲージ</span><button class="btn on" data-r="gm" data-v="1">ふつう</button><button class="btn" data-r="gm" data-v="1.8">溜まりやすい</button></div>
+      <div class="row"><span class="lab">ダメージ</span><button class="btn" data-r="dm" data-v="0.7">小</button><button class="btn on" data-r="dm" data-v="1">ふつう</button><button class="btn" data-r="dm" data-v="1.4">大</button></div>
+      <div class="tip">オンラインでは、部屋を作った人の設定が使われます。</div>
+    </div>
     <div id="onPanel" hidden>
       <div class="row"><button class="btn" id="hostBtn">部屋を作る</button><span class="lab" style="min-width:0">または</span><input id="codeIn" maxlength="4" placeholder="コード" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text"><button class="btn" id="joinBtn">入る</button></div>
       <div id="roomCode"></div>
@@ -213,6 +220,7 @@ let P=null,E=null,LOC=null,OPP=null,timeScale=1,hitstop=0,shake=0;
 /* ---------- online (P2P: host simulates, guest sends input and shows snapshots) ---------- */
 const CODE_CH='ABCDEFGHJKMNPQRSTVWXYZ23456789', PFX='sakurasen-v1-';
 const sel={me:'nagi',guest:'onimaru',stage:'sakura'};
+const rules={win:2,time:60,gm:1,dm:1};
 const net={role:'off',peer:null,conn:null,connected:false,q:[],rin:null,snap:null,pend:null,acc:0};
 const rd2=v=>Math.round(v*100)/100;
 function newRin(){ return {mx:0,mz:0,attack:false,launch:false,jump:false,dash:false,special:false,attackHeld:false}; }
@@ -282,7 +290,7 @@ function netTick(rdt){
   net.acc+=rdt;
   if(net.role==='host'){
     if(net.acc>=0.033){ net.acc=0;
-      const g={s:game.state,tm:rd2(game.time),rd:game.round,pw:game.pw,ew:game.ew,ts:rd2(timeScale),sg:curStage,cn:game.cine===P?1:(game.cine===E?2:0)};
+      const g={s:game.state,tm:rd2(game.time),rd:game.round,pw:game.pw,ew:game.ew,ts:rd2(timeScale),sg:curStage,rw:rules.win,rt:rules.time,cn:game.cine===P?1:(game.cine===E?2:0)};
       const m={t:'s',g:g,p:snapF(P),e:snapF(E),ev:net.q}; net.q=[];
       try{ net.conn.send(m); }catch(e){} }
   } else if(net.role==='guest'){
@@ -329,12 +337,13 @@ function applyF(f,d,dt){
 }
 function onGuestState(s){
   if(s==='intro'){ $('menu').hidden=true; $('result').hidden=true; $('hud').hidden=false; $('touch').hidden=false; $('pause').hidden=false; clearPressed(); setNames(); setWins(); }
-  else if(s==='mend'){ showResult((LOC===P)?game.pw>=2:game.ew>=2); }
+  else if(s==='mend'){ showResult((LOC===P)?game.pw>=rules.win:game.ew>=rules.win); }
 }
 function guestStep(dt){
   const s=net.snap;
   if(!s){ P.update(dt,blank(),E); E.update(dt,blank(),P); return; }
   const g=s.g, opw=game.pw, oew=game.ew;
+  if(g.rw)rules.win=g.rw; if(g.rt!==undefined)rules.time=g.rt;
   game.round=g.rd; game.pw=g.pw; game.ew=g.ew; game.time=g.tm; timeScale=g.ts;
   game.cine=g.cn===1?P:(g.cn===2?E:null); $('vig').style.opacity=game.cine?1:0;
   if(g.sg&&g.sg!==curStage)setStage(g.sg);
@@ -596,7 +605,7 @@ function musicTick(){
   if(!AC)return;
   const S=(STAGES[curStage]||STAGES.sakura).mus;
   const fighting=(game.state==='fight'||game.state==='intro'||game.state==='rend');
-  const hot=fighting&&((game.pw===1&&game.ew===1)||(LOC&&OPP&&(LOC.hp<30||OPP.hp<30)));
+  const hot=fighting&&((game.pw===rules.win-1&&game.ew===rules.win-1)||(LOC&&OPP&&(LOC.hp<30||OPP.hp<30)));
   const bpm=fighting?S.bpm*(hot?1.14:1):S.bpm*0.6, stepMs=60000/bpm/4;
   if(!muted&&!game.cine){
     const s=mStep%16, bar=Math.floor(mStep/16)%4;
@@ -827,7 +836,7 @@ class Fighter{
   takeHit(a,src){
     if(this.invuln>0||this.state==='ko'||game.state!=='fight')return null;
     const scale=Math.max(0.35,1-0.13*this.juggle); this.juggle++;
-    const dmg=a.dmg*scale*this.ch.def; this.hp=Math.max(0,this.hp-dmg);
+    const dmg=a.dmg*scale*this.ch.def*rules.dm; this.hp=Math.max(0,this.hp-dmg);
     const wasAir=!this.onGround;
     this.state='hit'; this.st=0; this.stun=a.stun||0.4; this.atk=null; this.buf=null; this.slammed=false;
     const dx=this.pos.x-src.pos.x,dz=this.pos.z-src.pos.z,d=Math.hypot(dx,dz)||1;
@@ -836,11 +845,11 @@ class Fighter{
     else if(a.launch){ this.vel.y=a.ky; this.onGround=false; this.pos.y=Math.max(this.pos.y,0.05); }
     else if(wasAir){ this.vel.y=Math.max(this.vel.y*0.3,a.ky||3); }
     else if(a.ky>0){ this.vel.y=a.ky; this.onGround=false; this.pos.y=0.05; }
-    this.flash=1; this.gauge=Math.min(100,this.gauge+dmg*1.2);
+    this.flash=1; this.gauge=Math.min(100,this.gauge+dmg*1.2*rules.gm);
     return {dmg:dmg};
   }
   onHitConfirm(a,foe,r){
-    this.gauge=Math.min(100,this.gauge+a.gain);
+    this.gauge=Math.min(100,this.gauge+a.gain*rules.gm);
     const cx=foe.pos.x,cy=foe.pos.y+1.2,cz=foe.pos.z;
     burst(cx,cy,cz,a.heavy?40:24,a.heavy?10:7,a.heavy?0xffd2e4:0xdff8ff,0.4);
     spawnSlash(cx,cy,cz,rand(0,6.28),rand(-1.2,1.2),a.heavy?1.4:1.0,0xffffff,0.15,false);
@@ -871,7 +880,7 @@ class Fighter{
     game.cine=this; $('vig').style.opacity=1; sfx('charge'); banner(this.ch.sp.name,'必殺');
   }
   spSlash(foe,dmg,fin){
-    foe.hp=Math.max(0,foe.hp-dmg); foe.flash=1;
+    foe.hp=Math.max(0,foe.hp-dmg*rules.dm); foe.flash=1;
     const cx=foe.pos.x,cy=foe.pos.y+1.2,cz=foe.pos.z;
     spawnSlash(cx,cy,cz,rand(0,6.28),rand(-1.5,1.5),fin?3.2:2.4,this.color,fin?0.4:0.28,Math.random()<0.3);
     spawnSlash(cx,cy,cz,rand(0,6.28),rand(-1.5,1.5),1.8,0xffffff,0.2,false);
@@ -1028,7 +1037,7 @@ function aiInput(me,foe,dt){
 
 /* ---------- HUD ---------- */
 const hudEls={hpP:$('hpP'),hpPd:$('hpPd'),hpE:$('hpE'),hpEd:$('hpEd'),gP:$('gP'),gE:$('gE'),gaugeP:$('gaugeP'),timer:$('timer'),rnd:$('rnd'),ready:$('ready'),bSp:$('bSp'),combo:$('combo'),comboN:$('comboN'),comboD:$('comboD')};
-function dotsHtml(n){ return '<span class="dot'+(n>=1?' on':'')+'"></span><span class="dot'+(n>=2?' on':'')+'"></span>'; }
+function dotsHtml(n){ let h=''; for(let i=1;i<=rules.win;i++)h+='<span class="dot'+(n>=i?' on':'')+'"></span>'; return h; }
 let lastCombo=0;
 function updateHud(){
   const L=LOC,R=OPP,lp=L.hp+'%',rp=R.hp+'%';
@@ -1037,7 +1046,7 @@ function updateHud(){
   hudEls.gaugeP.classList.toggle('full',L.gauge>=100);
   const rd=L.gauge>=100&&game.state==='fight';
   hudEls.ready.classList.toggle('on',rd); hudEls.bSp.classList.toggle('ready',rd);
-  hudEls.timer.textContent=Math.max(0,Math.ceil(game.time));
+  hudEls.timer.textContent=(rules.time>0)?Math.max(0,Math.ceil(game.time)):'∞';
   hudEls.rnd.textContent='ROUND '+game.round;
   const showC=L.combo>=2; hudEls.combo.classList.toggle('on',showC);
   if(showC){ hudEls.comboN.textContent=L.combo; hudEls.comboD.textContent=Math.round(L.comboDmg)+' ダメージ';
@@ -1067,9 +1076,9 @@ function startMatch(){
 }
 function startRound(){
   P.reset(0,-5,0); E.reset(0,5,Math.PI); P.gauge*=0.5; E.gauge*=0.5;
-  E.ai.t=1.1; E.ai.act=null; E.ai.canAir=false; game.state='intro'; game.t=0; game.introStage=0; game.time=60; game.combo=0; game.comboT=0; game.comboDmg=0; game.cine=null; timeScale=1;
+  E.ai.t=1.1; E.ai.act=null; E.ai.canAir=false; game.state='intro'; game.t=0; game.introStage=0; game.time=rules.time||999; game.combo=0; game.comboT=0; game.comboDmg=0; game.cine=null; timeScale=1;
   camDir.x=0; camDir.z=1; clearPressed(); if(net.rin)net.rin=newRin();
-  banner((game.pw===1&&game.ew===1)?'最終ラウンド':'ROUND '+game.round,'構えよ');
+  banner((game.pw===rules.win-1&&game.ew===rules.win-1&&rules.win>1)?'最終ラウンド':'ROUND '+game.round,'構えよ');
   updateHud();
 }
 function endRound(timeout){
@@ -1151,13 +1160,13 @@ function frame(now){
         if(game.introStage===0&&game.t>1.5){ game.introStage=1; banner('開始','FIGHT'); }
         if(game.t>2.1){ game.state='fight'; game.t=0; }
       } else if(fighting){
-        if(!game.cine)game.time-=dt;
+        if(!game.cine&&rules.time>0)game.time-=dt;
         for(const f of [P,E]){ if(f.comboT>0){ f.comboT-=dt; if(f.comboT<=0){ f.combo=0; f.comboDmg=0; } } }
         if((P.hp<=0||E.hp<=0)&&P.state!=='special'&&E.state!=='special')endRound(false);
         else if(game.time<=0)endRound(true);
       } else if(game.state==='rend'){
         if(game.t>0.9&&timeScale<1)timeScale=Math.min(1,timeScale+rdt*1.2);
-        if(game.t>3.0){ timeScale=1; if(game.pw>=2||game.ew>=2)showResult(game.pw>=2); else { game.round++; startRound(); } }
+        if(game.t>3.0){ timeScale=1; if(game.pw>=rules.win||game.ew>=rules.win)showResult(game.pw>=rules.win); else { game.round++; startRound(); } }
       }
       if(!$('hud').hidden)updateHud();
     }
@@ -1179,6 +1188,9 @@ function selectChar(k){
 }
 document.querySelectorAll('[data-ch]').forEach(b=>b.addEventListener('click',()=>{ audioInit(); sfx('ui'); selectChar(b.getAttribute('data-ch')); }));
 $('chNote').textContent=CH[sel.me].name+'：'+CH[sel.me].note;
+$('ruleBtn').addEventListener('click',()=>{ audioInit(); sfx('ui'); const p=$('rulePanel'); p.hidden=!p.hidden; });
+document.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{ audioInit(); sfx('ui'); const k=b.getAttribute('data-r'); rules[k]=parseFloat(b.getAttribute('data-v'));
+  document.querySelectorAll('[data-r]').forEach(x=>{ if(x.getAttribute('data-r')===k)x.classList.toggle('on',x===b); }); }));
 document.querySelectorAll('[data-st]').forEach(b=>b.addEventListener('click',()=>{ audioInit(); sfx('ui'); const k=b.getAttribute('data-st'); sel.stage=k;
   document.querySelectorAll('[data-st]').forEach(x=>x.classList.toggle('on',x===b)); if(k!=='rand'&&game.state==='menu')setStage(k); }));
 $('startBtn').addEventListener('click',()=>{ netReset(); setOnMsg(''); $('roomCode').textContent=''; startMatch(); });
