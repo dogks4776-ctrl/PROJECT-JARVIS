@@ -1,3 +1,8 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>桜閃</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
 <style>
@@ -94,8 +99,12 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--moon);overflow:
 #pause{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:86px;width:40px;height:40px;border-radius:50%;border:1.5px solid #f2ecd688;background:#0a0f2488;color:var(--moon);font-size:16px;cursor:pointer;z-index:20;pointer-events:auto}
 @media (max-width:620px){.nm{font-size:16px}.nm small{display:none}#timer{font-size:28px}.bars{gap:8px}}
 @media (prefers-reduced-motion:reduce){#banner.show{animation-duration:.01s}}
+[hidden]{display:none!important}
+html{color-scheme:dark}
 </style>
 
+</head>
+<body>
 <div id="stage">
   <div id="loading">読み込み中…</div>
   <div id="hud" hidden>
@@ -1039,3 +1048,5 @@ $('loading').style.display='none';
 requestAnimationFrame(frame);
 })();
 </script>
+</body>
+</html>
