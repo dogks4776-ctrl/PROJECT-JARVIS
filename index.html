@@ -538,7 +538,7 @@ function fbSession(){
   const uid=fb.user.uid;
   fb.adminAcct=(fb.user.email===ADMIN_EMAIL); fb.admin=false; fb.banMsg=''; fb.dn=''; $('admTile').hidden=!fb.adminAcct;
   if(fb.adminAcct){
-    try{ fb.db.ref('presence').on('value',sn=>{ fb.pres=sn.val()||{}; fb.cnt=Object.keys(fb.pres).length; }); fb.db.ref('admins/'+uid).once('value',sn=>{ fb.admin=(sn.val()===true); admRender(); }); }catch(e){}
+    try{ fb.db.ref('presence').on('value',sn=>{ fb.pres=sn.val()||{}; fb.cnt=Object.keys(fb.pres).length; }); fb.admErr=''; fb.db.ref('admins/'+uid).once('value',sn=>{ const v=sn.val(); fb.admin=(v===true||v==='true'); fb.admSeen=(v===null?'なし':String(v)); admRender(); },e=>{ fb.admErr=(e&&e.code)||'error'; admRender(); }); }catch(e){}
     return;
   }
   try{ fb.db.ref('banned/'+uid).once('value',sn=>{ if(sn.val()===true){ fb.banMsg='このアカウントは利用停止中です。'; try{ fbUnpublish(); }catch(e){} fb.auth.signOut(); } }); fb.db.ref('users/'+uid+'/dn').once('value',sn=>{ const v=sn.val(); if(typeof v==='string')fb.dn=v; renderAcct(); }); }catch(e){}
@@ -624,7 +624,7 @@ function admConfirm(b,t,fn){ if(b.getAttribute('data-c')==='1'){ fn(); return; }
 function admRender(){
   const su=$('admSetup'), bd=$('admBody'); if(!su)return;
   if(!fb.adminAcct){ su.hidden=true; bd.hidden=true; return; }
-  if(!fb.admin){ su.hidden=false; bd.hidden=true; su.textContent='管理者の登録がまだです。Firebase の「Realtime Database → データ」で、「admins」の下に、次のIDを名前にして、値を true にして追加してください。登録したら、ログインし直します。 ID：'+fb.user.uid; return; }
+  if(!fb.admin){ su.hidden=false; bd.hidden=true; su.textContent=(fb.admErr?'【読み取りエラー：'+fb.admErr+'】Firebase の「ルール」に、admins の読み取りを許可する部分が入っていません。最新のルールを全部貼って「公開」を押してください。　':'管理者の登録がまだ見つかりません（admins/このID の値：'+(fb.admSeen||'不明')+'）。Firebase の「データ」で、admins の下に、次のIDを名前にして、値を true にして追加してください。　')+'このアカウントのID：'+fb.user.uid; return; }
   su.hidden=true; bd.hidden=false;
 }
 function admLoad(){
