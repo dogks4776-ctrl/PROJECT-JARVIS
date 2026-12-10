@@ -361,7 +361,7 @@ function updateLobby(){
 }
 
 /* ---------- accounts & public rooms (Firebase) ---------- */
-const FB_CONFIG=null; /* ← ここにFirebaseの設定（apiKey 等）を入れると、ログインと部屋一覧が使えます */
+const FB_CONFIG={apiKey:"AIzaSyC71qhpt6Hzd0CUueasxpnDpAI_l2T4neQ",authDomain:"sakurasen.firebaseapp.com",databaseURL:"https://sakurasen-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"sakurasen",storageBucket:"sakurasen.firebasestorage.app",messagingSenderId:"679241306780",appId:"1:679241306780:web:32a97c02a6b46a65e25359"}; /* ← ここにFirebaseの設定（apiKey 等）を入れると、ログインと部屋一覧が使えます */
 const fb={ok:false,loading:false,failed:false,user:null,db:null,auth:null,pub:false,offset:0,room:null,hb:0,watching:false,rooms:{}};
 const FB_VER='10.12.2', MODEJP={duel:'サシ',br:'乱戦',team:'チーム戦',coop:'協力'};
 function fbInit(cb){
