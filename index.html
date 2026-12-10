@@ -313,6 +313,10 @@ html{color-scheme:dark}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
 <script>
+window.addEventListener('error',function(e){ try{ var g=document.getElementById('gate'),m=document.getElementById('gMsg'); if(m&&g&&!g.hidden)m.textContent='エラー：'+(e.message||'不明')+'（'+(e.lineno||0)+'行）'; }catch(_){} });
+window.addEventListener('unhandledrejection',function(e){ try{ var m=document.getElementById('gMsg'); if(m)m.textContent='エラー：'+((e.reason&&(e.reason.code||e.reason.message))||'不明'); }catch(_){} });
+</script>
+<script>
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
@@ -2281,8 +2285,8 @@ $('menuBtn').addEventListener('click',()=>{ audioInit(); sfx('ui'); leaveOnline(
 $('pause').addEventListener('click',()=>{ sfx('ui'); leaveOnline(); });
 $('loginBtn').addEventListener('click',()=>{ audioInit(); sfx('ui'); if(fb.ok)fbAuth(false); });
 $('signupBtn').addEventListener('click',()=>{ audioInit(); sfx('ui'); if(fb.ok)fbAuth(true); });
-$('gLogin').addEventListener('click',()=>{ audioInit(); sfx('ui'); if(fb.ok)fbAuth(false,true); });
-$('gSignup').addEventListener('click',()=>{ audioInit(); sfx('ui'); if(fb.ok)fbAuth(true,true); });
+$('gLogin').addEventListener('click',()=>{ try{ audioInit(); sfx('ui'); }catch(e){} if(!fb.ok){ $('gMsg').textContent='まだ準備中です。少し待ってください。'; return; } try{ fbAuth(false,true); }catch(e){ $('gMsg').textContent='エラー：'+e.message; } });
+$('gSignup').addEventListener('click',()=>{ try{ audioInit(); sfx('ui'); }catch(e){} if(!fb.ok){ $('gMsg').textContent='まだ準備中です。少し待ってください。'; return; } try{ fbAuth(true,true); }catch(e){ $('gMsg').textContent='エラー：'+e.message; } });
 $('gPass').addEventListener('keydown',e=>{ if(e.key==='Enter'){ if(fb.ok)fbAuth(false,true); } });
 $('gSkip').addEventListener('click',()=>{ sfx('ui'); gateSkip=true; gateSync(); });
 $('logoutBtn').addEventListener('click',()=>{ sfx('ui'); if(fb.ok){ fbUnpublish(); fb.auth.signOut(); fbWatch(); renderRooms(); } });
