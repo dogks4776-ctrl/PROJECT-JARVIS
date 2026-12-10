@@ -81,7 +81,7 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--moon);overflow:
 .soon{font-size:12px;letter-spacing:.12em;opacity:.7;border-left:3px solid var(--gold);padding-left:10px;max-width:32em}
 #roomList{display:flex;flex-direction:column;gap:6px;max-width:640px}
 .rm{display:flex;align-items:center;gap:10px;padding:7px 10px;border:1px solid #f2ecd655;border-radius:3px;background:#ffffff0c;font-size:13px}.rm .rt{flex:1;min-width:0}.rm b{color:var(--sakura)}
-.osec{margin:10px 0;padding:10px 12px;border:1px solid #f2ecd633;border-radius:4px;background:#ffffff08}.oh{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--sakura);margin-bottom:6px}.osec .row{margin:6px 0}
+.osec{margin:8px 0;padding:12px 14px;border:1.5px solid #f2ecd655;border-radius:6px;background:#ffffff0a;max-width:34em}.oh{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;letter-spacing:.1em;color:var(--moon);margin-bottom:8px}.oh i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--sakura);color:#2a0a18;font-size:15px}.osec .row{margin:8px 0}.osec .tip{margin:6px 0}.btn.sm{font-size:16px;padding:10px 28px;letter-spacing:.2em}
 .tin{font:inherit;font-size:15px;width:9em;padding:8px 8px;color:var(--moon);background:#ffffff12;border:1.5px solid #f2ecd688;border-radius:3px;-webkit-user-select:text;user-select:text}
 #codeIn{font:inherit;font-weight:800;font-size:20px;width:5.4em;text-align:center;letter-spacing:.3em;text-transform:uppercase;padding:9px 6px;color:var(--moon);background:#ffffff12;border:1.5px solid #f2ecd688;border-radius:3px;-webkit-user-select:text;user-select:text}
 #roomCode{font-family:var(--serif);font-weight:800;font-size:54px;letter-spacing:.3em;color:var(--sakura);line-height:1}
@@ -231,19 +231,23 @@ html{color-scheme:dark}
       <div class="tip">オンラインでは、部屋を作った人の設定が使われます。</div>
     </div>
     <div id="onPanel" hidden>
-      <div class="osec"><div class="oh">友達と遊ぶ</div>
+      <div class="osec"><div class="oh"><i>1</i>部屋を作って、友達を呼ぶ</div>
         <div class="row"><button class="btn start" id="hostBtn">部屋を作る</button></div>
-        <div class="row"><input id="codeIn" maxlength="4" placeholder="友達のコード" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text"><button class="btn" id="joinBtn">コードで入る</button></div>
         <div id="roomCode"></div>
         <div id="onMsg" class="tip"></div>
         <div id="lobby" hidden><div id="lobbyList" class="tip"></div><button class="btn start" id="brGo" disabled>このメンバーで開始</button></div>
+        <div class="row"><button class="btn" id="pubBtn" hidden>部屋を公開：OFF</button></div>
+        <div class="tip" id="pubTip">公開をONにして部屋を作ると、ログイン中の人の「開いている部屋」に出ます。</div>
       </div>
-      <div class="osec"><div class="oh">みんなの部屋（ログインして使う）</div>
+      <div class="osec"><div class="oh"><i>2</i>友達のコードで入る</div>
+        <div class="row"><input id="codeIn" maxlength="4" placeholder="コード" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text"><button class="btn start sm" id="joinBtn">入る</button></div>
+      </div>
+      <div class="osec"><div class="oh"><i>3</i>開いている部屋から入る</div>
         <div id="acct" class="tip"></div>
-        <div id="acctForm" hidden><div class="row"><input class="tin" id="uName" maxlength="10" placeholder="ユーザー名" autocomplete="username" autocapitalize="off"><input class="tin" id="uPass" type="password" maxlength="40" placeholder="パスワード" autocomplete="current-password"></div><div class="row"><button class="btn" id="loginBtn">ログイン</button><button class="btn" id="signupBtn">はじめて：新規登録</button></div></div>
-        <div id="acctOn" hidden><div class="row"><span id="acctName"></span><button class="btn" id="logoutBtn">ログアウト</button></div><div class="row"><button class="btn" id="pubBtn">部屋を公開：OFF</button></div><div class="tip" id="pubTip">ONにして「部屋を作る」と、他の人の部屋一覧に出ます。</div></div>
-        <div class="row"><button class="btn" id="listBtn">開いている部屋を見る</button></div>
+        <div id="acctForm" hidden><div class="tip">ユーザー名とパスワードを決めて「はじめて」を押します。2回目からは「ログイン」を押します。</div><div class="row"><input class="tin" id="uName" maxlength="10" placeholder="ユーザー名" autocomplete="username" autocapitalize="off"><input class="tin" id="uPass" type="password" maxlength="40" placeholder="パスワード" autocomplete="current-password"></div><div class="row"><button class="btn start sm" id="loginBtn">ログイン</button><button class="btn" id="signupBtn">はじめて（新規登録）</button></div></div>
+        <div id="acctOn" hidden><div class="row"><span id="acctName"></span><button class="btn sm" id="logoutBtn">ログアウト</button></div></div>
         <div id="roomList"></div>
+        <button id="listBtn" hidden></button>
       </div>
     </div>
     <div class="help pc">移動 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>／矢印　攻撃 <kbd>J</kbd>　打ち上げ <kbd>K</kbd><br>ジャンプ <kbd>Space</kbd>　ダッシュ <kbd>L</kbd>　必殺 <kbd>E</kbd>（ゲージ満タン）<br>マウス：左クリック＝攻撃　右クリック＝打ち上げ</div>
@@ -403,12 +407,12 @@ function fbAuth(signup){
 function fbName(){ return (fb.user&&fb.user.displayName)||'名無し'; }
 function renderAcct(){
   const a=$('acct'),f=$('acctForm'),o=$('acctOn'); if(!a)return;
-  if(!FB_CONFIG){ a.textContent='ユーザー名でのログインと部屋一覧は、準備中です。いまはコードで友達とつながれます。'; f.hidden=true; o.hidden=true; $('listBtn').hidden=true; return; }
-  $('listBtn').hidden=!(fb.ok&&fb.user);
+  if(!FB_CONFIG){ a.textContent='ユーザー名でのログインと部屋一覧は、準備中です。いまはコードで友達とつながれます。'; f.hidden=true; o.hidden=true; $('pubBtn').hidden=true; $('pubTip').hidden=true; return; }
+  $('pubBtn').hidden=!(fb.ok&&fb.user); $('pubTip').textContent=(fb.ok&&fb.user)?'ONにして部屋を作ると、他の人の「開いている部屋」に出ます。OFFなら、コードを教えた友達だけが入れます。':'みんなに公開したいときは、下の3でログインしてください。';
   if(fb.failed){ a.textContent='ログイン機能を読み込めませんでした。通信を確認して再読み込みしてください。'; f.hidden=true; o.hidden=true; return; }
   if(!fb.ok){ a.textContent='読み込み中…'; f.hidden=true; o.hidden=true; return; }
-  if(fb.user){ a.textContent=''; f.hidden=true; o.hidden=false; $('acctName').textContent='ログイン中：'+fbName(); $('pubBtn').textContent=fb.pub?'部屋を公開：ON':'部屋を公開：OFF'; $('pubBtn').classList.toggle('on',fb.pub); }
-  else { if(!/…|中/.test(a.textContent)||a.textContent==='読み込み中…')a.textContent='ログインすると、開いている部屋を見て入れます。自分の部屋も公開できます。'; f.hidden=false; o.hidden=true; }
+  if(fb.user){ a.textContent=''; f.hidden=true; o.hidden=false; $('acctName').textContent='ログイン中：'+fbName(); $('pubBtn').textContent=fb.pub?'部屋を公開：ON（一覧に出る）':'部屋を公開：OFF（友達だけ）'; $('pubBtn').classList.toggle('on',fb.pub); }
+  else { if(!/…|中/.test(a.textContent)||a.textContent==='読み込み中…')a.textContent='ログインすると、いま開いている部屋が一覧で出て、ボタンひとつで入れます。'; f.hidden=false; o.hidden=true; }
 }
 function fbRoomData(){
   const code=$('roomCode').textContent, mk=net.coop?'coop':(net.team?'team':net.mode);
@@ -432,12 +436,12 @@ function fbWatch(){
   if(want&&!fb.watching){ fb.watching=true; fb.db.ref('rooms').on('value',sn=>{ fb.rooms=sn.val()||{}; renderRooms(); },()=>{ fb.watching=false; $('roomList').textContent='一覧を読めませんでした（ログインしているか確認してください）。'; }); }
   else if(!want&&fb.watching){ fb.watching=false; try{ fb.db.ref('rooms').off(); }catch(e){} }
 }
-let listOpen=false;
+let listOpen=true;
 function renderRooms(){
   const box=$('roomList'); if(!box)return; box.textContent='';
   if(!listOpen)return;
   const now=Date.now()+fb.offset, ks=Object.keys(fb.rooms).filter(k=>fb.rooms[k]&&now-(fb.rooms[k].t||0)<75000);
-  if(!ks.length){ box.textContent='いま公開されている部屋はありません。'; return; }
+  if(!ks.length){ box.textContent='いま開いている部屋はありません。（友達が「公開：ON」で部屋を作ると、ここに出ます）'; return; }
   for(const k of ks){ const r=fb.rooms[k], d=document.createElement('div'); d.className='rm';
     const st=(STAGES[r.st]&&STAGES[r.st].name)||'', ch=(CH[r.hc]&&CH[r.hc].name)||'';
     const full=(r.c>=r.n), live=!!r.p, can=!full&&(!live||r.m!=='duel');
@@ -2137,10 +2141,10 @@ $('startBtn').addEventListener('click',()=>{ netReset(); setOnMsg(''); $('roomCo
 $('againBtn').addEventListener('click',()=>{ if(net.role==='guest'){ audioInit(); try{ net.conn.send({t:'again'}); }catch(e){} $('resS').textContent='ホストの再開を待っています…'; } else startMatch(); });
 $('menuBtn').addEventListener('click',()=>{ audioInit(); sfx('ui'); leaveOnline(); });
 $('pause').addEventListener('click',()=>{ sfx('ui'); leaveOnline(); });
-$('onlineBtn').addEventListener('click',()=>{ audioInit(); sfx('ui'); const p=$('onPanel'); p.hidden=!p.hidden; if(!p.hidden){ renderAcct(); fbInit(); } else { listOpen=false; fbWatch(); } });
+$('onlineBtn').addEventListener('click',()=>{ audioInit(); sfx('ui'); const p=$('onPanel'); p.hidden=!p.hidden; if(!p.hidden){ renderAcct(); fbInit(); fbWatch(); } else { fbWatch(); } });
 $('loginBtn').addEventListener('click',()=>{ audioInit(); sfx('ui'); if(fb.ok)fbAuth(false); });
 $('signupBtn').addEventListener('click',()=>{ audioInit(); sfx('ui'); if(fb.ok)fbAuth(true); });
-$('logoutBtn').addEventListener('click',()=>{ sfx('ui'); if(fb.ok){ fbUnpublish(); fb.auth.signOut(); listOpen=false; fbWatch(); renderRooms(); } });
+$('logoutBtn').addEventListener('click',()=>{ sfx('ui'); if(fb.ok){ fbUnpublish(); fb.auth.signOut(); fbWatch(); renderRooms(); } });
 $('pubBtn').addEventListener('click',()=>{ sfx('ui'); fb.pub=!fb.pub; renderAcct(); if(!fb.pub)fbUnpublish(); else if(net.role==='host'&&$('roomCode').textContent)fbPublish($('roomCode').textContent); });
 $('listBtn').addEventListener('click',()=>{ audioInit(); sfx('ui'); fbInit(()=>{ listOpen=!listOpen; if(listOpen&&!fb.user)$('acct').textContent='部屋の一覧を見るには、ログインしてください。'; fbWatch(); renderRooms(); }); });
 $('hostBtn').addEventListener('click',()=>{ audioInit(); hostRoom(); });
