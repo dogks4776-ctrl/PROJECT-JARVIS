@@ -101,6 +101,11 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--moon);overflow:
 @media (max-width:760px){#mm{width:96px;height:96px}}
 @media (pointer:coarse){.pc{display:none}}
 @media (pointer:fine){.tc{display:none}#touch{display:none!important}}
+#rec{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#0a0f24e6;z-index:30;overflow:auto;padding:16px}
+.rbox{width:min(520px,100%);max-height:100%;overflow:auto;background:#0e1430;border:1.5px solid #f2ecd688;border-radius:4px;padding:16px 18px}
+.rbox h3{margin:0 0 8px;font-family:var(--serif);letter-spacing:.3em;text-align:center}
+.rrow{position:relative;font-size:14px;padding:5px 6px;border-bottom:1px solid #ffffff14;overflow:hidden}.rrow b{display:inline-block;min-width:5.4em;color:var(--sakura)}
+.rrow i{position:absolute;left:0;bottom:0;height:3px;background:#5be7ff99}.rh{margin:10px 0 2px;font-size:12px;letter-spacing:.3em;opacity:.7}
 #result{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#0a0f24c8;text-align:center}
 #result h2{margin:0;font-family:var(--serif);font-weight:800;font-size:clamp(60px,15vw,130px);letter-spacing:.16em;text-shadow:0 0 34px #ff9fc299}
 #result p{margin:0;letter-spacing:.3em;font-size:14px;opacity:.85}
@@ -167,6 +172,7 @@ html{color-scheme:dark}
   </div>
   <button id="pause" hidden aria-label="メニューに戻る">Ⅱ</button>
   <button id="mute" aria-label="音の切り替え">♪</button>
+  <div id="rec" hidden><div class="rbox"><h3>戦績</h3><div id="recBody"></div><div class="row" style="justify-content:center;margin-top:10px"><button class="btn" id="recClose">閉じる</button><button class="btn" id="recReset">戦績を消す</button></div></div></div>
   <div id="menu" hidden>
     <h1>桜閃</h1>
     <div class="sub">SAKURASEN ／ 剣戟バトル</div>
@@ -210,8 +216,9 @@ html{color-scheme:dark}
       <button class="btn on" data-d="1">ふつう</button>
       <button class="btn" data-d="2">つよい</button>
     </div>
+    <div class="row"><span class="lab">今日のルール</span><button class="btn" id="dailyBtn">OFF</button><span class="tip" id="dailyNote" style="margin:0"></span></div>
     <div class="row"><button class="btn start" id="startBtn">CPUと戦う</button></div>
-    <div class="row"><button class="btn" id="onlineBtn">友達とオンライン対戦</button><button class="btn" id="ruleBtn">ルール設定</button></div>
+    <div class="row"><button class="btn" id="onlineBtn">友達とオンライン対戦</button><button class="btn" id="ruleBtn">ルール設定</button><button class="btn" id="recBtn">戦績</button></div>
     <div id="rulePanel" hidden>
       <div class="row"><span class="lab">本数</span><button class="btn" data-r="win" data-v="1">1本</button><button class="btn on" data-r="win" data-v="2">2本先取</button><button class="btn" data-r="win" data-v="3">3本先取</button></div>
       <div class="row"><span class="lab">時間</span><button class="btn" data-r="time" data-v="30">30秒</button><button class="btn on" data-r="time" data-v="60">60秒</button><button class="btn" data-r="time" data-v="90">90秒</button><button class="btn" data-r="time" data-v="0">なし</button></div>
@@ -253,7 +260,7 @@ const damp=(r,dt)=>1-Math.exp(-r*dt);
 const ease=x=>x*x*(3-2*x);
 function angDiff(a,b){let d=b-a;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return d;}
 
-let ARENA_R=12.5; const GRAV=32; let SOL=[],HAZ=[];
+let ARENA_R=12.5; let GRAV=32; let SOL=[],HAZ=[];
 const game={mode:'duel',winner:null,state:'menu',round:1,pw:0,ew:0,time:60,t:0,diff:1,combo:0,comboT:0,comboDmg:0,cine:null,introStage:0};
 let P=null,E=null,LOC=null,OPP=null,VF=null,FS=[],AF=[],timeScale=1,hitstop=0,shake=0;
 
@@ -261,6 +268,40 @@ let P=null,E=null,LOC=null,OPP=null,VF=null,FS=[],AF=[],timeScale=1,hitstop=0,sh
 const CODE_CH='ABCDEFGHJKMNPQRSTVWXYZ23456789', PFX='sakurasen-v1-';
 const sel={me:'nagi',guest:'onimaru',stage:'plain',mode:'duel',count:4,team:false,coop:false};
 const rules={win:2,time:60,gm:1,dm:1};
+const RX={dm:1,gm:1,spd:1,grav:1};
+const DAILY=[
+  {n:'月面の日',d:'重力が弱く、高く長く跳べる',grav:0.55},
+  {n:'疾風の日',d:'みんなの移動速度が1.3倍',spd:1.3},
+  {n:'一撃必殺の日',d:'ダメージが2.2倍。一瞬で決まる',dm:2.2},
+  {n:'必殺連発の日',d:'必殺ゲージが3倍の速さで溜まる',gm:3},
+  {n:'重戦車の日',d:'ダメージが0.6倍。長い持久戦',dm:0.6},
+  {n:'超重力の日',d:'重力が強く、ジャンプが低い',grav:1.6},
+  {n:'全部盛りの日',d:'低重力・高速・ゲージ2倍・ダメージ1.4倍',grav:0.7,spd:1.15,gm:2,dm:1.4}];
+function todayRule(){ return new Date().getDay(); }
+let REC=null;
+function recLoad(){ if(REC)return REC; let r=null; try{ r=JSON.parse(localStorage.getItem('sakurasen_rec')||'null'); }catch(e){} if(!r||!r.modes)r={w:0,l:0,streak:0,best:0,modes:{},chars:{},coop:0}; REC=r; return r; }
+function recSave(){ try{ localStorage.setItem('sakurasen_rec',JSON.stringify(REC)); }catch(e){} }
+function recAdd(won){
+  const r=recLoad(), mk=game.coop?'coop':(game.team?'team':(game.mode==='br'?'br':'duel')), ck=LOC.ch.key;
+  r.w+=won?1:0; r.l+=won?0:1; r.streak=won?(r.streak+1):0; r.best=Math.max(r.best,r.streak);
+  const m=r.modes[mk]||(r.modes[mk]=[0,0]); m[won?0:1]++;
+  const c=r.chars[ck]||(r.chars[ck]=[0,0]); c[won?0:1]++;
+  if(game.coop)r.coop=Math.max(r.coop||0,won?game.waveMax:game.wave-1);
+  recSave(); return r;
+}
+function recRender(){
+  const r=recLoad(), pc=(a)=>(a[0]+a[1])?Math.round(a[0]/(a[0]+a[1])*100)+'%':'-';
+  const MN={duel:'サシ',br:'乱戦',team:'チーム戦',coop:'協力戦'};
+  let h='<div class="rrow"><b>通算</b>'+(r.w+r.l)+'戦 '+r.w+'勝 '+r.l+'敗（勝率 '+pc([r.w,r.l])+'）</div>';
+  h+='<div class="rrow"><b>連勝</b>いま '+r.streak+' ／ 最高 '+r.best+'　<b>協力戦</b>最高 WAVE '+(r.coop||0)+'</div><div class="rh">モード別</div>';
+  for(const k of ['duel','br','team','coop']){ const a=r.modes[k]||[0,0]; h+='<div class="rrow"><b>'+MN[k]+'</b>'+a[0]+'勝 '+a[1]+'敗（'+pc(a)+'）</div>'; }
+  h+='<div class="rh">キャラ別</div>';
+  const ks=Object.keys(r.chars).sort((a,b)=>(r.chars[b][0]+r.chars[b][1])-(r.chars[a][0]+r.chars[a][1]));
+  if(!ks.length)h+='<div class="rrow">まだ記録がありません</div>';
+  for(const k of ks){ const a=r.chars[k]; if(!CH[k])continue; h+='<div class="rrow"><b>'+CH[k].name+'</b>'+a[0]+'勝 '+a[1]+'敗（'+pc(a)+'）<i style="width:'+Math.round(a[0]/(a[0]+a[1])*100)+'%"></i></div>'; }
+  $('recBody').innerHTML=h;
+}
+
 const net={role:'off',peer:null,conn:null,connected:false,q:[],peers:[],mode:'duel',team:false,coop:false,count:2,slot:1,snap:null,pend:null,acc:0};
 const rd2=v=>Math.round(v*100)/100;
 
@@ -1156,7 +1197,7 @@ function hazardTick(dt){
   if(!HAZ.length||game.state!=='fight')return;
   for(const f of AF){
     if(f.dead||f.state==='ko'||f.frozen||f.state==='special'||!f.onGround||f.gy>0.25)continue;
-    for(const h of HAZ){ if(Math.hypot(f.pos.x-h.x,f.pos.z-h.z)<h.r){ f.hp=Math.max(0,f.hp-h.dps*rules.dm*dt); f.flash=Math.max(f.flash,0.5); if(Math.random()<dt*16)burst(f.pos.x,0.4,f.pos.z,3,3,0xff7a30,0.9); } }
+    for(const h of HAZ){ if(Math.hypot(f.pos.x-h.x,f.pos.z-h.z)<h.r){ f.hp=Math.max(0,f.hp-h.dps*(rules.dm*RX.dm)*dt); f.flash=Math.max(f.flash,0.5); if(Math.random()<dt*16)burst(f.pos.x,0.4,f.pos.z,3,3,0xff7a30,0.9); } }
   }
 }
 
@@ -1374,7 +1415,7 @@ class Fighter{
   }
   stateIdle(dt,inp,foe,nx,nz,faceFoe){
     this.yaw+=angDiff(this.yaw,faceFoe)*damp(16,dt);
-    const sp=(this.onGround?7.2:6.2)*this.speedMul*this.ch.spd*(this.zone==='water'?0.6:1);
+    const sp=(this.onGround?7.2:6.2)*RX.spd*this.speedMul*this.ch.spd*(this.zone==='water'?0.6:1);
     let mx=inp.mx,mz=inp.mz; const ml=Math.hypot(mx,mz); if(ml>1){mx/=ml;mz/=ml;}
     const k=damp(this.onGround?(this.zone==='ice'?1.6:16):5,dt);
     this.vel.x+=(mx*sp-this.vel.x)*k; this.vel.z+=(mz*sp-this.vel.z)*k;
@@ -1394,7 +1435,7 @@ class Fighter{
     this.dashDir={x:dx,z:dz}; this.state='dash'; this.st=0; this.invuln=Math.max(this.invuln,0.22); this.atk=null; this.buf=null; sfx('dash'); return true;
   }
   stateDash(dt){
-    const sp=26*this.ch.dsp*(1-this.st/0.3*0.45);
+    const sp=26*RX.spd*this.ch.dsp*(1-this.st/0.3*0.45);
     this.vel.x=this.dashDir.x*sp; this.vel.z=this.dashDir.z*sp; this.vel.y=0;
     const c=_c.setHex(this.color);
     for(let i=0;i<2;i++)emit(this.pos.x+rand(-0.3,0.3),this.pos.y+rand(0.2,1.8),this.pos.z+rand(-0.3,0.3),0,0.3,0,0.35,c.r,c.g,c.b);
@@ -1440,7 +1481,7 @@ class Fighter{
   takeHit(a,src){
     if(this.invuln>0||this.state==='ko'||game.state!=='fight')return null;
     const scale=Math.max(0.35,1-0.13*this.juggle); this.juggle++;
-    const dmg=a.dmg*scale*this.ch.def*rules.dm*this.dmgIn*(src.dmgOut||1); this.hp=Math.max(0,this.hp-dmg);
+    const dmg=a.dmg*scale*this.ch.def*(rules.dm*RX.dm)*this.dmgIn*(src.dmgOut||1); this.hp=Math.max(0,this.hp-dmg);
     const wasAir=!this.onGround;
     this.state='hit'; this.st=0; this.stun=a.stun||0.4; this.atk=null; this.buf=null; this.slammed=false;
     const dx=this.pos.x-src.pos.x,dz=this.pos.z-src.pos.z,d=Math.hypot(dx,dz)||1;
@@ -1449,11 +1490,11 @@ class Fighter{
     else if(a.launch){ this.vel.y=a.ky; this.onGround=false; this.pos.y=Math.max(this.pos.y,0.05); }
     else if(wasAir){ this.vel.y=Math.max(this.vel.y*0.3,a.ky||3); }
     else if(a.ky>0){ this.vel.y=a.ky; this.onGround=false; this.pos.y=(this.gy||0)+0.05; }
-    this.flash=1; this.gauge=Math.min(100,this.gauge+dmg*1.2*rules.gm);
+    this.flash=1; this.gauge=Math.min(100,this.gauge+dmg*1.2*(rules.gm*RX.gm));
     return {dmg:dmg};
   }
   onHitConfirm(a,foe,r){
-    this.gauge=Math.min(100,this.gauge+a.gain*rules.gm*(this.ch.gain||1));
+    this.gauge=Math.min(100,this.gauge+a.gain*(rules.gm*RX.gm)*(this.ch.gain||1));
     const cx=foe.pos.x,cy=foe.pos.y+1.2,cz=foe.pos.z;
     burst(cx,cy,cz,a.heavy?40:24,a.heavy?10:7,a.heavy?0xffd2e4:0xdff8ff,0.4);
     spawnSlash(cx,cy,cz,rand(0,6.28),rand(-1.2,1.2),a.heavy?1.4:1.0,0xffffff,0.15,false);
@@ -1484,7 +1525,7 @@ class Fighter{
     game.cine=this; $('vig').style.opacity=1; sfx('charge'); banner(this.ch.sp.name,'必殺');
   }
   spSlash(foe,dmg,fin){
-    foe.hp=Math.max(0,foe.hp-dmg*rules.dm*foe.dmgIn*this.dmgOut); foe.flash=1;
+    foe.hp=Math.max(0,foe.hp-dmg*(rules.dm*RX.dm)*foe.dmgIn*this.dmgOut); foe.flash=1;
     const cx=foe.pos.x,cy=foe.pos.y+1.2,cz=foe.pos.z;
     spawnSlash(cx,cy,cz,rand(0,6.28),rand(-1.5,1.5),fin?3.2:2.4,this.color,fin?0.4:0.28,Math.random()<0.3);
     spawnSlash(cx,cy,cz,rand(0,6.28),rand(-1.5,1.5),1.8,0xffffff,0.2,false);
@@ -1700,6 +1741,8 @@ function startMatch(){
   audioInit(); sfx('ui');
   const hostMode=(net.role==='host'), online=(hostMode&&net.connected);
   const mode=hostMode?net.mode:sel.mode, team=(mode==='br')&&(hostMode?net.team:sel.team), coop=(mode==='br')&&(hostMode?net.coop:sel.coop), n=(team||coop)?4:((mode==='br')?(hostMode?net.count:sel.count):2);
+  game.dr=(hostMode||net.role!=='guest')&&sel.daily?todayRule():-1; game.recDone=false;
+  { const D=DAILY[game.dr]||{}; RX.dm=D.dm||1; RX.gm=D.gm||1; RX.spd=D.spd||1; RX.grav=D.grav||1; GRAV=32*RX.grav; }
   setMode(mode,n); setTeam(team,coop); LOC=P; $('lobby').hidden=true;
   for(const f of FS){ f.ctrl='cpu'; f.peer=null; f.speedMul=1; }
   P.ctrl='human';
@@ -1729,9 +1772,9 @@ function startRound(){
   for(const f of AF){ f.ai.t=1.1; f.ai.act=null; f.ai.canAir=false; }
   game.state='intro'; game.t=0; game.introStage=0; game.time=game.coop?99999:((rules.time>0)?rules.time*(br?2:1):999); game.combo=0; game.comboT=0; game.comboDmg=0; game.cine=null; game.winner=null; timeScale=1;
   camDir.x=0; camDir.z=1; clearPressed(); for(const pr of net.peers)pr.rin=newRin();
-  if(br)banner(game.coop?'協力ウェーブ戦':(game.team?'チーム戦 2対2':'バトルロイヤル'),game.coop?'WAVE 1 / '+WAVES.length:(game.team?'味方と敵を倒せ':'最後の一人になれ'));
+  if(br)banner(game.coop?'協力ウェーブ戦':(game.team?'チーム戦 2対2':'バトルロイヤル'),(game.coop?'WAVE 1 / '+WAVES.length:(game.team?'味方と敵を倒せ':'最後の一人になれ'))+(game.dr>=0?'　今日のルール：'+DAILY[game.dr].n:''));
   if(br&&game.coop){ game.waveMax=WAVES.length; game.coopWin=-1; spawnWave(1,true); }
-  else banner((game.pw===rules.win-1&&game.ew===rules.win-1&&rules.win>1)?'最終ラウンド':'ROUND '+game.round,'構えよ');
+  else banner((game.pw===rules.win-1&&game.ew===rules.win-1&&rules.win>1)?'最終ラウンド':'ROUND '+game.round,'構えよ'+(game.dr>=0?'　今日のルール：'+DAILY[game.dr].n:''));
   updateHud();
 }
 function endRound(timeout){
@@ -1821,7 +1864,7 @@ function brCheck(){
     else { let w=alive[0]; for(const o of alive)if(o.hp>w.hp)w=o; endBR(w,true); } }
 }
 function showResult(localWon){
-  game.state='mend'; $('hud').hidden=true; $('touch').hidden=true; $('pause').hidden=true;
+  game.state='mend'; let recS=''; if(!game.recDone){ game.recDone=true; const r=recAdd(localWon); recS=r.streak>=2?'　（'+r.streak+'連勝中）':''; } $('hud').hidden=true; $('touch').hidden=true; $('pause').hidden=true;
   if(game.mode==='br'){
     const w=game.winner||LOC;
     $('resT').textContent=localWon?'勝利':'敗北';
@@ -1832,7 +1875,7 @@ function showResult(localWon){
     $('resT').textContent=localWon?'勝利':'敗北';
     $('resS').textContent=w.ch.name+'の勝ち　'+ls+' - '+rs;
   }
-  $('againBtn').textContent=(net.role==='guest')?'再戦を待つ':'もう一戦';
+  $('resS').textContent+=recS; $('againBtn').textContent=(net.role==='guest')?'再戦を待つ':'もう一戦';
   $('result').hidden=false;
 }
 function separate(){
@@ -1931,6 +1974,13 @@ function selectChar(k){
 }
 document.querySelectorAll('[data-ch]').forEach(b=>b.addEventListener('click',()=>{ audioInit(); sfx('ui'); selectChar(b.getAttribute('data-ch')); }));
 $('chNote').textContent=CH[sel.me].name+'：'+CH[sel.me].note;
+function syncDaily(){ const D=DAILY[todayRule()]; $('dailyBtn').textContent=sel.daily?'ON':'OFF'; $('dailyBtn').classList.toggle('on',!!sel.daily); $('dailyNote').textContent='今日は「'+D.n+'」：'+D.d+(sel.daily?'':'（ONで適用。オンラインでは部屋を作った人の設定）'); }
+try{ sel.daily=localStorage.getItem('sakurasen_daily')==='1'; }catch(e){ sel.daily=false; }
+$('dailyBtn').addEventListener('click',()=>{ audioInit(); sfx('ui'); sel.daily=!sel.daily; try{ localStorage.setItem('sakurasen_daily',sel.daily?'1':'0'); }catch(e){} syncDaily(); });
+syncDaily();
+$('recBtn').addEventListener('click',()=>{ audioInit(); sfx('ui'); recRender(); $('recReset').textContent='戦績を消す'; $('rec').hidden=false; });
+$('recClose').addEventListener('click',()=>{ sfx('ui'); $('rec').hidden=true; });
+$('recReset').addEventListener('click',()=>{ const b=$('recReset'); if(b.textContent==='戦績を消す'){ b.textContent='本当に消す？もう一度押す'; return; } REC=null; try{ localStorage.removeItem('sakurasen_rec'); }catch(e){} recRender(); b.textContent='戦績を消す'; });
 $('ruleBtn').addEventListener('click',()=>{ audioInit(); sfx('ui'); const p=$('rulePanel'); p.hidden=!p.hidden; });
 document.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{ audioInit(); sfx('ui'); const k=b.getAttribute('data-r'); rules[k]=parseFloat(b.getAttribute('data-v'));
   document.querySelectorAll('[data-r]').forEach(x=>{ if(x.getAttribute('data-r')===k)x.classList.toggle('on',x===b); }); }));
