@@ -81,6 +81,7 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--moon);overflow:
 .soon{font-size:12px;letter-spacing:.12em;opacity:.7;border-left:3px solid var(--gold);padding-left:10px;max-width:32em}
 #roomList{display:flex;flex-direction:column;gap:6px;max-width:640px}
 .rm{display:flex;align-items:center;gap:10px;padding:7px 10px;border:1px solid #f2ecd655;border-radius:3px;background:#ffffff0c;font-size:13px}.rm .rt{flex:1;min-width:0}.rm b{color:var(--sakura)}
+.osec{margin:10px 0;padding:10px 12px;border:1px solid #f2ecd633;border-radius:4px;background:#ffffff08}.oh{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--sakura);margin-bottom:6px}.osec .row{margin:6px 0}
 .tin{font:inherit;font-size:15px;width:9em;padding:8px 8px;color:var(--moon);background:#ffffff12;border:1.5px solid #f2ecd688;border-radius:3px;-webkit-user-select:text;user-select:text}
 #codeIn{font:inherit;font-weight:800;font-size:20px;width:5.4em;text-align:center;letter-spacing:.3em;text-transform:uppercase;padding:9px 6px;color:var(--moon);background:#ffffff12;border:1.5px solid #f2ecd688;border-radius:3px;-webkit-user-select:text;user-select:text}
 #roomCode{font-family:var(--serif);font-weight:800;font-size:54px;letter-spacing:.3em;color:var(--sakura);line-height:1}
@@ -230,15 +231,20 @@ html{color-scheme:dark}
       <div class="tip">オンラインでは、部屋を作った人の設定が使われます。</div>
     </div>
     <div id="onPanel" hidden>
-      <div id="acct" class="tip"></div>
-      <div id="acctForm" class="row" hidden><input class="tin" id="uName" maxlength="10" placeholder="ユーザー名" autocomplete="username" autocapitalize="off"><input class="tin" id="uPass" type="password" maxlength="40" placeholder="パスワード" autocomplete="current-password"><button class="btn" id="loginBtn">ログイン</button><button class="btn" id="signupBtn">新規登録</button></div>
-      <div id="acctOn" class="row" hidden><span id="acctName"></span><button class="btn" id="logoutBtn">ログアウト</button><button class="btn" id="pubBtn">公開：OFF（友達だけ）</button></div>
-      <div class="row"><button class="btn" id="listBtn">いま開いている部屋を見る</button></div>
-      <div id="roomList"></div>
-      <div class="row"><button class="btn" id="hostBtn">部屋を作る</button><span class="lab" style="min-width:0">または</span><input id="codeIn" maxlength="4" placeholder="コード" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text"><button class="btn" id="joinBtn">入る</button></div>
-      <div id="roomCode"></div>
-      <div id="onMsg" class="tip"></div>
-      <div id="lobby" hidden><div id="lobbyList" class="tip"></div><button class="btn start" id="brGo" disabled>このメンバーで開始</button></div>
+      <div class="osec"><div class="oh">友達と遊ぶ</div>
+        <div class="row"><button class="btn start" id="hostBtn">部屋を作る</button></div>
+        <div class="row"><input id="codeIn" maxlength="4" placeholder="友達のコード" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text"><button class="btn" id="joinBtn">コードで入る</button></div>
+        <div id="roomCode"></div>
+        <div id="onMsg" class="tip"></div>
+        <div id="lobby" hidden><div id="lobbyList" class="tip"></div><button class="btn start" id="brGo" disabled>このメンバーで開始</button></div>
+      </div>
+      <div class="osec"><div class="oh">みんなの部屋（ログインして使う）</div>
+        <div id="acct" class="tip"></div>
+        <div id="acctForm" hidden><div class="row"><input class="tin" id="uName" maxlength="10" placeholder="ユーザー名" autocomplete="username" autocapitalize="off"><input class="tin" id="uPass" type="password" maxlength="40" placeholder="パスワード" autocomplete="current-password"></div><div class="row"><button class="btn" id="loginBtn">ログイン</button><button class="btn" id="signupBtn">はじめて：新規登録</button></div></div>
+        <div id="acctOn" hidden><div class="row"><span id="acctName"></span><button class="btn" id="logoutBtn">ログアウト</button></div><div class="row"><button class="btn" id="pubBtn">部屋を公開：OFF</button></div><div class="tip" id="pubTip">ONにして「部屋を作る」と、他の人の部屋一覧に出ます。</div></div>
+        <div class="row"><button class="btn" id="listBtn">開いている部屋を見る</button></div>
+        <div id="roomList"></div>
+      </div>
     </div>
     <div class="help pc">移動 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>／矢印　攻撃 <kbd>J</kbd>　打ち上げ <kbd>K</kbd><br>ジャンプ <kbd>Space</kbd>　ダッシュ <kbd>L</kbd>　必殺 <kbd>E</kbd>（ゲージ満タン）<br>マウス：左クリック＝攻撃　右クリック＝打ち上げ</div>
     <div class="help tc">左のスティックで移動、右のボタンで攻撃・打ち上げ・ジャンプ・ダッシュ・必殺。</div>
@@ -398,11 +404,11 @@ function fbName(){ return (fb.user&&fb.user.displayName)||'名無し'; }
 function renderAcct(){
   const a=$('acct'),f=$('acctForm'),o=$('acctOn'); if(!a)return;
   if(!FB_CONFIG){ a.textContent='ユーザー名でのログインと部屋一覧は、準備中です。いまはコードで友達とつながれます。'; f.hidden=true; o.hidden=true; $('listBtn').hidden=true; return; }
-  $('listBtn').hidden=false;
+  $('listBtn').hidden=!(fb.ok&&fb.user);
   if(fb.failed){ a.textContent='ログイン機能を読み込めませんでした。通信を確認して再読み込みしてください。'; f.hidden=true; o.hidden=true; return; }
   if(!fb.ok){ a.textContent='読み込み中…'; f.hidden=true; o.hidden=true; return; }
-  if(fb.user){ a.textContent=''; f.hidden=true; o.hidden=false; $('acctName').textContent='ログイン中：'+fbName(); $('pubBtn').textContent=fb.pub?'公開：ON（一覧に出る）':'公開：OFF（友達だけ）'; $('pubBtn').classList.toggle('on',fb.pub); }
-  else { if(!/…|中/.test(a.textContent)||a.textContent==='読み込み中…')a.textContent='ユーザー名とパスワードでログインすると、部屋の一覧を見たり、公開したりできます。'; f.hidden=false; o.hidden=true; }
+  if(fb.user){ a.textContent=''; f.hidden=true; o.hidden=false; $('acctName').textContent='ログイン中：'+fbName(); $('pubBtn').textContent=fb.pub?'部屋を公開：ON':'部屋を公開：OFF'; $('pubBtn').classList.toggle('on',fb.pub); }
+  else { if(!/…|中/.test(a.textContent)||a.textContent==='読み込み中…')a.textContent='ログインすると、開いている部屋を見て入れます。自分の部屋も公開できます。'; f.hidden=false; o.hidden=true; }
 }
 function fbRoomData(){
   const code=$('roomCode').textContent, mk=net.coop?'coop':(net.team?'team':net.mode);
