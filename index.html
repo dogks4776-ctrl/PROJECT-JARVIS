@@ -86,6 +86,7 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}#hud,#touch,#t
 .pg{display:flex;flex-direction:column;gap:10px}.pg[hidden]{display:none}.pgh{display:flex;align-items:center;gap:14px;margin-bottom:2px}.pgt{font-family:var(--serif);font-size:24px;font-weight:800;letter-spacing:.2em;color:var(--sakura)}.btn.back{padding:8px 14px;font-size:14px;letter-spacing:.06em}
 .adm-in{position:absolute;right:max(12px,env(safe-area-inset-right,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));display:flex;gap:6px;align-items:center;opacity:.55}.adm-in:focus-within{opacity:1}.adm-in input{width:7.5em;font:inherit;font-size:12px;padding:6px;color:var(--moon);background:#ffffff10;border:1px solid #f2ecd655;border-radius:3px}.adm-in button{font:inherit;font-size:12px;padding:6px 9px;color:var(--moon);background:#ffffff10;border:1px solid #f2ecd655;border-radius:3px;cursor:pointer}
 .au{padding:8px 10px;margin:6px 0;border:1px solid #f2ecd633;border-radius:4px;background:#ffffff08;font-size:13px;max-width:34em}.au .ah{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.au .ah b{color:var(--sakura);font-size:15px}.au .as{opacity:.85}.au .ab{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.au .ab button,.au .ed button{font:inherit;font-size:12px;padding:4px 10px;color:var(--moon);background:#ffffff14;border:1px solid #f2ecd666;border-radius:3px;cursor:pointer}.au .ed{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.au .ed input{width:4.6em;font:inherit;font-size:13px;padding:4px;color:var(--moon);background:#ffffff12;border:1px solid #f2ecd688;border-radius:3px}.au .ed input.nm{width:8em}.au.ban{border-color:#ff4a5a}.tin.sel,#admRule{font:inherit;font-size:14px;padding:6px;color:var(--moon);background:#ffffff12;border:1.5px solid #f2ecd688;border-radius:3px}
+.lb{display:flex;flex-direction:column;gap:12px;width:min(760px,100%)}.lbh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px}.lbt{font-family:var(--serif);font-size:26px;font-weight:800;letter-spacing:.14em;color:var(--moon)}.lbc{display:flex;align-items:center;gap:10px;background:#ffffff12;border:1.5px solid #f2ecd666;border-radius:8px;padding:6px 8px 6px 14px}.lbl{font-size:11px;letter-spacing:.2em;opacity:.7}.lbc b{font-family:var(--serif);font-size:38px;letter-spacing:.3em;color:var(--sakura);line-height:1}.lbchips{display:flex;flex-wrap:wrap;gap:8px}.lbchips span{font-size:12px;font-weight:700;letter-spacing:.1em;padding:4px 12px;border-radius:99px;background:#ffffff18;border:1px solid #f2ecd655}.lbarea{display:grid;gap:10px}.lbarea.g2{grid-template-columns:1fr auto 1fr;align-items:center}.lbarea.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.lbarea .vs{font-family:var(--serif);font-size:30px;font-weight:900;color:var(--sakura);text-shadow:0 3px 0 #0008}.tm{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:10px;border:2px solid var(--c);background:#ffffff08}.tm .tmh{font-weight:900;letter-spacing:.2em;color:var(--c);font-size:14px}.ls{position:relative;display:flex;align-items:center;gap:12px;padding:12px 14px 12px 18px;border-radius:10px;background:#141a38;border:1.5px solid #f2ecd633;overflow:hidden;min-height:68px;transform:skewX(-4deg)}.ls>*{transform:skewX(4deg)}.ls::before{content:'';position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--c)}.ls .lsn{font-family:var(--serif);font-size:22px;font-weight:900;color:var(--c);min-width:1.6em}.ls .lsi{flex:1;min-width:0;display:flex;flex-direction:column}.ls .lsi b{font-size:19px;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ls .lsi span{font-size:12px;opacity:.75;letter-spacing:.1em}.ls .lst{font-size:11px;font-weight:800;letter-spacing:.1em;padding:3px 9px;border-radius:99px;background:var(--c);color:#10142a;white-space:nowrap}.ls.me{box-shadow:0 0 0 2px var(--moon),0 0 18px #ffffff33}.ls.empty{background:transparent;border-style:dashed;opacity:.8}.ls.empty .lsi b{opacity:.65;font-weight:700;font-size:15px}.ls.empty .lst{background:#ffffff22;color:var(--moon)}.ls.cpu .lsi b{opacity:.6}.ls.empty .dots::after{content:'';animation:dots 1.4s steps(4) infinite}@keyframes dots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}.lbmsg{font-size:14px;font-weight:700;letter-spacing:.12em;color:var(--cyan);min-height:1.5em}.lbbtn .btn.start{min-width:10em}
 .btn.sm{font-size:16px;padding:10px 28px;letter-spacing:.2em}
 .tin{font:inherit;font-size:15px;width:9em;padding:8px 8px;color:var(--moon);background:#ffffff12;border:1.5px solid #f2ecd688;border-radius:3px;-webkit-user-select:text;user-select:text}
 #codeIn{font:inherit;font-weight:800;font-size:20px;width:5.4em;text-align:center;letter-spacing:.3em;text-transform:uppercase;padding:9px 6px;color:var(--moon);background:#ffffff12;border:1.5px solid #f2ecd688;border-radius:3px;-webkit-user-select:text;user-select:text}
@@ -288,6 +289,15 @@ html{color-scheme:dark}
       </div>
     </div>
     </div>
+    <div class="pg" data-pg="lobby" hidden>
+      <div class="lb">
+        <div class="lbh"><div class="lbt" id="lbTitle">ルーム</div><div class="lbc"><span class="lbl">ルームコード</span><b id="lbCode">----</b><button class="btn back" id="lbCopy">コピー</button></div></div>
+        <div class="lbchips" id="lbChips"></div>
+        <div class="lbarea" id="lbSlots"></div>
+        <div class="lbmsg" id="lbMsg">友達を待っています…</div>
+        <div class="row lbbtn"><button class="btn start" id="lbGo" disabled>開始！</button><button class="btn" id="lbLeave">ルームを出る</button></div>
+      </div>
+    </div>
     <div class="pg" data-pg="rules" hidden>
     <div class="pgh"><button class="btn back" data-go="home">← もどる</button><span class="pgt">ルール設定</span></div>
     <div id="rulePanel">
@@ -420,7 +430,7 @@ function qev(k,a){ if(net.role==='host'&&net.connected){ if(net.q.length<500)net
 function setOnMsg(t){ $('onMsg').textContent=t; }
 const SLOTC=['#5be7ff','#ff4a5a','#e9c46a','#7dff9a','#ff3a3a','#ff3a3a','#ff3a3a','#ff3a3a','#ff3a3a','#ff3a3a'], SLOTH=[0x5be7ff,0xff4a5a,0xe9c46a,0x7dff9a,0xff3a3a,0xff3a3a,0xff3a3a,0xff3a3a,0xff3a3a,0xff3a3a];
 function netReset(){
-  net.pw=''; const c=net.conn,p=net.peer,ps=net.peers; net.role='off'; net.peer=null; net.conn=null; net.connected=false; net.q=[]; net.snap=null; net.pend=null; net.peers=[]; net.slot=1;
+  net.pw=''; net.lobby=null; const c=net.conn,p=net.peer,ps=net.peers; net.role='off'; net.peer=null; net.conn=null; net.connected=false; net.q=[]; net.snap=null; net.pend=null; net.peers=[]; net.slot=1;
   try{ if(c)c.close(); }catch(e){} for(const pr of ps){ try{ pr.conn.close(); }catch(e){} } try{ if(p)p.destroy(); }catch(e){}
   if(FS.length)LOC=FS[0];
   $('lobby').hidden=true; fbUnpublish();
@@ -429,7 +439,7 @@ function leaveOnline(){ netReset(); setOnMsg(''); $('roomCode').textContent=''; 
 function netLost(){
   if(net.role==='off')return; const was=net.connected; netReset();
   if(game.state!=='menu')showMenu();
-  setOnMsg(was?'接続が切れました。もう一度つなぎ直してください。':'つながりませんでした。'); $('roomCode').textContent='';
+  setOnMsg(was?'接続が切れました。もう一度つなぎ直してください。':'つながりませんでした。'); $('roomCode').textContent=''; goPage('online');
 }
 function updateLobby(){
   const on=(net.role==='host'&&net.mode==='br'&&game.state==='menu'); $('lobby').hidden=!on; if(!on)return;
@@ -437,6 +447,44 @@ function updateLobby(){
   $('lobbyList').textContent='参加：あなた'+rd.map((p,i)=>'、友達'+(i+1)+'（'+CH[p.key].name+(net.team&&!net.coop?(((p.slot>>1)===0)?'・味方':'・敵'):'')+'）').join('')+'　／　全'+net.count+'人'+(net.coop?'（協力。友達はみんな味方。空きはCPU味方）':net.team?'（2対2。友達1は味方、2人目以降は敵。空きはCPU）':'（空きはCPUが入ります）');
   $('brGo').disabled=(rd.length===0);
 }
+
+/* ---------- room lobby screen ---------- */
+function lobbyInfo(){
+  if(net.role==='host'){
+    const rd=net.peers.filter(p=>p.ready), sl=[];
+    for(let i=0;i<net.count;i++)sl.push(null);
+    sl[0]={n:fbName()||'あなた',k:sel.me};
+    for(const p of rd){ if(p.slot<net.count)sl[p.slot]={n:p.nm||('友達'+p.slot),k:p.key}; }
+    return {s:sl,m:net.coop?'coop':(net.team?'team':net.mode),n:net.count,st:sel.stage,c:$('roomCode').textContent,lk:net.pw?1:0,pub:(fb.pub&&!!fb.room)?1:0,me:0};
+  }
+  if(net.role==='guest'&&net.lobby)return Object.assign({},net.lobby,{me:net.slot});
+  return null;
+}
+function lobbyBroadcast(){
+  if(net.role!=='host')return; const L=lobbyInfo(); if(!L)return; const msg={t:'lb',s:L.s,m:L.m,n:L.n,st:L.st,c:L.c,lk:L.lk,pub:L.pub};
+  for(const p of net.peers){ if(p.ready){ try{ p.conn.send(msg); }catch(e){} } }
+}
+function renderLobby(){
+  const box=$('lbSlots'); if(!box)return; const L=lobbyInfo(); if(!L)return;
+  const hostN=L.s[0]?L.s[0].n:'';
+  $('lbTitle').textContent=(hostN?hostN+' のルーム':'ルーム'); $('lbCode').textContent=L.c||'----';
+  const ch=$('lbChips'); ch.textContent=''; const chip=t=>{ const e=document.createElement('span'); e.textContent=t; ch.appendChild(e); };
+  chip(MODEJP[L.m]||L.m); chip((STAGES[L.st]&&STAGES[L.st].name)||(L.st==='rand'?'ランダム':'')); chip(L.n+'人'); if(L.lk)chip('🔒 合言葉あり'); chip(L.pub?'公開中':'友達だけ');
+  box.textContent='';
+  const slot=(i)=>{ const p=L.s[i], d=document.createElement('div'), isMe=(i===L.me); d.className='ls'+(p?'':' empty')+(isMe?' me':''); d.style.setProperty('--c',SLOTC[i]||'#aaa');
+    const n=document.createElement('div'); n.className='lsn'; n.textContent=(i+1)+'P'; const inf=document.createElement('div'); inf.className='lsi'; const b=document.createElement('b'); const sp=document.createElement('span'); const st=document.createElement('div'); st.className='lst';
+    if(p){ b.textContent=p.n; sp.textContent=(CH[p.k]&&CH[p.k].name)||''; st.textContent=(i===0?'★ ホスト':(isMe?'あなた':'準備OK')); if(i===0&&isMe)st.textContent='★ あなた（ホスト）'; }
+    else { const open=(L.m==='duel'); b.textContent=open?'友達を待っています':'空き：CPU'; if(open)b.className='dots'; sp.textContent=open?'':'友達が入るとここに出ます'; st.textContent=open?'募集中':'CPU'; if(!open)d.className+=' cpu'; }
+    inf.appendChild(b); inf.appendChild(sp); d.appendChild(n); d.appendChild(inf); d.appendChild(st); return d; };
+  if(L.m==='duel'){ box.className='lbarea g2'; box.appendChild(slot(0)); const v=document.createElement('div'); v.className='vs'; v.textContent='VS'; box.appendChild(v); box.appendChild(slot(1)); }
+  else if(L.m==='team'){ box.className='lbarea g4'; for(let t=0;t<2;t++){ const c=document.createElement('div'); c.className='tm'; c.style.setProperty('--c',t===0?'#5be7ff':'#ff6a6a'); const h=document.createElement('div'); h.className='tmh'; h.textContent=(t===0?'チームA':'チームB'); c.appendChild(h); c.appendChild(slot(t*2)); c.appendChild(slot(t*2+1)); box.appendChild(c); } }
+  else { box.className='lbarea g4'; for(let i=0;i<L.n;i++)box.appendChild(slot(i)); }
+  const host=(net.role==='host'), rd=host?net.peers.filter(p=>p.ready).length:0;
+  $('lbGo').hidden=!host; $('lbGo').disabled=(rd===0);
+  $('lbLeave').textContent=host?'ルームを閉じる':'ルームを出る';
+  $('lbMsg').textContent=host?(rd===0?'友達を待っています…　コードを友達に教えてね':'メンバーがそろったら「開始！」を押してね（空きはCPUが入ります）'):'ホストが始めるのを待っています…';
+}
+function lobbyLeave(){ netReset(); $('roomCode').textContent=''; setOnMsg(''); goPage('online'); }
 
 /* ---------- accounts & public rooms (Firebase) ---------- */
 const FB_CONFIG={apiKey:"AIzaSyC71qhpt6Hzd0CUueasxpnDpAI_l2T4neQ",authDomain:"sakurasen.firebaseapp.com",databaseURL:"https://sakurasen-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"sakurasen",storageBucket:"sakurasen.firebasestorage.app",messagingSenderId:"679241306780",appId:"1:679241306780:web:32a97c02a6b46a65e25359"}; /* ← ここにFirebaseの設定（apiKey 等）を入れると、ログインと部屋一覧が使えます */
@@ -698,7 +746,7 @@ function hostRoom(){
     let peer; try{ peer=new Peer(PFX+code); }catch(e){ setOnMsg('オンラインを開始できませんでした。'); netReset(); return; }
     net.peer=peer; let opened=false; net.pw=($('roomPw').value||'').trim();
     const to=setTimeout(()=>{ if(!opened&&net.peer===peer){ setOnMsg('オンラインに接続できません。この画面では使えない場合があります。公開ページ（GitHub）で試してください。'); netReset(); } },12000);
-    peer.on('open',()=>{ opened=true; clearTimeout(to); $('roomCode').textContent=code; fbPublish(code);
+    peer.on('open',()=>{ opened=true; clearTimeout(to); $('roomCode').textContent=code; fbPublish(code); goPage('lobby'); renderLobby();
       setOnMsg(net.mode==='br'?'このコードを友達に伝えてください（あと'+(net.count-1)+'人まで入れます）。そろったら「開始」を押します。':'このコードを友達に伝えてください。入ってくるのを待っています…'); updateLobby(); });
     peer.on('connection',conn=>hostGotConn(conn));
     peer.on('error',err=>{ clearTimeout(to); if(err&&err.type==='unavailable-id'&&n<5){ try{peer.destroy();}catch(e){} net.peer=null; make(n+1); } else if(net.peer===peer){ setOnMsg('接続エラー: '+((err&&err.type)||'不明')); netReset(); } });
@@ -723,14 +771,14 @@ function hostGotConn(conn){
     try{ conn.send({t:'hi',i:slot,m:net.mode,n:net.count,tq:net.team?1:0,co:net.coop?1:0}); }catch(e){}
     if(pr.late)dropIn(pr);
     fbRoomSync();
-    setOnMsg(net.mode==='br'?'友達が入りました！（'+net.peers.filter(p=>p.ready).length+'/'+(net.count-1)+'人）':'友達が入りました！キャラ選択を待っています…'); updateLobby(); };
+    setOnMsg(net.mode==='br'?'友達が入りました！（'+net.peers.filter(p=>p.ready).length+'/'+(net.count-1)+'人）':'友達が入りました！キャラ選択を待っています…'); updateLobby(); renderLobby(); lobbyBroadcast(); };
   const op=()=>{ if(!net.pw)admit(); };
   if(conn.open)op(); else conn.on('open',op);
   conn.on('data',d=>{
     if(!d)return;
     if(net.pw&&!pr.ready){ if(d.t==='pick'&&d.pw===net.pw){ admit(); } else { if(d.t==='pick'){ try{ conn.send({t:'bad'}); }catch(e){} const i=net.peers.indexOf(pr); if(i>=0)net.peers.splice(i,1); setTimeout(()=>{ try{ conn.close(); }catch(e){} },500); } return; } }
     if(d.t==='in'){ const r=pr.rin; r.mx=d.mx||0; r.mz=d.mz||0; r.attackHeld=!!d.h; if(d.a)r.attack=true; if(d.l)r.launch=true; if(d.j)r.jump=true; if(d.d)r.dash=true; if(d.s)r.special=true; }
-    else if(d.t==='pick'){ if(CH[d.c]){ pr.key=d.c; if(pr.late&&pr.f&&pr.f.peer===pr){ pr.f.setChar(pr.key,AF.some(o=>o!==pr.f&&o.key===pr.key)); setNames(); } else if(net.mode==='duel'){ sel.guest=d.c; if(game.state==='menu')startMatch(); } else updateLobby(); } }
+    else if(d.t==='pick'){ if(typeof d.nm==='string'&&d.nm)pr.nm=d.nm.slice(0,10); if(CH[d.c]){ pr.key=d.c; if(pr.late&&pr.f&&pr.f.peer===pr){ pr.f.setChar(pr.key,AF.some(o=>o!==pr.f&&o.key===pr.key)); setNames(); } else if(net.mode==='duel'){ sel.guest=d.c; } else updateLobby(); renderLobby(); lobbyBroadcast(); } }
     else if(d.t==='again'&&game.state==='mend'){ $('resS').textContent='友達も再戦を待っています'; }
   });
   conn.on('close',()=>peerLost(pr)); conn.on('error',()=>peerLost(pr));
@@ -741,7 +789,7 @@ function dropIn(pr){
 function peerLost(pr){
   const i=net.peers.indexOf(pr); if(i<0)return;
   if(net.mode==='duel'){ netLost(); return; }
-  net.peers.splice(i,1); net.connected=net.peers.some(p=>p.ready); fbRoomSync();
+  net.peers.splice(i,1); net.connected=net.peers.some(p=>p.ready); fbRoomSync(); renderLobby(); lobbyBroadcast();
   for(const f of FS){ if(f.peer===pr){ f.peer=null; f.ctrl='cpu'; } }
   if(game.state==='menu'){ setOnMsg('友達が抜けました。'); updateLobby(); }
 }
@@ -756,7 +804,7 @@ function joinRoom(code,pw){
   const to=setTimeout(()=>{ if(!net.connected&&net.peer===peer){ setOnMsg('つながりませんでした。コードを確認してもう一度。'); netReset(); } },15000);
   peer.on('open',()=>{
     const conn=peer.connect(PFX+code,{reliable:true,serialization:'json'}); net.conn=conn;
-    const op=()=>{ clearTimeout(to); net.connected=true; LOC=FS[1]; setOnMsg('つながりました！開始を待っています…'); try{ conn.send({t:'pick',c:sel.me,pw:pw}); }catch(e){} };
+    const op=()=>{ clearTimeout(to); net.connected=true; LOC=FS[1]; setOnMsg('つながりました！開始を待っています…'); try{ conn.send({t:'pick',c:sel.me,pw:pw,nm:fbName()}); }catch(e){} };
     if(conn.open)op(); else conn.on('open',op);
     conn.on('data',guestData); conn.on('close',netLost); conn.on('error',netLost);
   });
@@ -789,7 +837,8 @@ function netTick(rdt){
 }
 function guestData(d){
   if(!d)return;
-  if(d.t==='hi'){ net.slot=d.i; if(FS[d.i])LOC=FS[d.i]; setOnMsg(d.m==='br'?(d.co?'つながりました！協力ウェーブ戦です。ホストの開始を待っています…':d.tq?(((d.i>>1)===0)?'つながりました！あなたはホストの味方チームです。開始を待っています…':'つながりました！あなたはホストの敵チームです。開始を待っています…'):'つながりました！ホストの開始を待っています（'+d.n+'人乱戦）…'):'つながりました！開始を待っています…'); return; }
+  if(d.t==='lb'){ net.lobby={s:d.s,m:d.m,n:d.n,st:d.st,c:d.c,lk:d.lk,pub:d.pub}; renderLobby(); return; }
+  if(d.t==='hi'){ net.slot=d.i; goPage('lobby'); if(FS[d.i])LOC=FS[d.i]; setOnMsg(d.m==='br'?(d.co?'つながりました！協力ウェーブ戦です。ホストの開始を待っています…':d.tq?(((d.i>>1)===0)?'つながりました！あなたはホストの味方チームです。開始を待っています…':'つながりました！あなたはホストの敵チームです。開始を待っています…'):'つながりました！ホストの開始を待っています（'+d.n+'人乱戦）…'):'つながりました！開始を待っています…'); return; }
   if(d.t==='bad'){ netReset(); setOnMsg('合言葉が違います。'); return; }
   if(d.t==='full'){ netReset(); setOnMsg('この部屋は満員か、すでに始まっています。'); return; }
   if(d.t!=='s')return;
@@ -2133,7 +2182,7 @@ function setMenuPose(){
 }
 function menuChars(){ const prev=(sel.me==='onimaru')?'nagi':'onimaru'; P.setChar(sel.me,false); E.setChar(prev,false); }
 function showMenu(){
-  game.state='menu'; goPage(net.role!=='off'?'online':'home'); chLabel(); fbRoomSync(); game.cine=null; game.winner=null; timeScale=1; $('vig').style.opacity=0; setMode('duel',2); setTeam(false,false); LOC=P; refreshView();
+  game.state='menu'; goPage(net.role!=='off'?'lobby':'home'); if(net.role!=='off')renderLobby(); chLabel(); fbRoomSync(); game.cine=null; game.winner=null; timeScale=1; $('vig').style.opacity=0; setMode('duel',2); setTeam(false,false); LOC=P; refreshView();
   $('menu').hidden=false; $('result').hidden=true; $('hud').hidden=true; $('touch').hidden=true; $('pause').hidden=true; setMenuPose(); menuChars(); if(sel.stage!=='rand')setStage(sel.stage,false); else if(curBig)setStage(curStage,false); updateLobby();
 }
 function startMatch(){
@@ -2370,7 +2419,7 @@ document.querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click',()=>
 function selectChar(k){
   sel.me=k; chLabel(); document.querySelectorAll('[data-ch]').forEach(x=>x.classList.toggle('on',x.getAttribute('data-ch')===k));
   $('chNote').textContent=CH[k].name+'：'+CH[k].note; if(game.state==='menu')menuChars();
-  if(net.role==='guest'&&net.connected&&(!net.snap||net.snap.g.s==='menu')){ try{ net.conn.send({t:'pick',c:k}); }catch(e){} }
+  if(net.role==='guest'&&net.connected&&(!net.snap||net.snap.g.s==='menu')){ try{ net.conn.send({t:'pick',c:k,nm:fbName()}); }catch(e){} }
 }
 document.querySelectorAll('[data-ch]').forEach(b=>b.addEventListener('click',()=>{ audioInit(); sfx('ui'); selectChar(b.getAttribute('data-ch')); }));
 $('chNote').textContent=CH[sel.me].name+'：'+CH[sel.me].note;
@@ -2410,6 +2459,9 @@ $('logoutBtn').addEventListener('click',()=>{ sfx('ui'); if(fb.ok){ fbUnpublish(
 $('pubBtn').addEventListener('click',()=>{ sfx('ui'); fb.pub=!fb.pub; renderAcct(); if(!fb.pub)fbUnpublish(); else if(net.role==='host'&&$('roomCode').textContent)fbPublish($('roomCode').textContent); });
 $('listBtn').addEventListener('click',()=>{ audioInit(); sfx('ui'); fbInit(()=>{ listOpen=!listOpen; if(listOpen&&!fb.user)$('acct').textContent='部屋の一覧を見るには、ログインしてください。'; fbWatch(); renderRooms(); }); });
 $('hostBtn').addEventListener('click',()=>{ audioInit(); hostRoom(); });
+$('lbGo').addEventListener('click',()=>{ audioInit(); if(net.role==='host'&&net.peers.some(p=>p.ready))startMatch(); });
+$('lbLeave').addEventListener('click',()=>{ sfx('ui'); lobbyLeave(); });
+$('lbCopy').addEventListener('click',()=>{ sfx('ui'); const c=$('lbCode').textContent, b=$('lbCopy'); try{ navigator.clipboard.writeText(c).then(()=>{ b.textContent='コピーした'; setTimeout(()=>{ b.textContent='コピー'; },1500); },()=>{}); }catch(e){} });
 $('brGo').addEventListener('click',()=>{ audioInit(); if(net.role==='host'&&net.peers.some(p=>p.ready))startMatch(); });
 function goPage(p){
   document.querySelectorAll('.pg').forEach(x=>{ x.hidden=(x.getAttribute('data-pg')!==p); });
