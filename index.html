@@ -1216,72 +1216,72 @@ const CH={
     note:'バランス型の剣士。コンボと打ち上げがつなぎやすい。必殺：桜閃乱舞',
     model:{kimono:0x2a5db8,hakama:0x151d3d,obi:0xe8e0c8,band:0xff4a5a,hair:0x14151f,skin:0xf1c9a5,eye:0x5be7ff,glow:0x5be7ff,weapon:'katana'},
     alt:{kimono:0x2a8a5a,hakama:0x15301f},
-    atk:mkAtk({dmg:1.08,dur:1}),sp:{n:4,iv:0.18,dmg:7,fin:18,tFin:1.7,tEnd:2.25,name:'桜閃乱舞'}},
+    atk:mkAtk({dmg:1.08,dur:1}),sp:{n:4,iv:0.18,dmg:7,fin:18,tFin:1.7,tEnd:2.25,name:'桜閃乱舞',pat:'around',fx:'x',ff:'sakura',c2:0xffc0d8,txt:'桜閃'}},
   onimaru:{key:'onimaru',name:'鬼丸',en:'ONIMARU',glow:0xff6a30,spd:0.9,dsp:0.9,def:0.95,R:3.0,
     note:'パワー型の鬼。動きは重いが一撃が重い。必殺：鬼哭断',
     model:{kimono:0x9a1830,hakama:0x1a0f14,obi:0xe9c46a,band:0x2b2b2b,hair:0xe8e6ef,skin:0xd9a68a,eye:0xffb020,glow:0xff6a30,horns:true,weapon:'katana',blade:1.35},
     alt:{kimono:0x3a3f9a,hakama:0x10122a},
-    atk:mkAtk({dmg:1.1,dur:1.12,kb:1.15,lunge:0.9,range:3.0,launchRange:3.0,airRange:3.2}),sp:{n:3,iv:0.26,dmg:9,fin:22,tFin:1.8,tEnd:2.35,name:'鬼哭断'}},
+    atk:mkAtk({dmg:1.1,dur:1.12,kb:1.15,lunge:0.9,range:3.0,launchRange:3.0,airRange:3.2}),sp:{n:3,iv:0.26,dmg:9,fin:22,tFin:1.8,tEnd:2.35,name:'鬼哭断',pat:'above',fx:'quake',ff:'nova',c2:0xff3a1a,txt:'鬼哭'}},
   kage:{key:'kage',name:'影',en:'KAGE',glow:0xb06bff,spd:1.18,dsp:1.25,def:1.0,R:2.7,
     note:'スピード型の忍者。素早い連撃と長いダッシュ。必殺：影分身斬',
     model:{kimono:0x23252e,hakama:0x101116,obi:0xb8323f,band:0xd33a4a,hair:0x14151f,skin:0xe6bd98,eye:0xffe14a,glow:0xb06bff,weapon:'kunai',blade:0.62,dual:true,mask:0x1a1b22},
     alt:{kimono:0x6a1c1c,hakama:0x2a0f10},
-    atk:mkAtk({dmg:0.92,dur:0.78,lunge:1.25,range:2.7,launchRange:2.8,airRange:3.0}),sp:{n:7,iv:0.11,dmg:5,fin:15,tFin:1.7,tEnd:2.25,name:'影分身斬'}},
+    atk:mkAtk({dmg:0.92,dur:0.78,lunge:1.25,range:2.7,launchRange:2.8,airRange:3.0}),sp:{n:7,iv:0.11,dmg:5,fin:15,tFin:1.7,tEnd:2.25,name:'影分身斬',pat:'around',fx:'cross',ff:'cross',c2:0xd9b0ff,txt:'影葬'}},
   mio:{key:'mio',name:'澪',en:'MIO',glow:0xff9fc2,spd:0.97,dsp:1,def:1.04,R:3.9,
     note:'遠距離型の巫女。離れた位置から光の斬撃を放つ。必殺：桜吹雪',
     model:{kimono:0xf2ecd6,hakama:0xc8283a,obi:0xe9c46a,band:0xff9fc2,hair:0x2a1a3a,skin:0xf1c9a5,eye:0xff9fc2,glow:0xff9fc2,weapon:'staff',longhair:true},
     alt:{kimono:0xdfe8ff,hakama:0x2a5db8},
-    atk:mkAtk({dmg:0.86,dur:1.08,lunge:0.4,range:3.9,launchRange:3.4,airRange:3.6,stand:2.4,launchStand:2.1,fxd:2.1,fxs:1.2}),sp:{n:3,iv:0.3,dmg:9,fin:17,tFin:1.85,tEnd:2.4,name:'桜吹雪'}},
+    atk:mkAtk({dmg:0.86,dur:1.08,lunge:0.4,range:3.9,launchRange:3.4,airRange:3.6,stand:2.4,launchStand:2.1,fxd:2.1,fxs:1.2}),sp:{n:3,iv:0.3,dmg:9,fin:17,tFin:1.85,tEnd:2.4,name:'桜吹雪',pat:'spiral',fx:'petal',ff:'sakura',c2:0xffc0d8,txt:'桜花繚乱'}},
   raiga:{key:'raiga',name:'雷牙',en:'RAIGA',glow:0xffe14a,spd:1.0,dsp:1.0,def:1.02,R:3.5,
     note:'槍使い。リーチが長く、間合いを保って突ける。必殺：雷槍突',
     model:{kimono:0x2a3a6a,hakama:0x1a1f33,obi:0xffe14a,band:0xffe14a,hair:0x2b1a14,skin:0xe6bd98,eye:0xffe14a,glow:0xffe14a,weapon:'spear'},
     alt:{kimono:0x6a2a2a,hakama:0x2a1415},
-    atk:mkAtk({dmg:0.86,dur:1.04,lunge:0.7,range:3.5,launchRange:3.3,airRange:3.4,stand:2.2,launchStand:2.0,fxd:1.9,fxs:1.15}),sp:{n:3,iv:0.22,dmg:8,fin:20,tFin:1.7,tEnd:2.3,name:'雷槍突'}},
+    atk:mkAtk({dmg:0.86,dur:1.04,lunge:0.7,range:3.5,launchRange:3.3,airRange:3.4,stand:2.2,launchStand:2.0,fxd:1.9,fxs:1.15}),sp:{n:3,iv:0.22,dmg:8,fin:20,tFin:1.7,tEnd:2.3,name:'雷槍突',pat:'line',fx:'pierce',ff:'pillar',c2:0xfff7a0,txt:'雷鳴'}},
   momiji:{key:'momiji',name:'紅葉',en:'MOMIJI',glow:0xff7a3a,spd:1.1,dsp:1.1,def:1.0,R:2.9,
     note:'舞扇の使い手。軽快な連撃で攻め立てる。必殺：紅葉嵐',
     model:{kimono:0xb83a2a,hakama:0x3a1a14,obi:0xf2d28a,band:0xf2d28a,hair:0x3a1a14,skin:0xf1c9a5,eye:0xff7a3a,glow:0xff7a3a,weapon:'fan',longhair:true},
     alt:{kimono:0x7a3a9a,hakama:0x2a143a},
-    atk:mkAtk({dmg:1.0,dur:0.8,lunge:1.1,range:2.9,launchRange:2.9,airRange:3.1}),sp:{n:6,iv:0.13,dmg:5,fin:16,tFin:1.7,tEnd:2.25,name:'紅葉嵐'}},
+    atk:mkAtk({dmg:1.0,dur:0.8,lunge:1.1,range:2.9,launchRange:2.9,airRange:3.1}),sp:{n:6,iv:0.13,dmg:5,fin:16,tFin:1.7,tEnd:2.25,name:'紅葉嵐',pat:'spiral',fx:'wide',ff:'nova',c2:0xffc080,txt:'紅嵐'}},
   gantetsu:{key:'gantetsu',name:'岩鉄',en:'GANTETSU',glow:0x9aa0b0,spd:0.8,dsp:0.8,def:0.82,R:3.2,size:1.22,
     note:'金棒の巨漢。遅いが硬く、一撃が非常に重い。必殺：大地砕き',
     model:{kimono:0x5a4a3a,hakama:0x1f1a16,obi:0x9aa0b0,band:0x2b2b2b,hair:0x14151f,skin:0xc9906a,eye:0xffb020,glow:0x9aa0b0,weapon:'kanabo',horns:true,size:1.22},
     alt:{kimono:0x3a5a4a,hakama:0x14201a},
-    atk:mkAtk({dmg:1.32,dur:1.3,kb:1.5,lunge:0.7,range:3.2,launchRange:3.2,airRange:3.3,fxd:1.2,fxs:1.3}),sp:{n:2,iv:0.35,dmg:12,fin:26,tFin:1.8,tEnd:2.4,name:'大地砕き'}},
+    atk:mkAtk({dmg:1.32,dur:1.3,kb:1.5,lunge:0.7,range:3.2,launchRange:3.2,airRange:3.3,fxd:1.2,fxs:1.3}),sp:{n:2,iv:0.35,dmg:12,fin:26,tFin:1.8,tEnd:2.4,name:'大地砕き',pat:'above',fx:'quake',ff:'pillar',c2:0xc8b8a0,txt:'粉砕'}},
   kitsune:{key:'kitsune',name:'狐火',en:'KITSUNE',glow:0xff9a3a,spd:1.12,dsp:1.15,def:1.0,R:2.6,
     note:'狐の妖。素早い二刀で撹乱する。必殺：狐火乱舞',
     model:{kimono:0xe8e0d0,hakama:0xc8503a,obi:0xff9a3a,band:0xff9a3a,hair:0xf2b36a,skin:0xf1c9a5,eye:0xffe14a,glow:0xff9a3a,weapon:'kunai',blade:0.7,dual:true,ears:0xf2b36a},
     alt:{kimono:0x2a2a3a,hakama:0x6a3a8a},
-    atk:mkAtk({dmg:1.1,dur:0.76,lunge:1.25,range:2.7,launchRange:2.7,airRange:2.9}),sp:{n:5,iv:0.14,dmg:6,fin:16,tFin:1.7,tEnd:2.25,name:'狐火乱舞'}},
+    atk:mkAtk({dmg:1.1,dur:0.76,lunge:1.25,range:2.7,launchRange:2.7,airRange:2.9}),sp:{n:5,iv:0.14,dmg:6,fin:16,tFin:1.7,tEnd:2.25,name:'狐火乱舞',pat:'around',fx:'fire',ff:'nova',c2:0xffd080,txt:'狐火'}},
   tsukikage:{key:'tsukikage',name:'月影',en:'TSUKIKAGE',glow:0xbfd4ff,spd:0.92,dsp:0.95,def:1.0,R:3.6,
     note:'長刀の剣豪。間合いが広く、斬撃が重い。必殺：月下一閃',
     model:{kimono:0x3a3f5a,hakama:0x14172a,obi:0xbfd4ff,band:0xbfd4ff,hair:0xe8e6ef,skin:0xf1c9a5,eye:0xbfd4ff,glow:0xbfd4ff,weapon:'katana',blade:1.9},
     alt:{kimono:0x5a3a4a,hakama:0x2a1420},
-    atk:mkAtk({dmg:1.05,dur:1.18,kb:1.1,lunge:0.9,range:3.5,launchRange:3.3,airRange:3.5,fxd:1.5,fxs:1.2}),sp:{n:2,iv:0.4,dmg:11,fin:24,tFin:1.8,tEnd:2.4,name:'月下一閃'}},
+    atk:mkAtk({dmg:1.05,dur:1.18,kb:1.1,lunge:0.9,range:3.5,launchRange:3.3,airRange:3.5,fxd:1.5,fxs:1.2}),sp:{n:2,iv:0.4,dmg:11,fin:24,tFin:1.8,tEnd:2.4,name:'月下一閃',pat:'line',fx:'pierce',ff:'cross',c2:0xeaf2ff,txt:'月下'}},
   hisame:{key:'hisame',name:'氷雨',en:'HISAME',glow:0x9fdcff,spd:0.96,dsp:1.0,def:1.02,R:3.7,
     note:'氷の巫女。離れて氷の斬撃を放つ遠距離型。必殺：氷柱千本',
     model:{kimono:0xdfeeff,hakama:0x3a6a9a,obi:0x9fdcff,band:0x9fdcff,hair:0xe8f4ff,skin:0xf4dcd0,eye:0x9fdcff,glow:0x9fdcff,weapon:'staff',longhair:true},
     alt:{kimono:0xffdfe8,hakama:0x9a3a5a},
-    atk:mkAtk({dmg:0.84,dur:1.08,lunge:0.4,range:3.6,launchRange:3.3,airRange:3.5,stand:2.3,launchStand:2.0,fxd:2.0,fxs:1.2}),sp:{n:5,iv:0.16,dmg:6,fin:15,tFin:1.8,tEnd:2.3,name:'氷柱千本'}},
+    atk:mkAtk({dmg:0.84,dur:1.08,lunge:0.4,range:3.6,launchRange:3.3,airRange:3.5,stand:2.3,launchStand:2.0,fxd:2.0,fxs:1.2}),sp:{n:5,iv:0.16,dmg:6,fin:15,tFin:1.8,tEnd:2.3,name:'氷柱千本',pat:'ring',fx:'pillar',ff:'pillar',c2:0xeaf8ff,txt:'氷結'}},
   homura:{key:'homura',name:'焔',en:'HOMURA',glow:0xff4a2a,spd:1.05,dsp:1.0,def:1.12,R:2.8,
     note:'炎の二刀流。守りは脆いが攻撃力が高い。必殺：業火連斬',
     model:{kimono:0x1a1a22,hakama:0x7a1a14,obi:0xff4a2a,band:0xff4a2a,hair:0xc8283a,skin:0xe6bd98,eye:0xff4a2a,glow:0xff4a2a,weapon:'katana',blade:1.0,dual:true},
     alt:{kimono:0x1a3a6a,hakama:0x14204a},
-    atk:mkAtk({dmg:1.0,dur:0.96,lunge:1.1,range:2.8,launchRange:2.8,airRange:3.0}),sp:{n:5,iv:0.15,dmg:7,fin:20,tFin:1.7,tEnd:2.3,name:'業火連斬'}},
+    atk:mkAtk({dmg:1.0,dur:0.96,lunge:1.1,range:2.8,launchRange:2.8,airRange:3.0}),sp:{n:5,iv:0.15,dmg:7,fin:20,tFin:1.7,tEnd:2.3,name:'業火連斬',pat:'ring',fx:'fire',ff:'nova',c2:0xffb050,txt:'業火'}},
   hisui:{key:'hisui',name:'翡翠',en:'HISUI',glow:0x3ae0b0,spd:0.98,dsp:1.0,def:0.82,R:2.8,
     note:'守りの剣士。打たれ強く、安定して戦える。必殺：翡翠千刃',
     model:{kimono:0x2a8a6a,hakama:0x14302a,obi:0xe8e0c8,band:0x3ae0b0,hair:0x14302a,skin:0xf1c9a5,eye:0x3ae0b0,glow:0x3ae0b0,weapon:'katana',hat:0x6a5a3a},
     alt:{kimono:0x8a6a2a,hakama:0x30240f},
-    atk:mkAtk({dmg:0.95,dur:1.0,range:2.8,launchRange:2.8,airRange:3.0}),sp:{n:4,iv:0.2,dmg:7,fin:17,tFin:1.7,tEnd:2.3,name:'翡翠千刃'}},
+    atk:mkAtk({dmg:0.95,dur:1.0,range:2.8,launchRange:2.8,airRange:3.0}),sp:{n:4,iv:0.2,dmg:7,fin:17,tFin:1.7,tEnd:2.3,name:'翡翠千刃',pat:'ring',rot:-1,fx:'cross',ff:'cross',c2:0xb0ffe8,txt:'翡翠'}},
   miyabi:{key:'miyabi',name:'雅',en:'MIYABI',glow:0xd98ad0,spd:0.97,dsp:1.0,def:1.04,R:3.0,gain:1.5,
     note:'双扇の舞姫。必殺ゲージが早く溜まり、必殺を連発できる。必殺：雅乱舞',
     model:{kimono:0x9a5ac8,hakama:0x2a1a3a,obi:0xf2d28a,band:0xd98ad0,hair:0x2a1a3a,skin:0xf4dcd0,eye:0xd98ad0,glow:0xd98ad0,weapon:'fan',dual:true,longhair:true,gain:1.5},
     alt:{kimono:0xe8c0d0,hakama:0x8a2a4a},
-    atk:mkAtk({dmg:0.92,dur:0.85,lunge:0.9,range:3.0,launchRange:3.0,airRange:3.2}),sp:{n:6,iv:0.13,dmg:5,fin:15,tFin:1.7,tEnd:2.25,name:'雅乱舞'}},
+    atk:mkAtk({dmg:0.92,dur:0.85,lunge:0.9,range:3.0,launchRange:3.0,airRange:3.2}),sp:{n:6,iv:0.13,dmg:5,fin:15,tFin:1.7,tEnd:2.25,name:'雅乱舞',pat:'spiral',fx:'petal',ff:'sakura',c2:0xf0b8ff,txt:'雅'}},
   arashi:{key:'arashi',name:'嵐',en:'ARASHI',glow:0x9aff6a,spd:1.22,dsp:1.35,def:1.0,R:2.6,
     note:'疾風の剣士。最速の移動で斬り込む。必殺：疾風千裂',
     model:{kimono:0x2a4a3a,hakama:0x14201a,obi:0x9aff6a,band:0x9aff6a,hair:0x14302a,skin:0xe6bd98,eye:0x9aff6a,glow:0x9aff6a,weapon:'katana',blade:0.95,scarf:0x9aff6a},
     alt:{kimono:0x4a2a5a,hakama:0x20143a},
-    atk:mkAtk({dmg:0.95,dur:0.72,lunge:1.35,range:2.7,launchRange:2.7,airRange:2.9}),sp:{n:8,iv:0.1,dmg:4.5,fin:14,tFin:1.75,tEnd:2.3,name:'疾風千裂'}}
+    atk:mkAtk({dmg:0.95,dur:0.72,lunge:1.35,range:2.7,launchRange:2.7,airRange:2.9}),sp:{n:8,iv:0.1,dmg:4.5,fin:14,tFin:1.75,tEnd:2.3,name:'疾風千裂',pat:'line',fx:'pierce',ff:'cross',c2:0xd0ffb0,txt:'疾風'}}
 };
 const CHKEYS=['nagi','onimaru','kage','mio','raiga','momiji','gantetsu','kitsune','tsukikage','hisame','homura','hisui','miyabi','arashi'];
 function buildModel(c){
@@ -1519,19 +1519,48 @@ class Fighter{
     if(this.st>=0.75){ this.state='idle'; this.invuln=Math.max(this.invuln,0.3); this.juggle=0; this.st=0; }
   }
   startSpecial(foe){
-    this.gauge=0; this.state='special'; this.st=0; this.atk=null; this.buf=null; this.invuln=99; this.vel.set(0,0,0); this.sp={step:0}; this.spTarget=foe;
+    this.gauge=0; this.state='special'; this.st=0; this.atk=null; this.buf=null; this.invuln=99; this.vel.set(0,0,0); this.sp={step:0,a0:Math.atan2(foe.pos.z-this.pos.z,foe.pos.x-this.pos.x)+1.57}; this.spTarget=foe;
     foe.frozen=true; foe.state='hit'; foe.atk=null; foe.buf=null; foe.vel.set(0,0,0); foe.stun=99; foe.juggle=0; foe.slammed=false;
     this.yaw=Math.atan2(foe.pos.x-this.pos.x,foe.pos.z-this.pos.z);
     game.cine=this; $('vig').style.opacity=1; sfx('charge'); banner(this.ch.sp.name,'必殺');
   }
   spSlash(foe,dmg,fin){
     foe.hp=Math.max(0,foe.hp-dmg*(rules.dm*RX.dm)*foe.dmgIn*this.dmgOut); foe.flash=1;
-    const cx=foe.pos.x,cy=foe.pos.y+1.2,cz=foe.pos.z;
-    spawnSlash(cx,cy,cz,rand(0,6.28),rand(-1.5,1.5),fin?3.2:2.4,this.color,fin?0.4:0.28,Math.random()<0.3);
-    spawnSlash(cx,cy,cz,rand(0,6.28),rand(-1.5,1.5),1.8,0xffffff,0.2,false);
-    burst(cx,cy,cz,fin?90:30,fin?12:9,0xffe0ee,0.4);
-    addHit(fin?0.14:0.07,fin?1.1:0.6,fin?9:2); sfx(fin?'heavy':'hit'); flashScreen(fin?'#fff':hexStr(this.color),fin?0.5:0.3);
-    if(fin){ burst(cx,cy,cz,50,14,this.color,0.5); spawnRing(cx,cz,this.color); }
+    const S=this.ch.sp,fx=S.fx||'x',c2=S.c2||0xffe0ee,cx=foe.pos.x,cy=foe.pos.y+1.2,cz=foe.pos.z,ya=this.yaw,col=this.color;
+    if(fx==='x'){
+      spawnSlash(cx,cy,cz,rand(0,6.28),rand(-1.5,1.5),fin?3.2:2.4,col,fin?0.4:0.28,Math.random()<0.3);
+      spawnSlash(cx,cy,cz,rand(0,6.28),rand(-1.5,1.5),1.8,0xffffff,0.2,false);
+      burst(cx,cy,cz,fin?90:30,fin?12:9,c2,0.4);
+    } else if(fx==='cross'){
+      spawnSlash(cx,cy,cz,ya,0.8,fin?3.6:2.6,col,0.26,false); spawnSlash(cx,cy,cz,ya,-0.8,fin?3.6:2.6,0xffffff,0.22,false);
+      burst(cx,cy,cz,fin?80:26,fin?12:8,c2,0.3);
+    } else if(fx==='pierce'){
+      spawnSlash(cx,cy,cz,ya,0.04,fin?4.6:3.6,col,0.18,false); spawnSlash(cx,cy,cz,ya,-0.05,fin?3.8:3.0,0xffffff,0.14,false);
+      burst(cx,cy,cz,fin?70:26,fin?15:11,c2,0.15);
+    } else if(fx==='wide'){
+      spawnSlash(cx,foe.pos.y+0.9,cz,ya,0,fin?4.2:3.2,col,0.3,true); spawnSlash(cx,foe.pos.y+1.5,cz,ya+0.6,0.3,2.4,0xffffff,0.22,true);
+      burst(cx,cy,cz,fin?80:30,fin?11:8,c2,0.5);
+    } else if(fx==='vert'||fx==='quake'){
+      spawnSlash(cx,cy,cz,ya,1.5708+rand(-0.15,0.15),fin?4.0:3.0,col,0.3,false);
+      burst(cx,foe.pos.y+0.2,cz,fin?70:30,fin?12:9,c2,0.9); spawnRing(cx,cz,col); addHit(0.03,fx==='quake'?1.0:0.5,0);
+    } else if(fx==='pillar'){
+      for(let h=0;h<4;h++)burst(cx+rand(-0.5,0.5),foe.pos.y+h*1.0,cz+rand(-0.5,0.5),fin?26:10,fin?7:5,h%2?c2:col,1.3);
+      spawnSlash(cx,cy,cz,ya,1.5708,2.6,col,0.24,false); spawnRing(cx,cz,col);
+    } else if(fx==='fire'){
+      burst(cx,cy,cz,fin?100:44,fin?11:8,col,0.8); burst(cx,cy,cz,24,6,c2,1.0); spawnRing(cx,cz,col);
+      spawnSlash(cx,cy,cz,rand(0,6.28),rand(-1.2,1.2),fin?3.0:2.2,col,0.26,false);
+    } else if(fx==='petal'){
+      burst(cx,cy,cz,fin?90:44,fin?9:6,c2,1.0); burst(cx,cy,cz,18,5,col,1.4);
+      spawnSlash(cx,cy,cz,rand(0,6.28),rand(-1.4,1.4),fin?3.0:2.2,col,0.3,Math.random()<0.5);
+    }
+    addHit(fin?0.14:0.07,fin?1.1:0.6,fin?9:2); sfx(fin?'heavy':'hit'); flashScreen(fin?'#fff':hexStr(col),fin?0.5:0.3);
+    if(fin){ burst(cx,cy,cz,50,14,col,0.5); spawnRing(cx,cz,col);
+      const fz=S.ff||'x';
+      if(fz==='nova'){ spawnRing(cx,cz,0xffffff); spawnRing(cx,cz,c2); burst(cx,cy,cz,120,16,c2,0.6); }
+      else if(fz==='pillar'){ for(let h=0;h<9;h++)burst(cx+rand(-0.4,0.4),foe.pos.y+h*1.05,cz+rand(-0.4,0.4),22,7,h%2?c2:col,1.2); flashScreen(hexStr(col),0.55); }
+      else if(fz==='cross'){ for(const t of[0.8,-0.8,2.3,-2.3])spawnSlash(cx,cy,cz,ya,t,5.2,t>0?col:c2,0.34,false); burst(cx,cy,cz,110,15,c2,0.3); }
+      else if(fz==='sakura'){ burst(cx,cy+0.5,cz,170,9,c2,1.2); burst(cx,cy,cz,60,12,col,0.8); spawnRing(cx,cz,c2); }
+    }
   }
   stateSpecial(dt,foe){
     const S=this.ch.sp,t=this.st; this.vel.set(0,0,0);
@@ -1540,7 +1569,12 @@ class Fighter{
         emit(px,py,pz,(this.pos.x-px)*1.8,(this.pos.y+1.2-py)*1.8+4,(this.pos.z-pz)*1.8,0.55,c.r,c.g,c.b); } }
     if(t<S.tFin){ foe.pos.y+=(2.0-foe.pos.y)*damp(6,dt); foe.onGround=foe.pos.y<=0.01; }
     if(this.sp.step<S.n&&t>=0.75+this.sp.step*S.iv){
-      const a=rand(0,6.28); this.pos.set(foe.pos.x+Math.cos(a)*2.0,foe.pos.y,foe.pos.z+Math.sin(a)*2.0);
+      const pt=S.pat||'around',i=this.sp.step,b=this.sp.a0; let a=rand(0,6.28),rr2=2.0,py=foe.pos.y;
+      if(pt==='ring'){ a=b+i*(6.283/S.n)*(S.rot||1); rr2=2.5; }
+      else if(pt==='spiral'){ a=b+i*2.4; rr2=3.4-i*(1.7/S.n); }
+      else if(pt==='line'){ a=b+(i%2?Math.PI:0)+(i>>1)*0.45; rr2=2.4; }
+      else if(pt==='above'){ a=b+i*1.9; rr2=1.5; py=foe.pos.y+2.6; }
+      this.pos.set(foe.pos.x+Math.cos(a)*rr2,py,foe.pos.z+Math.sin(a)*rr2);
       const r=Math.hypot(this.pos.x,this.pos.z); if(r>ARENA_R+1){ this.pos.x*=(ARENA_R+1)/r; this.pos.z*=(ARENA_R+1)/r; }
       this.yaw=Math.atan2(foe.pos.x-this.pos.x,foe.pos.z-this.pos.z); this.spSlash(foe,S.dmg,false); this.sp.step++;
     } else if(this.sp.step===S.n&&t>=S.tFin){
@@ -1548,7 +1582,7 @@ class Fighter{
       this.yaw=Math.atan2(foe.pos.x-this.pos.x,foe.pos.z-this.pos.z);
       this.spSlash(foe,S.fin,true); this.sp.step=S.n+1;
       foe.frozen=false; foe.state='hit'; foe.stun=0.7; foe.vel.set(0,-30,0); foe.slammed=true; foe.onGround=false; foe.pos.y=Math.max(foe.pos.y,0.2); foe.invuln=0;
-      banner('一閃','');
+      banner(S.txt||'一閃','');
     }
     if(this.sp.step===S.n+1&&t>=S.tEnd){ this.state='idle'; this.st=0; this.invuln=0.4; game.cine=null; this.spTarget=null; $('vig').style.opacity=0; }
   }
