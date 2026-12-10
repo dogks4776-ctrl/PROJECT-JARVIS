@@ -84,6 +84,8 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}#hud,#touch,#t
 .rm{display:flex;align-items:center;gap:10px;padding:7px 10px;border:1px solid #f2ecd655;border-radius:3px;background:#ffffff0c;font-size:13px}.rm .rt{flex:1;min-width:0}.rm b{color:var(--sakura)}
 .osec{margin:8px 0;padding:12px 14px;border:1.5px solid #f2ecd655;border-radius:6px;background:#ffffff0a;max-width:34em}.oh{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;letter-spacing:.1em;color:var(--moon);margin-bottom:8px}.oh i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--sakura);color:#2a0a18;font-size:15px}.osec .row{margin:8px 0}.osec .tip{margin:6px 0}.fr{display:flex;align-items:center;gap:8px;font-size:14px;margin:3px 0}.fr .dot{color:#7dff9a}.fr .off{color:#888}.fr button{font:inherit;font-size:12px;padding:2px 8px;color:var(--moon);background:#ffffff12;border:1px solid #f2ecd666;border-radius:3px;cursor:pointer}.rm.fv{border-color:var(--sakura)}.rm input{width:5.5em;font:inherit;font-size:13px;padding:5px;color:var(--moon);background:#ffffff12;border:1px solid #f2ecd688;border-radius:3px}.rtab{display:flex;gap:6px;margin:8px 0}.rtab .btn{padding:6px 12px;font-size:13px;letter-spacing:.06em}.rk{display:flex;gap:10px;padding:5px 8px;font-size:14px;border-bottom:1px solid #f2ecd622}.rk b{width:2em;color:var(--sakura)}.rk span{flex:1}.rk.me{background:#ff9fbf22}#notice{color:var(--gold,#e9c46a);font-size:13px;max-width:34em}.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:540px;margin-top:10px}.tile{font:inherit;text-align:left;color:#1a1030;border:none;border-radius:12px;padding:15px 16px 13px;cursor:pointer;transform:rotate(-1deg);box-shadow:0 5px 0 #0008;display:flex;flex-direction:column;gap:4px;min-height:80px}.tile:nth-child(even){transform:rotate(1deg)}.tile.big{grid-column:1/-1;min-height:92px}.tile b{font-size:22px;font-weight:900;letter-spacing:.08em}.tile span{font-size:12px;font-weight:700;opacity:.75;letter-spacing:.06em}.tile:active{transform:translateY(3px);box-shadow:0 2px 0 #0008}
 .pg{display:flex;flex-direction:column;gap:10px}.pg[hidden]{display:none}.pgh{display:flex;align-items:center;gap:14px;margin-bottom:2px}.pgt{font-family:var(--serif);font-size:24px;font-weight:800;letter-spacing:.2em;color:var(--sakura)}.btn.back{padding:8px 14px;font-size:14px;letter-spacing:.06em}
+.adm-in{position:absolute;right:max(12px,env(safe-area-inset-right,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));display:flex;gap:6px;align-items:center;opacity:.55}.adm-in:focus-within{opacity:1}.adm-in input{width:7.5em;font:inherit;font-size:12px;padding:6px;color:var(--moon);background:#ffffff10;border:1px solid #f2ecd655;border-radius:3px}.adm-in button{font:inherit;font-size:12px;padding:6px 9px;color:var(--moon);background:#ffffff10;border:1px solid #f2ecd655;border-radius:3px;cursor:pointer}
+.au{padding:8px 10px;margin:6px 0;border:1px solid #f2ecd633;border-radius:4px;background:#ffffff08;font-size:13px;max-width:34em}.au .ah{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.au .ah b{color:var(--sakura);font-size:15px}.au .as{opacity:.85}.au .ab{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.au .ab button,.au .ed button{font:inherit;font-size:12px;padding:4px 10px;color:var(--moon);background:#ffffff14;border:1px solid #f2ecd666;border-radius:3px;cursor:pointer}.au .ed{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.au .ed input{width:4.6em;font:inherit;font-size:13px;padding:4px;color:var(--moon);background:#ffffff12;border:1px solid #f2ecd688;border-radius:3px}.au .ed input.nm{width:8em}.au.ban{border-color:#ff4a5a}.tin.sel,#admRule{font:inherit;font-size:14px;padding:6px;color:var(--moon);background:#ffffff12;border:1.5px solid #f2ecd688;border-radius:3px}
 .btn.sm{font-size:16px;padding:10px 28px;letter-spacing:.2em}
 .tin{font:inherit;font-size:15px;width:9em;padding:8px 8px;color:var(--moon);background:#ffffff12;border:1.5px solid #f2ecd688;border-radius:3px;-webkit-user-select:text;user-select:text}
 #codeIn{font:inherit;font-weight:800;font-size:20px;width:5.4em;text-align:center;letter-spacing:.3em;text-transform:uppercase;padding:9px 6px;color:var(--moon);background:#ffffff12;border:1.5px solid #f2ecd688;border-radius:3px;-webkit-user-select:text;user-select:text}
@@ -191,7 +193,8 @@ html{color-scheme:dark}
       <div class="row"><button class="btn" id="gSignup">はじめて（新規登録）</button></div>
     </div>
     <div class="row"><button class="btn" id="gSkip" hidden>ログインせずに遊ぶ</button></div>
-  </div></div>
+  </div>
+  <div class="adm-in"><input id="admCode" type="password" maxlength="20" placeholder="管理者コード" autocomplete="off"><button id="admGo">管理</button></div></div>
   <div id="rec" hidden><div class="rbox"><h3>戦績</h3><div id="recBody"></div><div class="rh" style="margin-top:12px">ランキング（みんなの記録）</div><div class="rtab" id="rtab"><button class="btn on" data-rk="w">勝利数</button><button class="btn" data-rk="bs">最高連勝</button><button class="btn" data-rk="cw">協力WAVE</button></div><div id="rankBox"></div><div class="row" style="justify-content:center;margin-top:10px"><button class="btn" id="recClose">閉じる</button><button class="btn" id="recReset">戦績を消す</button></div></div></div>
   <div id="menu" hidden>
     <div id="brand"><h1>桜閃</h1>
@@ -205,6 +208,7 @@ html{color-scheme:dark}
         <button class="tile" style="background:#7dff9a" id="recBtn"><b>戦績・ランキング</b><span>記録を見る</span></button>
         <button class="tile" style="background:#c3a6ff" data-go="rules"><b>ルール設定</b><span>本数・時間・ダメージ</span></button>
         <button class="tile" style="background:#f2ecd6" data-go="help"><b>あそびかた</b><span>操作と連続技</span></button>
+        <button class="tile" style="background:#8a8fa8" id="admTile" data-go="admin" hidden><b>管理者</b><span>ユーザー・運営の設定</span></button>
       </div>
     </div>
     <div class="pg" data-pg="chars" hidden>
@@ -278,7 +282,7 @@ html{color-scheme:dark}
       <div class="osec"><div class="oh"><i>3</i>開いている部屋から入る</div>
         <div id="acct" class="tip"></div>
         <div id="acctForm" hidden><div class="tip">ユーザー名とパスワードを決めて「はじめて」を押します。2回目からは「ログイン」を押します。</div><div class="row"><input class="tin" id="uName" maxlength="10" placeholder="ユーザー名" autocomplete="username" autocapitalize="off"><input class="tin" id="uPass" type="password" maxlength="40" placeholder="パスワード" autocomplete="current-password"></div><div class="row"><button class="btn start sm" id="loginBtn">ログイン</button><button class="btn" id="signupBtn">はじめて（新規登録）</button></div></div>
-        <div id="acctOn" hidden><div class="row"><span id="acctName"></span><button class="btn sm" id="logoutBtn">ログアウト</button></div><div class="tip" id="onCnt"></div><div class="oh" style="font-size:14px;margin-top:6px">フレンド</div><div class="row"><input class="tin" id="frName" maxlength="10" placeholder="友達のユーザー名" autocomplete="off"><button class="btn" id="frAdd">追加</button></div><div id="frMsg" class="tip"></div><div id="frList"></div></div>
+        <div id="acctOn" hidden><div class="row"><span id="acctName"></span><button class="btn sm" id="logoutBtn">ログアウト</button></div><div class="tip" id="onCnt"></div><div class="oh" style="font-size:14px;margin-top:6px">フレンド</div><div class="row"><input class="tin" id="frName" maxlength="10" placeholder="友達のユーザー名" autocomplete="off"><button class="btn" id="frAdd">追加</button></div><div id="frMsg" class="tip"></div><div id="frList"></div><div class="oh" style="font-size:14px;margin-top:8px">パスワードを変える</div><div class="row"><input class="tin" id="newPw" type="password" maxlength="40" placeholder="新しいパスワード" autocomplete="new-password"><button class="btn" id="pwChg">変更</button></div><div id="pwMsg" class="tip"></div></div>
         <div id="roomList"></div>
         <button id="listBtn" hidden></button>
       </div>
@@ -293,6 +297,19 @@ html{color-scheme:dark}
       <div class="row"><span class="lab">ダメージ</span><button class="btn" data-r="dm" data-v="0.7">小</button><button class="btn on" data-r="dm" data-v="1">ふつう</button><button class="btn" data-r="dm" data-v="1.4">大</button></div>
       <div class="tip">オンラインでは、部屋を作った人の設定が使われます。</div>
     </div>
+    </div>
+    <div class="pg" data-pg="admin" hidden>
+    <div class="pgh"><button class="btn back" data-go="home">← もどる</button><span class="pgt">管理者メニュー</span><button class="btn back" id="admOut">ログアウト</button></div>
+      <div id="admSetup" class="tip" hidden></div>
+      <div id="admBody">
+      <div class="osec"><div class="oh">ユーザー</div><div class="row"><button class="btn" id="admReload">読み込み直す</button></div><div id="admMsg" class="tip"></div><div id="admUsers"></div></div>
+      <div class="osec"><div class="oh">いまの部屋</div><div id="admRooms"></div></div>
+      <div class="osec"><div class="oh">運営（すぐ全員に反映）</div>
+        <div class="row"><input class="tin" id="admNotice" maxlength="100" placeholder="お知らせの文" style="width:17em"><button class="btn" id="admNoticeSave">保存</button><button class="btn" id="admNoticeClr">消す</button></div>
+        <div class="row"><span class="lab" style="min-width:0">今日のルール</span><select id="admRule"><option value="-1">自動（曜日どおり）</option><option value="0">日：月面の日</option><option value="1">月：疾風の日</option><option value="2">火：一撃必殺の日</option><option value="3">水：必殺連発の日</option><option value="4">木：重戦車の日</option><option value="5">金：超重力の日</option><option value="6">土：全部盛りの日</option></select><button class="btn" id="admRuleSave">変える</button></div>
+      </div>
+      <div class="osec"><div class="oh">パスワードについて</div><div class="tip">パスワードは Firebase が見えない形で守っていて、管理者にも見えません（見えない方が友達のためになります）。忘れた人は、下の手順で直せます。<br>1. Firebase の「Authentication → ユーザー」で、その人のアカウントを削除します。<br>2. その人が、同じユーザー名で「はじめて（新規登録）」をやり直します。<br>3. このメニューのユーザー一覧に同じ名前が2つ並ぶので、新しい方の「引き継ぎ」を押すと、戦績とフレンドが移ります。</div></div>
+      </div>
     </div>
     <div class="pg" data-pg="help" hidden>
     <div class="pgh"><button class="btn back" data-go="home">← もどる</button><span class="pgt">あそびかた</span></div>
@@ -346,7 +363,7 @@ const DAILY=[
   {n:'重戦車の日',d:'ダメージが0.6倍。長い持久戦',dm:0.6},
   {n:'超重力の日',d:'重力が強く、ジャンプが低い',grav:1.6},
   {n:'全部盛りの日',d:'低重力・高速・ゲージ2倍・ダメージ1.4倍',grav:0.7,spd:1.15,gm:2,dm:1.4}];
-function todayRule(){ return new Date().getDay(); }
+function todayRule(){ try{ if(fb&&fb.ruleOv!=null&&fb.ruleOv>=0&&fb.ruleOv<=6)return fb.ruleOv; }catch(e){} return new Date().getDay(); }
 let REC=null;
 function recLoad(){ if(REC)return REC; let r=null; try{ r=JSON.parse(localStorage.getItem('sakurasen_rec')||'null'); }catch(e){} if(!r||!r.modes)r={w:0,l:0,streak:0,best:0,modes:{},chars:{},coop:0}; REC=r; return r; }
 function recSave(){ try{ localStorage.setItem('sakurasen_rec',JSON.stringify(REC)); }catch(e){} try{ fbPushRec(); }catch(e){} }
@@ -423,7 +440,7 @@ function updateLobby(){
 
 /* ---------- accounts & public rooms (Firebase) ---------- */
 const FB_CONFIG={apiKey:"AIzaSyC71qhpt6Hzd0CUueasxpnDpAI_l2T4neQ",authDomain:"sakurasen.firebaseapp.com",databaseURL:"https://sakurasen-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"sakurasen",storageBucket:"sakurasen.firebasestorage.app",messagingSenderId:"679241306780",appId:"1:679241306780:web:32a97c02a6b46a65e25359"}; /* ← ここにFirebaseの設定（apiKey 等）を入れると、ログインと部屋一覧が使えます */
-const fb={fr:{},pres:{},cnt:0,pw:'',ok:false,loading:false,failed:false,user:null,db:null,auth:null,pub:false,offset:0,room:null,hb:0,watching:false,rooms:{}};
+const fb={adminAcct:false,admin:false,ruleOv:null,banMsg:'',dn:'',fr:{},pres:{},cnt:0,pw:'',ok:false,loading:false,failed:false,user:null,db:null,auth:null,pub:false,offset:0,room:null,hb:0,watching:false,rooms:{}};
 const FB_VER='10.12.2', MODEJP={duel:'サシ',br:'乱戦',team:'チーム戦',coop:'協力'};
 function fbInit(cb){
   if(!FB_CONFIG){ renderAcct(); return; }
@@ -435,7 +452,7 @@ function fbInit(cb){
         if(!window.firebase.apps.length)window.firebase.initializeApp(FB_CONFIG);
         fb.auth=window.firebase.auth(); fb.db=window.firebase.database(); fb.ok=true; fb.loading=false;
         fb.auth.onAuthStateChanged(u=>{ fb.user=u||null; if(!u)fb.pub=false; renderAcct(); fbWatch(); fbSession(); });
-        fb.db.ref('.info/serverTimeOffset').on('value',sn=>{ fb.offset=sn.val()||0; }); try{ fb.db.ref('config/notice').once('value',sn=>{ const v=sn.val(); if(v&&typeof v==='string'){ $('notice').textContent='お知らせ：'+v.slice(0,120); $('notice').hidden=false; } }); }catch(e){}
+        fb.db.ref('.info/serverTimeOffset').on('value',sn=>{ fb.offset=sn.val()||0; }); try{ fb.db.ref('config/notice').on('value',sn=>{ const v=sn.val(); if(v&&typeof v==='string'){ $('notice').textContent='お知らせ：'+v.slice(0,120); $('notice').hidden=false; } else $('notice').hidden=true; }); fb.db.ref('config/rule').on('value',sn=>{ const v=sn.val(); fb.ruleOv=(typeof v==='number')?v:null; try{ syncDaily(); }catch(e){} }); }catch(e){}
         cb&&cb();
       }catch(e){ fb.failed=true; fb.loading=false; renderAcct(); } return; }
     const sc=document.createElement('script'); sc.src=urls[i]; sc.onload=()=>next(i+1); sc.onerror=()=>{ fb.failed=true; fb.loading=false; renderAcct(); };
@@ -461,10 +478,11 @@ function gateSync(){
   $('gForm').hidden=!fb.ok; $('gSkip').hidden=!fb.failed; const m=$('gMsg');
   if(fb.failed)m.textContent='ログイン機能を読み込めませんでした。通信を確認して再読み込みしてください。';
   else if(!fb.ok)m.textContent='読み込み中…';
+  else if(fb.banMsg){ m.textContent=fb.banMsg; }
   else if(m.textContent==='読み込み中…'||!m.textContent)m.textContent='ユーザー名とパスワードを入れてください。';
 }
 function fbKey(n){ return fbEmail(n).split('@')[0]; }
-function fbName(){ return (fb.user&&fb.user.displayName)||'名無し'; }
+function fbName(){ return fb.dn||(fb.user&&fb.user.displayName)||'名無し'; }
 function renderAcct(){
   const a=$('acct'),f=$('acctForm'),o=$('acctOn'); if(!a)return; gateSync();
   if(!FB_CONFIG){ a.textContent='ユーザー名でのログインと部屋一覧は、準備中です。いまはコードで友達とつながれます。'; f.hidden=true; o.hidden=true; $('pubBtn').hidden=true; $('pubTip').hidden=true; return; }
@@ -516,15 +534,22 @@ function renderRooms(){
 /* ---- Firebase extras: cloud records, ranking, presence, friends, prefs ---- */
 function fbSession(){
   if(!fb.ok)return;
-  if(!fb.user){ fb.fr={}; fb.pres={}; try{ fb.db.ref('presence').off(); fb.db.ref('users').off(); }catch(e){} renderFr(); return; }
+  if(!fb.user){ fb.fr={}; fb.pres={}; fb.adminAcct=false; fb.admin=false; fb.dn=''; $('admTile').hidden=true; try{ fb.db.ref('presence').off(); fb.db.ref('users').off(); }catch(e){} renderFr(); return; }
   const uid=fb.user.uid;
+  fb.adminAcct=(fb.user.email===ADMIN_EMAIL); fb.admin=false; fb.banMsg=''; fb.dn=''; $('admTile').hidden=!fb.adminAcct;
+  if(fb.adminAcct){
+    try{ fb.db.ref('presence').on('value',sn=>{ fb.pres=sn.val()||{}; fb.cnt=Object.keys(fb.pres).length; }); fb.db.ref('admins/'+uid).once('value',sn=>{ fb.admin=(sn.val()===true); admRender(); }); }catch(e){}
+    return;
+  }
+  try{ fb.db.ref('banned/'+uid).once('value',sn=>{ if(sn.val()===true){ fb.banMsg='このアカウントは利用停止中です。'; try{ fbUnpublish(); }catch(e){} fb.auth.signOut(); } }); fb.db.ref('users/'+uid+'/dn').once('value',sn=>{ const v=sn.val(); if(typeof v==='string')fb.dn=v; renderAcct(); }); }catch(e){}
   try{
     const pr=fb.db.ref('presence/'+uid);
     fb.db.ref('.info/connected').on('value',sn=>{ if(sn.val()===true&&fb.user){ pr.onDisconnect().remove(); pr.set(1); } });
     fb.db.ref('presence').on('value',sn=>{ const v=sn.val()||{}; fb.pres=v; fb.cnt=Object.keys(v).length; const e=$('onCnt'); if(e)e.textContent='いまオンライン：'+fb.cnt+'人'; renderFr(); });
     fb.db.ref('users/'+uid+'/fr').on('value',sn=>{ fb.fr=sn.val()||{}; renderFr(); renderRooms(); });
     fb.db.ref('users/'+uid+'/rec').once('value',sn=>{ const c=sn.val(), l=recLoad();
-      if(c&&c.modes!==undefined||c&&(c.w||c.l)){ c.modes=c.modes||{}; c.chars=c.chars||{}; if((c.w||0)+(c.l||0)>=l.w+l.l){ REC=c; recSaveLocal(); } else fbPushRec(); }
+      if(c&&c.adm&&c.adm!==l.adm){ c.modes=c.modes||{}; c.chars=c.chars||{}; c.w=c.w||0; c.l=c.l||0; c.best=c.best||0; c.streak=c.streak||0; c.coop=c.coop||0; REC=c; recSaveLocal(); fbBoard(); }
+      else if(c&&c.modes!==undefined||c&&(c.w||c.l)){ c.modes=c.modes||{}; c.chars=c.chars||{}; if((c.w||0)+(c.l||0)>=l.w+l.l){ REC=c; recSaveLocal(); } else fbPushRec(); }
       else if(l.w+l.l>0)fbPushRec(); else fbBoard(); });
     fb.db.ref('users/'+uid+'/pf').once('value',sn=>{ const p=sn.val(); if(!p)return;
       try{ if(p.me&&CH[p.me]&&game.state==='menu')selectChar(p.me);
@@ -533,16 +558,16 @@ function fbSession(){
 }
 function recSaveLocal(){ try{ localStorage.setItem('sakurasen_rec',JSON.stringify(REC)); }catch(e){} }
 function fbBoard(){
-  if(!fb.ok||!fb.user)return; const r=recLoad();
+  if(!fb.ok||!fb.user||fb.adminAcct)return; const r=recLoad();
   try{ fb.db.ref('board/'+fb.user.uid).set({n:fbName(),w:r.w||0,l:r.l||0,bs:r.best||0,cw:r.coop||0,t:window.firebase.database.ServerValue.TIMESTAMP}); }catch(e){}
 }
 function fbPushRec(){
-  if(!fb.ok||!fb.user)return;
+  if(!fb.ok||!fb.user||fb.adminAcct)return;
   try{ fb.db.ref('users/'+fb.user.uid+'/rec').set(recLoad()); }catch(e){}
   fbBoard();
 }
 function fbPushPf(){
-  if(!fb.ok||!fb.user)return;
+  if(!fb.ok||!fb.user||fb.adminAcct)return;
   try{ fb.db.ref('users/'+fb.user.uid+'/pf').set({me:sel.me,st:sel.stage}); }catch(e){}
 }
 let rankKey='w';
@@ -580,6 +605,85 @@ function frAdd(){
     if(u===fb.user.uid){ m.textContent='自分は追加できません。'; return; }
     fb.db.ref('users/'+fb.user.uid+'/fr/'+u).set(n).then(()=>{ m.textContent=n+' さんを追加しました。'; $('frName').value=''; }).catch(()=>{ m.textContent='追加できませんでした。'; });
   },()=>{ m.textContent='追加できませんでした。'; });
+}
+/* ---- 管理者 ---- */
+const ADMIN_EMAIL='admin@sakurasen.app';
+function admLogin(){
+  const M=$('gMsg'), c=($('admCode').value||'').trim();
+  if(!fb.ok){ M.textContent='まだ準備中です。少し待ってください。'; return; }
+  if(c.length<4){ M.textContent='管理者コードは4文字以上です。'; return; }
+  const pw='sakurasen-'+c; M.textContent='管理者を確認中…';
+  fb.auth.signInWithEmailAndPassword(ADMIN_EMAIL,pw).catch(e=>{
+    const k=(e&&e.code)||''; if(k.indexOf('too-many')>=0)throw e;
+    return fb.auth.createUserWithEmailAndPassword(ADMIN_EMAIL,pw).then(cr=>cr.user.updateProfile({displayName:'管理者'})).catch(e2=>{ const k2=(e2&&e2.code)||''; if(k2.indexOf('email-already-in-use')>=0)throw {code:'adm-wrong'}; throw e2; });
+  }).then(()=>{ $('admCode').value=''; M.textContent=''; }).catch(e=>{ const k=(e&&e.code)||''; M.textContent=(k==='adm-wrong'||k.indexOf('wrong-password')>=0||k.indexOf('invalid-credential')>=0)?'管理者コードが違います。':fbErr(e); });
+}
+function admEl(tag,cls,txt){ const e=document.createElement(tag); if(cls)e.className=cls; if(txt!==undefined)e.textContent=txt; return e; }
+function admBtn(t,fn){ const b=admEl('button','',t); b.addEventListener('click',()=>{ sfx('ui'); fn(b); }); return b; }
+function admConfirm(b,t,fn){ if(b.getAttribute('data-c')==='1'){ fn(); return; } b.setAttribute('data-c','1'); const o=b.textContent; b.textContent=t; setTimeout(()=>{ b.setAttribute('data-c','0'); b.textContent=o; },3500); }
+function admRender(){
+  const su=$('admSetup'), bd=$('admBody'); if(!su)return;
+  if(!fb.adminAcct){ su.hidden=true; bd.hidden=true; return; }
+  if(!fb.admin){ su.hidden=false; bd.hidden=true; su.textContent='管理者の登録がまだです。Firebase の「Realtime Database → データ」で、「admins」の下に、次のIDを名前にして、値を true にして追加してください。登録したら、ログインし直します。 ID：'+fb.user.uid; return; }
+  su.hidden=true; bd.hidden=false;
+}
+function admLoad(){
+  if(!fb.adminAcct||!fb.admin)return; const M=$('admMsg'); M.textContent='読み込み中…';
+  fb.db.ref('board').once('value',sn=>{
+    const a=[]; sn.forEach(c=>{ const v=c.val(); if(v)a.push({id:c.key,v:v}); });
+    fb.db.ref('banned').once('value',bs=>{
+      const ban=bs.val()||{}; M.textContent=a.length?('登録ユーザー：'+a.length+'人　／　オンライン：'+fb.cnt+'人'):'まだユーザーがいません。';
+      a.sort((x,y)=>String(x.v.n).localeCompare(String(y.v.n)));
+      const box=$('admUsers'); box.textContent='';
+      for(const o of a){ const v=o.v, d=admEl('div','au'+(ban[o.id]?' ban':'')), h=admEl('div','ah');
+        h.appendChild(admEl('b','',v.n||'名無し')); h.appendChild(admEl('span','as',(v.w||0)+'勝 '+(v.l||0)+'敗　連勝'+(v.bs||0)+'　WAVE'+(v.cw||0))); h.appendChild(admEl('span','',fb.pres[o.id]?'● オンライン':'○')); if(ban[o.id])h.appendChild(admEl('span','','【停止中】'));
+        d.appendChild(h); const ab=admEl('div','ab');
+        ab.appendChild(admBtn('編集',()=>admEdit(d,o)));
+        ab.appendChild(admBtn('戦績を0に',(b)=>admConfirm(b,'本当に？',()=>admSetRec(o.id,v.n,0,0,0,0))));
+        ab.appendChild(admBtn(ban[o.id]?'停止を解除':'利用停止',(b)=>admConfirm(b,'本当に？',()=>{ fb.db.ref('banned/'+o.id).set(ban[o.id]?null:true).then(admLoad); })));
+        const twin=a.find(x=>x.id!==o.id&&x.v.n===v.n&&(x.v.t||0)<(v.t||0));
+        if(twin)ab.appendChild(admBtn('引き継ぎ（古い同名から）',(b)=>admConfirm(b,'本当に？',()=>admMigrate(twin.id,o.id,v.n))));
+        d.appendChild(ab); box.appendChild(d); }
+    });
+  },()=>{ M.textContent='読めませんでした。ルールと管理者の登録を確認してください。'; });
+}
+function admSetRec(id,name,w,l,bs,cw){
+  const t=Date.now();
+  return Promise.all([fb.db.ref('board/'+id).update({n:name,w:w,l:l,bs:bs,cw:cw}),fb.db.ref('users/'+id+'/rec').update({w:w,l:l,best:bs,coop:cw,streak:0,adm:t})]).then(admLoad).catch(()=>{ $('admMsg').textContent='保存できませんでした。'; });
+}
+function admEdit(d,o){
+  const v=o.v; const old=d.querySelector('.ed'); if(old){ old.remove(); return; }
+  const ed=admEl('div','ed'), mk=(val,cls,ph)=>{ const i=document.createElement('input'); i.value=val; i.className=cls||''; i.placeholder=ph||''; if(!cls)i.inputMode='numeric'; return i; };
+  const n=mk(v.n||'','nm','名前'), w=mk(v.w||0,'','勝'), l=mk(v.l||0,'','敗'), bs=mk(v.bs||0,'','連勝'), cw=mk(v.cw||0,'','WAVE');
+  [n,w,l,bs,cw].forEach(x=>ed.appendChild(x));
+  ed.appendChild(admBtn('保存',()=>{ const nm=n.value.trim().slice(0,10)||v.n; const num=x=>Math.max(0,Math.min(99999,parseInt(x.value,10)||0));
+    fb.db.ref('users/'+o.id+'/dn').set(nm); admSetRec(o.id,nm,num(w),num(l),num(bs),num(cw)); }));
+  d.appendChild(ed);
+}
+function admMigrate(oldId,newId,name){
+  const M=$('admMsg'); M.textContent='引き継ぎ中…';
+  fb.db.ref('users/'+oldId).once('value',sn=>{ const u=sn.val()||{}; const t=Date.now();
+    if(u.rec)u.rec.adm=t;
+    const ops=[]; if(u.rec||u.pf||u.fr||u.dn)ops.push(fb.db.ref('users/'+newId).update(u));
+    fb.db.ref('board/'+oldId).once('value',bn=>{ const b=bn.val()||{};
+      ops.push(fb.db.ref('board/'+newId).update({n:name,w:b.w||0,l:b.l||0,bs:b.bs||0,cw:b.cw||0}));
+      ops.push(fb.db.ref('names/'+fbKey(name)).set(newId));
+      Promise.all(ops).then(()=>Promise.all([fb.db.ref('board/'+oldId).remove(),fb.db.ref('users/'+oldId).remove()])).then(()=>{ M.textContent='引き継ぎました。'; admLoad(); }).catch(()=>{ M.textContent='引き継げませんでした。'; });
+    });
+  });
+}
+function admRooms(){
+  const box=$('admRooms'); if(!box||!fb.adminAcct||!fb.admin)return; box.textContent='';
+  fb.db.ref('rooms').once('value',sn=>{ let n=0; sn.forEach(c=>{ const r=c.val(); if(!r)return; n++; const d=admEl('div','au'), h=admEl('div','ah'); h.appendChild(admEl('b','',c.key)); h.appendChild(admEl('span','as',(r.hn||'')+'　'+(MODEJP[r.m]||r.m)+'　'+r.c+'/'+r.n+'人'+(r.lk?'　🔒':'')));
+    h.appendChild(admBtn('閉じる',(b)=>admConfirm(b,'本当に？',()=>{ fb.db.ref('rooms/'+c.key).remove().then(admRooms); }))); d.appendChild(h); box.appendChild(d); });
+    if(!n)box.textContent='いま公開されている部屋はありません。'; });
+}
+function admRefresh(){ admRender(); if(fb.adminAcct&&fb.admin){ admLoad(); admRooms(); try{ fb.db.ref('config/notice').once('value',sn=>{ $('admNotice').value=sn.val()||''; }); $('admRule').value=String(fb.ruleOv==null?-1:fb.ruleOv); }catch(e){} } }
+function pwChange(){
+  const p=$('newPw').value, m=$('pwMsg'); if(!fb.user||fb.adminAcct)return;
+  if(p.length<6){ m.textContent='6文字以上にしてください。'; return; }
+  m.textContent='変更中…';
+  fb.user.updatePassword(p).then(()=>{ $('newPw').value=''; m.textContent='パスワードを変えました。次からは新しいパスワードで入ります。'; }).catch(e=>{ const k=(e&&e.code)||''; m.textContent=k.indexOf('requires-recent-login')>=0?'いちどログアウトして、ログインし直してから、もう一度やってください。':fbErr(e); });
 }
 function hostRoom(){
   if(!window.Peer){ setOnMsg('オンライン機能を読み込めませんでした。通信を確認して再読み込みしてください。'); return; }
@@ -2288,8 +2392,16 @@ $('signupBtn').addEventListener('click',()=>{ audioInit(); sfx('ui'); if(fb.ok)f
 $('gLogin').addEventListener('click',()=>{ try{ audioInit(); sfx('ui'); }catch(e){} if(!fb.ok){ $('gMsg').textContent='まだ準備中です。少し待ってください。'; return; } try{ fbAuth(false,true); }catch(e){ $('gMsg').textContent='エラー：'+e.message; } });
 $('gSignup').addEventListener('click',()=>{ try{ audioInit(); sfx('ui'); }catch(e){} if(!fb.ok){ $('gMsg').textContent='まだ準備中です。少し待ってください。'; return; } try{ fbAuth(true,true); }catch(e){ $('gMsg').textContent='エラー：'+e.message; } });
 $('gPass').addEventListener('keydown',e=>{ if(e.key==='Enter'){ if(fb.ok)fbAuth(false,true); } });
+$('admGo').addEventListener('click',()=>{ try{ audioInit(); }catch(e){} try{ admLogin(); }catch(e){ $('gMsg').textContent='エラー：'+e.message; } });
+$('admCode').addEventListener('keydown',e=>{ if(e.key==='Enter'){ try{ admLogin(); }catch(_){} } });
+$('admOut').addEventListener('click',()=>{ sfx('ui'); $('logoutBtn').click(); });
+$('pwChg').addEventListener('click',()=>{ sfx('ui'); pwChange(); });
+$('admReload').addEventListener('click',()=>{ sfx('ui'); admRefresh(); });
+$('admNoticeSave').addEventListener('click',()=>{ sfx('ui'); const v=($('admNotice').value||'').trim().slice(0,100); fb.db.ref('config/notice').set(v||null).then(()=>{ $('admMsg').textContent=v?'お知らせを出しました。':'お知らせを消しました。'; }); });
+$('admNoticeClr').addEventListener('click',()=>{ sfx('ui'); $('admNotice').value=''; fb.db.ref('config/notice').set(null).then(()=>{ $('admMsg').textContent='お知らせを消しました。'; }); });
+$('admRuleSave').addEventListener('click',()=>{ sfx('ui'); const v=parseInt($('admRule').value,10); fb.db.ref('config/rule').set(v>=0?v:null).then(()=>{ $('admMsg').textContent=v>=0?'今日のルールを変えました。':'今日のルールを自動に戻しました。'; }); });
 $('gSkip').addEventListener('click',()=>{ sfx('ui'); gateSkip=true; gateSync(); });
-$('logoutBtn').addEventListener('click',()=>{ sfx('ui'); if(fb.ok){ fbUnpublish(); fb.auth.signOut(); fbWatch(); renderRooms(); } });
+$('logoutBtn').addEventListener('click',()=>{ sfx('ui'); if(fb.ok){ fbUnpublish(); fb.banMsg=''; fb.auth.signOut(); fbWatch(); renderRooms(); } });
 $('pubBtn').addEventListener('click',()=>{ sfx('ui'); fb.pub=!fb.pub; renderAcct(); if(!fb.pub)fbUnpublish(); else if(net.role==='host'&&$('roomCode').textContent)fbPublish($('roomCode').textContent); });
 $('listBtn').addEventListener('click',()=>{ audioInit(); sfx('ui'); fbInit(()=>{ listOpen=!listOpen; if(listOpen&&!fb.user)$('acct').textContent='部屋の一覧を見るには、ログインしてください。'; fbWatch(); renderRooms(); }); });
 $('hostBtn').addEventListener('click',()=>{ audioInit(); hostRoom(); });
@@ -2300,6 +2412,7 @@ function goPage(p){
   const on=$('onPanel'); on.hidden=(p!=='online'); if(p==='online'){ renderAcct(); fbInit(); }
   fbWatch(); $('menu').scrollTop=0;
   if(p==='home')homeInfo();
+  if(p==='admin')admRefresh();
 }
 function homeInfo(){ const e=$('homeNote'); if(e)e.textContent=sel.daily?'今日のルール：'+DAILY[todayRule()].n+'（ONで遊べます）':''; }
 function chLabel(){ const n=(CH[sel.me]&&CH[sel.me].name)||''; const t=$('tileCh'); if(t)t.textContent='いま：'+n; document.querySelectorAll('.curCh').forEach(x=>{ x.textContent=n; }); }
