@@ -105,6 +105,7 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--moon);overflow:
 @media (max-width:760px){#mm{width:96px;height:96px}}
 @media (pointer:coarse){.pc{display:none}}
 @media (pointer:fine){.tc{display:none}#touch{display:none!important}}
+#gate{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--ink);z-index:60;overflow:auto;padding:16px;text-align:center}.gbox{width:min(420px,100%);display:flex;flex-direction:column;align-items:center;gap:6px}.gbox h1{margin:0;font-family:var(--serif);font-size:56px;letter-spacing:.3em;color:var(--sakura)}.gh{margin:14px 0 4px;font-size:18px;font-weight:800;letter-spacing:.14em}.gbox .tin{width:14em;font-size:17px;padding:11px}.gbox .tip{text-align:center}.gbox .row,#gForm{justify-content:center;width:100%}#gForm{display:flex;flex-direction:column;align-items:center;gap:8px}#gForm[hidden]{display:none}
 #rec{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#0a0f24e6;z-index:30;overflow:auto;padding:16px}
 .rbox{width:min(520px,100%);max-height:100%;overflow:auto;background:#0e1430;border:1.5px solid #f2ecd688;border-radius:4px;padding:16px 18px}
 .rbox h3{margin:0 0 8px;font-family:var(--serif);letter-spacing:.3em;text-align:center}
@@ -176,6 +177,18 @@ html{color-scheme:dark}
   </div>
   <button id="pause" hidden aria-label="メニューに戻る">Ⅱ</button>
   <button id="mute" aria-label="音の切り替え">♪</button>
+  <div id="gate"><div class="gbox"><h1>桜閃</h1><div class="sub">SAKURASEN ／ 剣戟バトル</div>
+    <div class="gh">ログインして はじめる</div>
+    <div id="gMsg" class="tip">読み込み中…</div>
+    <div id="gForm" hidden>
+      <div class="row"><input class="tin" id="gName" maxlength="10" placeholder="ユーザー名" autocomplete="username" autocapitalize="off"></div>
+      <div class="row"><input class="tin" id="gPass" type="password" maxlength="40" placeholder="パスワード" autocomplete="current-password"></div>
+      <div class="row"><button class="btn start sm" id="gLogin">ログイン</button></div>
+      <div class="tip">はじめての人は、ユーザー名とパスワードを決めて、下の「はじめて」を押します。</div>
+      <div class="row"><button class="btn" id="gSignup">はじめて（新規登録）</button></div>
+    </div>
+    <div class="row"><button class="btn" id="gSkip" hidden>ログインせずに遊ぶ</button></div>
+  </div></div>
   <div id="rec" hidden><div class="rbox"><h3>戦績</h3><div id="recBody"></div><div class="rh" style="margin-top:12px">ランキング（みんなの記録）</div><div class="rtab" id="rtab"><button class="btn on" data-rk="w">勝利数</button><button class="btn" data-rk="bs">最高連勝</button><button class="btn" data-rk="cw">協力WAVE</button></div><div id="rankBox"></div><div class="row" style="justify-content:center;margin-top:10px"><button class="btn" id="recClose">閉じる</button><button class="btn" id="recReset">戦績を消す</button></div></div></div>
   <div id="menu" hidden>
     <h1>桜閃</h1>
@@ -396,19 +409,27 @@ function fbInit(cb){
 function fbEmail(name){ const b=new TextEncoder().encode(name.toLowerCase()); let h=''; for(const x of b)h+=('0'+x.toString(16)).slice(-2); return 'u'+h+'@sakurasen.app'; }
 function fbNameOk(n){ return /^[A-Za-z0-9_぀-ヿ一-鿿]{2,10}$/.test(n); }
 function fbErr(e){ const c=(e&&e.code)||''; return c.indexOf('email-already-in-use')>=0?'そのユーザー名はもう使われています。':c.indexOf('weak-password')>=0?'パスワードは6文字以上にしてください。':(c.indexOf('wrong-password')>=0||c.indexOf('invalid-credential')>=0||c.indexOf('user-not-found')>=0||c.indexOf('invalid-login')>=0)?'ユーザー名かパスワードが違います。':c.indexOf('too-many')>=0?'試行が多すぎます。少し待ってからもう一度。':c.indexOf('network')>=0?'通信できません。':'うまくいきませんでした（'+(c||'不明')+'）'; }
-function fbAuth(signup){
-  const n=$('uName').value.trim(), p=$('uPass').value;
-  if(!fbNameOk(n)){ $('acct').textContent='ユーザー名は2〜10文字（ひらがな・カタカナ・漢字・英数字・_）です。'; return; }
-  if(p.length<6){ $('acct').textContent='パスワードは6文字以上にしてください。'; return; }
-  $('acct').textContent=signup?'登録中…':'ログイン中…';
+function fbAuth(signup,g){
+  const nI=$(g?'gName':'uName'), pI=$(g?'gPass':'uPass'), M=$(g?'gMsg':'acct'), n=nI.value.trim(), p=pI.value;
+  if(!fbNameOk(n)){ M.textContent='ユーザー名は2〜10文字（ひらがな・カタカナ・漢字・英数字・_）です。'; return; }
+  if(p.length<6){ M.textContent='パスワードは6文字以上にしてください。'; return; }
+  M.textContent=signup?'登録中…':'ログイン中…';
   const em=fbEmail(n);
   const pr=signup?fb.auth.createUserWithEmailAndPassword(em,p).then(c=>c.user.updateProfile({displayName:n}).then(()=>{ fb.user=fb.auth.currentUser; try{ fb.db.ref('names/'+fbKey(n)).set(c.user.uid); }catch(e){} fbBoard(); })):fb.auth.signInWithEmailAndPassword(em,p);
-  pr.then(()=>{ $('uPass').value=''; renderAcct(); }).catch(e=>{ $('acct').textContent=fbErr(e); });
+  pr.then(()=>{ pI.value=''; M.textContent=''; renderAcct(); }).catch(e=>{ M.textContent=fbErr(e); });
+}
+let gateSkip=false;
+function gateSync(){
+  const g=$('gate'); if(!g)return; const need=!!FB_CONFIG&&!fb.user&&!gateSkip; g.hidden=!need; if(!need)return;
+  $('gForm').hidden=!fb.ok; $('gSkip').hidden=!fb.failed; const m=$('gMsg');
+  if(fb.failed)m.textContent='ログイン機能を読み込めませんでした。通信を確認して再読み込みしてください。';
+  else if(!fb.ok)m.textContent='読み込み中…';
+  else if(m.textContent==='読み込み中…'||!m.textContent)m.textContent='ユーザー名とパスワードを入れてください。';
 }
 function fbKey(n){ return fbEmail(n).split('@')[0]; }
 function fbName(){ return (fb.user&&fb.user.displayName)||'名無し'; }
 function renderAcct(){
-  const a=$('acct'),f=$('acctForm'),o=$('acctOn'); if(!a)return;
+  const a=$('acct'),f=$('acctForm'),o=$('acctOn'); if(!a)return; gateSync();
   if(!FB_CONFIG){ a.textContent='ユーザー名でのログインと部屋一覧は、準備中です。いまはコードで友達とつながれます。'; f.hidden=true; o.hidden=true; $('pubBtn').hidden=true; $('pubTip').hidden=true; return; }
   $('pubBtn').hidden=!(fb.ok&&fb.user); $('pubTip').textContent=(fb.ok&&fb.user)?'ONにして部屋を作ると、他の人の「開いている部屋」に出ます。OFFなら、コードを教えた友達だけが入れます。':'みんなに公開したいときは、下の3でログインしてください。';
   if(fb.failed){ a.textContent='ログイン機能を読み込めませんでした。通信を確認して再読み込みしてください。'; f.hidden=true; o.hidden=true; return; }
@@ -2222,6 +2243,10 @@ $('pause').addEventListener('click',()=>{ sfx('ui'); leaveOnline(); });
 $('onlineBtn').addEventListener('click',()=>{ audioInit(); sfx('ui'); const p=$('onPanel'); p.hidden=!p.hidden; if(!p.hidden){ renderAcct(); fbInit(); fbWatch(); } else { fbWatch(); } });
 $('loginBtn').addEventListener('click',()=>{ audioInit(); sfx('ui'); if(fb.ok)fbAuth(false); });
 $('signupBtn').addEventListener('click',()=>{ audioInit(); sfx('ui'); if(fb.ok)fbAuth(true); });
+$('gLogin').addEventListener('click',()=>{ audioInit(); sfx('ui'); if(fb.ok)fbAuth(false,true); });
+$('gSignup').addEventListener('click',()=>{ audioInit(); sfx('ui'); if(fb.ok)fbAuth(true,true); });
+$('gPass').addEventListener('keydown',e=>{ if(e.key==='Enter'){ if(fb.ok)fbAuth(false,true); } });
+$('gSkip').addEventListener('click',()=>{ sfx('ui'); gateSkip=true; gateSync(); });
 $('logoutBtn').addEventListener('click',()=>{ sfx('ui'); if(fb.ok){ fbUnpublish(); fb.auth.signOut(); fbWatch(); renderRooms(); } });
 $('pubBtn').addEventListener('click',()=>{ sfx('ui'); fb.pub=!fb.pub; renderAcct(); if(!fb.pub)fbUnpublish(); else if(net.role==='host'&&$('roomCode').textContent)fbPublish($('roomCode').textContent); });
 $('listBtn').addEventListener('click',()=>{ audioInit(); sfx('ui'); fbInit(()=>{ listOpen=!listOpen; if(listOpen&&!fb.user)$('acct').textContent='部屋の一覧を見るには、ログインしてください。'; fbWatch(); renderRooms(); }); });
@@ -2241,7 +2266,7 @@ window.addEventListener('keydown',e=>{ if(e.code==='Escape'&&(game.state==='figh
 
 P=new Fighter('P','nagi',0); E=new Fighter('E','onimaru',1); FS=[P,E,new Fighter('F3','mio',2),new Fighter('F4','kage',3)]; for(let i=4;i<10;i++)FS.push(new Fighter('N'+i,'nagi',i)); AF=[P,E]; LOC=P; OPP=E;
 showMenu();
-if(FB_CONFIG)setTimeout(()=>{ try{ fbInit(); }catch(e){} },1200);
+if(!FB_CONFIG)$('gate').hidden=true; else { try{ fbInit(); }catch(e){} }
 $('loading').style.display='none';
 requestAnimationFrame(frame);
 })();
