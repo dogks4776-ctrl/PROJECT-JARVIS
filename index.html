@@ -70,6 +70,7 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--moon);overflow:
 #menu .sub{font-size:14px;letter-spacing:.42em;color:var(--sakura);margin-top:-6px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .lab{font-size:12px;letter-spacing:.3em;opacity:.7;min-width:5.5em}
+.row.chs{max-width:680px;gap:7px}.row.chs .btn{padding:7px 12px;letter-spacing:.06em;font-size:13px}
 .btn{font:inherit;font-weight:700;color:var(--moon);background:#ffffff12;border:1.5px solid #f2ecd688;padding:10px 20px;cursor:pointer;letter-spacing:.14em;border-radius:3px}
 .btn:active{transform:translateY(1px)}
 .btn.on{background:var(--moon);color:var(--ink);border-color:var(--moon)}
@@ -169,11 +170,21 @@ html{color-scheme:dark}
   <div id="menu" hidden>
     <h1>桜閃</h1>
     <div class="sub">SAKURASEN ／ 剣戟バトル</div>
-    <div class="row"><span class="lab">キャラ</span>
+    <div class="row chs"><span class="lab">キャラ</span>
       <button class="btn on" data-ch="nagi">凪</button>
       <button class="btn" data-ch="onimaru">鬼丸</button>
       <button class="btn" data-ch="kage">影</button>
       <button class="btn" data-ch="mio">澪</button>
+      <button class="btn" data-ch="raiga">雷牙</button>
+      <button class="btn" data-ch="momiji">紅葉</button>
+      <button class="btn" data-ch="gantetsu">岩鉄</button>
+      <button class="btn" data-ch="kitsune">狐火</button>
+      <button class="btn" data-ch="tsukikage">月影</button>
+      <button class="btn" data-ch="hisame">氷雨</button>
+      <button class="btn" data-ch="homura">焔</button>
+      <button class="btn" data-ch="hisui">翡翠</button>
+      <button class="btn" data-ch="miyabi">雅</button>
+      <button class="btn" data-ch="arashi">嵐</button>
     </div>
     <div class="tip" id="chNote"></div>
     <div class="row"><span class="lab">ステージ</span>
@@ -1179,9 +1190,59 @@ const CH={
     note:'遠距離型の巫女。離れた位置から光の斬撃を放つ。必殺：桜吹雪',
     model:{kimono:0xf2ecd6,hakama:0xc8283a,obi:0xe9c46a,band:0xff9fc2,hair:0x2a1a3a,skin:0xf1c9a5,eye:0xff9fc2,glow:0xff9fc2,weapon:'staff',longhair:true},
     alt:{kimono:0xdfe8ff,hakama:0x2a5db8},
-    atk:mkAtk({dmg:0.86,dur:1.08,lunge:0.4,range:3.9,launchRange:3.4,airRange:3.6,stand:2.4,launchStand:2.1,fxd:2.1,fxs:1.2}),sp:{n:3,iv:0.3,dmg:9,fin:17,tFin:1.85,tEnd:2.4,name:'桜吹雪'}}
+    atk:mkAtk({dmg:0.86,dur:1.08,lunge:0.4,range:3.9,launchRange:3.4,airRange:3.6,stand:2.4,launchStand:2.1,fxd:2.1,fxs:1.2}),sp:{n:3,iv:0.3,dmg:9,fin:17,tFin:1.85,tEnd:2.4,name:'桜吹雪'}},
+  raiga:{key:'raiga',name:'雷牙',en:'RAIGA',glow:0xffe14a,spd:1.0,dsp:1.0,def:1.02,R:3.5,
+    note:'槍使い。リーチが長く、間合いを保って突ける。必殺：雷槍突',
+    model:{kimono:0x2a3a6a,hakama:0x1a1f33,obi:0xffe14a,band:0xffe14a,hair:0x2b1a14,skin:0xe6bd98,eye:0xffe14a,glow:0xffe14a,weapon:'spear'},
+    alt:{kimono:0x6a2a2a,hakama:0x2a1415},
+    atk:mkAtk({dmg:0.86,dur:1.04,lunge:0.7,range:3.5,launchRange:3.3,airRange:3.4,stand:2.2,launchStand:2.0,fxd:1.9,fxs:1.15}),sp:{n:3,iv:0.22,dmg:8,fin:20,tFin:1.7,tEnd:2.3,name:'雷槍突'}},
+  momiji:{key:'momiji',name:'紅葉',en:'MOMIJI',glow:0xff7a3a,spd:1.1,dsp:1.1,def:1.0,R:2.9,
+    note:'舞扇の使い手。軽快な連撃で攻め立てる。必殺：紅葉嵐',
+    model:{kimono:0xb83a2a,hakama:0x3a1a14,obi:0xf2d28a,band:0xf2d28a,hair:0x3a1a14,skin:0xf1c9a5,eye:0xff7a3a,glow:0xff7a3a,weapon:'fan',longhair:true},
+    alt:{kimono:0x7a3a9a,hakama:0x2a143a},
+    atk:mkAtk({dmg:1.0,dur:0.8,lunge:1.1,range:2.9,launchRange:2.9,airRange:3.1}),sp:{n:6,iv:0.13,dmg:5,fin:16,tFin:1.7,tEnd:2.25,name:'紅葉嵐'}},
+  gantetsu:{key:'gantetsu',name:'岩鉄',en:'GANTETSU',glow:0x9aa0b0,spd:0.8,dsp:0.8,def:0.82,R:3.2,size:1.22,
+    note:'金棒の巨漢。遅いが硬く、一撃が非常に重い。必殺：大地砕き',
+    model:{kimono:0x5a4a3a,hakama:0x1f1a16,obi:0x9aa0b0,band:0x2b2b2b,hair:0x14151f,skin:0xc9906a,eye:0xffb020,glow:0x9aa0b0,weapon:'kanabo',horns:true,size:1.22},
+    alt:{kimono:0x3a5a4a,hakama:0x14201a},
+    atk:mkAtk({dmg:1.32,dur:1.3,kb:1.5,lunge:0.7,range:3.2,launchRange:3.2,airRange:3.3,fxd:1.2,fxs:1.3}),sp:{n:2,iv:0.35,dmg:12,fin:26,tFin:1.8,tEnd:2.4,name:'大地砕き'}},
+  kitsune:{key:'kitsune',name:'狐火',en:'KITSUNE',glow:0xff9a3a,spd:1.12,dsp:1.15,def:1.0,R:2.6,
+    note:'狐の妖。素早い二刀で撹乱する。必殺：狐火乱舞',
+    model:{kimono:0xe8e0d0,hakama:0xc8503a,obi:0xff9a3a,band:0xff9a3a,hair:0xf2b36a,skin:0xf1c9a5,eye:0xffe14a,glow:0xff9a3a,weapon:'kunai',blade:0.7,dual:true,ears:0xf2b36a},
+    alt:{kimono:0x2a2a3a,hakama:0x6a3a8a},
+    atk:mkAtk({dmg:1.1,dur:0.76,lunge:1.25,range:2.7,launchRange:2.7,airRange:2.9}),sp:{n:5,iv:0.14,dmg:6,fin:16,tFin:1.7,tEnd:2.25,name:'狐火乱舞'}},
+  tsukikage:{key:'tsukikage',name:'月影',en:'TSUKIKAGE',glow:0xbfd4ff,spd:0.92,dsp:0.95,def:1.0,R:3.6,
+    note:'長刀の剣豪。間合いが広く、斬撃が重い。必殺：月下一閃',
+    model:{kimono:0x3a3f5a,hakama:0x14172a,obi:0xbfd4ff,band:0xbfd4ff,hair:0xe8e6ef,skin:0xf1c9a5,eye:0xbfd4ff,glow:0xbfd4ff,weapon:'katana',blade:1.9},
+    alt:{kimono:0x5a3a4a,hakama:0x2a1420},
+    atk:mkAtk({dmg:1.05,dur:1.18,kb:1.1,lunge:0.9,range:3.5,launchRange:3.3,airRange:3.5,fxd:1.5,fxs:1.2}),sp:{n:2,iv:0.4,dmg:11,fin:24,tFin:1.8,tEnd:2.4,name:'月下一閃'}},
+  hisame:{key:'hisame',name:'氷雨',en:'HISAME',glow:0x9fdcff,spd:0.96,dsp:1.0,def:1.02,R:3.7,
+    note:'氷の巫女。離れて氷の斬撃を放つ遠距離型。必殺：氷柱千本',
+    model:{kimono:0xdfeeff,hakama:0x3a6a9a,obi:0x9fdcff,band:0x9fdcff,hair:0xe8f4ff,skin:0xf4dcd0,eye:0x9fdcff,glow:0x9fdcff,weapon:'staff',longhair:true},
+    alt:{kimono:0xffdfe8,hakama:0x9a3a5a},
+    atk:mkAtk({dmg:0.84,dur:1.08,lunge:0.4,range:3.6,launchRange:3.3,airRange:3.5,stand:2.3,launchStand:2.0,fxd:2.0,fxs:1.2}),sp:{n:5,iv:0.16,dmg:6,fin:15,tFin:1.8,tEnd:2.3,name:'氷柱千本'}},
+  homura:{key:'homura',name:'焔',en:'HOMURA',glow:0xff4a2a,spd:1.05,dsp:1.0,def:1.12,R:2.8,
+    note:'炎の二刀流。守りは脆いが攻撃力が高い。必殺：業火連斬',
+    model:{kimono:0x1a1a22,hakama:0x7a1a14,obi:0xff4a2a,band:0xff4a2a,hair:0xc8283a,skin:0xe6bd98,eye:0xff4a2a,glow:0xff4a2a,weapon:'katana',blade:1.0,dual:true},
+    alt:{kimono:0x1a3a6a,hakama:0x14204a},
+    atk:mkAtk({dmg:1.0,dur:0.96,lunge:1.1,range:2.8,launchRange:2.8,airRange:3.0}),sp:{n:5,iv:0.15,dmg:7,fin:20,tFin:1.7,tEnd:2.3,name:'業火連斬'}},
+  hisui:{key:'hisui',name:'翡翠',en:'HISUI',glow:0x3ae0b0,spd:0.98,dsp:1.0,def:0.82,R:2.8,
+    note:'守りの剣士。打たれ強く、安定して戦える。必殺：翡翠千刃',
+    model:{kimono:0x2a8a6a,hakama:0x14302a,obi:0xe8e0c8,band:0x3ae0b0,hair:0x14302a,skin:0xf1c9a5,eye:0x3ae0b0,glow:0x3ae0b0,weapon:'katana',hat:0x6a5a3a},
+    alt:{kimono:0x8a6a2a,hakama:0x30240f},
+    atk:mkAtk({dmg:0.95,dur:1.0,range:2.8,launchRange:2.8,airRange:3.0}),sp:{n:4,iv:0.2,dmg:7,fin:17,tFin:1.7,tEnd:2.3,name:'翡翠千刃'}},
+  miyabi:{key:'miyabi',name:'雅',en:'MIYABI',glow:0xd98ad0,spd:0.97,dsp:1.0,def:1.04,R:3.0,gain:1.5,
+    note:'双扇の舞姫。必殺ゲージが早く溜まり、必殺を連発できる。必殺：雅乱舞',
+    model:{kimono:0x9a5ac8,hakama:0x2a1a3a,obi:0xf2d28a,band:0xd98ad0,hair:0x2a1a3a,skin:0xf4dcd0,eye:0xd98ad0,glow:0xd98ad0,weapon:'fan',dual:true,longhair:true,gain:1.5},
+    alt:{kimono:0xe8c0d0,hakama:0x8a2a4a},
+    atk:mkAtk({dmg:0.92,dur:0.85,lunge:0.9,range:3.0,launchRange:3.0,airRange:3.2}),sp:{n:6,iv:0.13,dmg:5,fin:15,tFin:1.7,tEnd:2.25,name:'雅乱舞'}},
+  arashi:{key:'arashi',name:'嵐',en:'ARASHI',glow:0x9aff6a,spd:1.22,dsp:1.35,def:1.0,R:2.6,
+    note:'疾風の剣士。最速の移動で斬り込む。必殺：疾風千裂',
+    model:{kimono:0x2a4a3a,hakama:0x14201a,obi:0x9aff6a,band:0x9aff6a,hair:0x14302a,skin:0xe6bd98,eye:0x9aff6a,glow:0x9aff6a,weapon:'katana',blade:0.95,scarf:0x9aff6a},
+    alt:{kimono:0x4a2a5a,hakama:0x20143a},
+    atk:mkAtk({dmg:0.95,dur:0.72,lunge:1.35,range:2.7,launchRange:2.7,airRange:2.9}),sp:{n:8,iv:0.1,dmg:4.5,fin:14,tFin:1.75,tEnd:2.3,name:'疾風千裂'}}
 };
-const CHKEYS=['nagi','onimaru','kage','mio'];
+const CHKEYS=['nagi','onimaru','kage','mio','raiga','momiji','gantetsu','kitsune','tsukikage','hisame','homura','hisui','miyabi','arashi'];
 function buildModel(c){
   curMats=[];
   const root=new T.Group(), model=new T.Group(); model.rotation.order='YXZ'; root.add(model);
@@ -1199,6 +1260,10 @@ function buildModel(c){
   if(c.mask){ const mk=part(new T.BoxGeometry(0.4,0.17,0.2),c.mask,0.04); mk.position.set(0,-0.1,0.16); head.add(mk); }
   const eyeMat=new T.MeshBasicMaterial({color:c.eye});
   for(const s of[-1,1]){ const e=new T.Mesh(new T.SphereGeometry(0.045,8,8),eyeMat); e.position.set(s*0.1,-0.01,0.245); e.scale.set(1,1.3,0.6); head.add(e); }
+  if(c.ears){ for(const s of[-1,1]){ const e=part(new T.ConeGeometry(0.1,0.3,6),c.ears,0.05); e.position.set(s*0.16,0.34,-0.02); e.rotation.z=-s*0.25; head.add(e); const ei=part(new T.ConeGeometry(0.05,0.18,6),0xffd8d0,0); ei.position.set(s*0.16,0.31,0.03); ei.rotation.z=-s*0.25; head.add(ei); }
+    const tl=part(new T.ConeGeometry(0.14,0.7,8),c.ears,0.05); tl.position.set(0,-0.55,-0.5); tl.rotation.x=-2.3; body.add(tl); }
+  if(c.hat){ const kh=part(new T.ConeGeometry(0.55,0.28,16),c.hat,0.05); kh.position.set(0,0.3,0); head.add(kh); }
+  if(c.scarf){ const sc=part(new T.BoxGeometry(0.62,0.16,0.14),c.scarf,0.05); sc.position.set(0,0.9,0); body.add(sc); const st=part(new T.BoxGeometry(0.14,0.08,0.9),c.scarf,0.05); st.position.set(0.1,0.82,-0.55); st.rotation.x=0.25; body.add(st); }
   if(c.horns){ for(const s of[-1,1]){ const h=part(new T.ConeGeometry(0.06,0.3,8),0xf2ead0); h.position.set(s*0.14,0.3,0.1); h.rotation.z=-s*0.3; head.add(h); } }
   function arm(side){ const g=new T.Group(); g.rotation.order='XYZ'; g.position.set(side*0.43,0.82,0);
     const a=part(new T.CylinderGeometry(0.09,0.075,0.6,10),c.kimono,0.05); a.position.y=-0.3; g.add(a);
@@ -1219,6 +1284,24 @@ function buildModel(c){
     const orb=new T.Mesh(new T.SphereGeometry(0.1,12,10),new T.MeshBasicMaterial({color:0xfff0f6})); orb.position.y=-1.4; sw.add(orb);
     const sh=part(new T.BoxGeometry(0.16,0.3,0.02),0xffffff,0); sh.position.set(0.1,-1.15,0); sw.add(sh);
     const gl=new T.Mesh(new T.SphereGeometry(0.34,12,10),glowMat); gl.position.y=-1.4; sw.add(gl);
+  } else if(c.weapon==='spear'){
+    const sw=new T.Group(); sw.position.y=-0.64; rArm.add(sw);
+    const pole=part(new T.CylinderGeometry(0.03,0.03,2.3,8),0x6a4a2a,0); pole.position.y=-0.7; sw.add(pole);
+    const tip=new T.Mesh(new T.ConeGeometry(0.09,0.55,8),new T.MeshBasicMaterial({color:0xeaf6ff})); tip.position.y=-1.98; tip.rotation.x=Math.PI; sw.add(tip);
+    const tas=part(new T.SphereGeometry(0.08,8,8),0xc8283a,0); tas.position.y=-1.68; sw.add(tas);
+    const gl=new T.Mesh(new T.BoxGeometry(0.2,0.8,0.2),glowMat); gl.position.y=-1.95; sw.add(gl);
+  } else if(c.weapon==='kanabo'){
+    const sw=new T.Group(); sw.position.y=-0.64; rArm.add(sw);
+    const hd=part(new T.CylinderGeometry(0.07,0.07,0.5,8),0x3a2a22,0); hd.position.y=-0.1; sw.add(hd);
+    const hv=part(new T.CylinderGeometry(0.2,0.14,1.0,10),0x4a4a54,0.03); hv.position.y=-0.85; sw.add(hv);
+    for(let i=0;i<8;i++){ const a=i/8*6.283,st=part(new T.ConeGeometry(0.045,0.12,5),0xcfd2dc,0); st.position.set(Math.cos(a)*0.19,-0.62-(i%2)*0.4,Math.sin(a)*0.19); st.rotation.z=-Math.cos(a)*1.4; st.rotation.x=Math.sin(a)*1.4; sw.add(st); }
+    const gl=new T.Mesh(new T.CylinderGeometry(0.3,0.26,1.1,10),glowMat); gl.position.y=-0.85; sw.add(gl);
+  } else if(c.weapon==='fan'){
+    const mkFan=(g)=>{ const sw=new T.Group(); sw.position.y=-0.64; g.add(sw);
+      const fan=part(new T.CylinderGeometry(0.5,0.5,0.03,14,1,false,-1.1,2.2),0xf6efe0,0); fan.rotation.x=Math.PI/2; fan.position.set(0,-0.45,0.05); sw.add(fan);
+      const rim=part(new T.CylinderGeometry(0.505,0.505,0.035,14,1,true,-1.1,2.2),0xc8283a,0); rim.rotation.x=Math.PI/2; rim.position.copy(fan.position); sw.add(rim);
+      const gl=new T.Mesh(new T.CylinderGeometry(0.6,0.6,0.05,14,1,false,-1.1,2.2),glowMat); gl.rotation.x=Math.PI/2; gl.position.copy(fan.position); sw.add(gl); };
+    mkFan(rArm); if(c.dual)mkFan(lArm);
   } else {
     addBlade(rArm,c.blade||1.15);
     if(c.dual)addBlade(lArm,c.blade||1.15);
@@ -1370,7 +1453,7 @@ class Fighter{
     return {dmg:dmg};
   }
   onHitConfirm(a,foe,r){
-    this.gauge=Math.min(100,this.gauge+a.gain*rules.gm);
+    this.gauge=Math.min(100,this.gauge+a.gain*rules.gm*(this.ch.gain||1));
     const cx=foe.pos.x,cy=foe.pos.y+1.2,cz=foe.pos.z;
     burst(cx,cy,cz,a.heavy?40:24,a.heavy?10:7,a.heavy?0xffd2e4:0xdff8ff,0.4);
     spawnSlash(cx,cy,cz,rand(0,6.28),rand(-1.2,1.2),a.heavy?1.4:1.0,0xffffff,0.15,false);
@@ -1462,7 +1545,7 @@ class Fighter{
     M.glowMat.opacity=clamp(p.glow,0,1);
     const f=this.flash*0.9; for(let i=0;i<M.mats.length;i++)M.mats[i].emissive.setRGB(f,f,f);
     const gh=groundAt(this.pos.x,this.pos.z,this.pos.y),s=1/(1+Math.max(0,this.pos.y-gh)*0.35); this.shadow.position.set(this.pos.x,gh+0.05,this.pos.z); this.shadow.scale.setScalar(s); this.shadow.material.opacity=0.42*s;
-    this.tag.position.set(this.pos.x,gh+0.07,this.pos.z); this.tag.scale.setScalar(s); this.m.root.scale.setScalar(this.scl||1); this.m.root.visible=this.active&&!this.koGone; this.shadow.visible=this.active&&!this.koGone; this.tag.visible=this.active&&!this.koGone&&game.mode==='br';
+    this.tag.position.set(this.pos.x,gh+0.07,this.pos.z); this.tag.scale.setScalar(s); this.m.root.scale.setScalar((this.scl||1)*(this.ch.size||1)); this.m.root.visible=this.active&&!this.koGone; this.shadow.visible=this.active&&!this.koGone; this.tag.visible=this.active&&!this.koGone&&game.mode==='br';
   }
 }
 
