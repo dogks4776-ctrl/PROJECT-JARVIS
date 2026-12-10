@@ -81,7 +81,9 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--moon);overflow:
 .soon{font-size:12px;letter-spacing:.12em;opacity:.7;border-left:3px solid var(--gold);padding-left:10px;max-width:32em}
 #roomList{display:flex;flex-direction:column;gap:6px;max-width:640px}
 .rm{display:flex;align-items:center;gap:10px;padding:7px 10px;border:1px solid #f2ecd655;border-radius:3px;background:#ffffff0c;font-size:13px}.rm .rt{flex:1;min-width:0}.rm b{color:var(--sakura)}
-.osec{margin:8px 0;padding:12px 14px;border:1.5px solid #f2ecd655;border-radius:6px;background:#ffffff0a;max-width:34em}.oh{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;letter-spacing:.1em;color:var(--moon);margin-bottom:8px}.oh i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--sakura);color:#2a0a18;font-size:15px}.osec .row{margin:8px 0}.osec .tip{margin:6px 0}.fr{display:flex;align-items:center;gap:8px;font-size:14px;margin:3px 0}.fr .dot{color:#7dff9a}.fr .off{color:#888}.fr button{font:inherit;font-size:12px;padding:2px 8px;color:var(--moon);background:#ffffff12;border:1px solid #f2ecd666;border-radius:3px;cursor:pointer}.rm.fv{border-color:var(--sakura)}.rm input{width:5.5em;font:inherit;font-size:13px;padding:5px;color:var(--moon);background:#ffffff12;border:1px solid #f2ecd688;border-radius:3px}.rtab{display:flex;gap:6px;margin:8px 0}.rtab .btn{padding:6px 12px;font-size:13px;letter-spacing:.06em}.rk{display:flex;gap:10px;padding:5px 8px;font-size:14px;border-bottom:1px solid #f2ecd622}.rk b{width:2em;color:var(--sakura)}.rk span{flex:1}.rk.me{background:#ff9fbf22}#notice{color:var(--gold,#e9c46a);font-size:13px;max-width:34em}.btn.sm{font-size:16px;padding:10px 28px;letter-spacing:.2em}
+.osec{margin:8px 0;padding:12px 14px;border:1.5px solid #f2ecd655;border-radius:6px;background:#ffffff0a;max-width:34em}.oh{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;letter-spacing:.1em;color:var(--moon);margin-bottom:8px}.oh i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--sakura);color:#2a0a18;font-size:15px}.osec .row{margin:8px 0}.osec .tip{margin:6px 0}.fr{display:flex;align-items:center;gap:8px;font-size:14px;margin:3px 0}.fr .dot{color:#7dff9a}.fr .off{color:#888}.fr button{font:inherit;font-size:12px;padding:2px 8px;color:var(--moon);background:#ffffff12;border:1px solid #f2ecd666;border-radius:3px;cursor:pointer}.rm.fv{border-color:var(--sakura)}.rm input{width:5.5em;font:inherit;font-size:13px;padding:5px;color:var(--moon);background:#ffffff12;border:1px solid #f2ecd688;border-radius:3px}.rtab{display:flex;gap:6px;margin:8px 0}.rtab .btn{padding:6px 12px;font-size:13px;letter-spacing:.06em}.rk{display:flex;gap:10px;padding:5px 8px;font-size:14px;border-bottom:1px solid #f2ecd622}.rk b{width:2em;color:var(--sakura)}.rk span{flex:1}.rk.me{background:#ff9fbf22}#notice{color:var(--gold,#e9c46a);font-size:13px;max-width:34em}.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:540px;margin-top:10px}.tile{font:inherit;text-align:left;color:#1a1030;border:none;border-radius:12px;padding:15px 16px 13px;cursor:pointer;transform:rotate(-1deg);box-shadow:0 5px 0 #0008;display:flex;flex-direction:column;gap:4px;min-height:80px}.tile:nth-child(even){transform:rotate(1deg)}.tile.big{grid-column:1/-1;min-height:92px}.tile b{font-size:22px;font-weight:900;letter-spacing:.08em}.tile span{font-size:12px;font-weight:700;opacity:.75;letter-spacing:.06em}.tile:active{transform:translateY(3px);box-shadow:0 2px 0 #0008}
+.pg{display:flex;flex-direction:column;gap:10px}.pg[hidden]{display:none}.pgh{display:flex;align-items:center;gap:14px;margin-bottom:2px}.pgt{font-family:var(--serif);font-size:24px;font-weight:800;letter-spacing:.2em;color:var(--sakura)}.btn.back{padding:8px 14px;font-size:14px;letter-spacing:.06em}
+.btn.sm{font-size:16px;padding:10px 28px;letter-spacing:.2em}
 .tin{font:inherit;font-size:15px;width:9em;padding:8px 8px;color:var(--moon);background:#ffffff12;border:1.5px solid #f2ecd688;border-radius:3px;-webkit-user-select:text;user-select:text}
 #codeIn{font:inherit;font-weight:800;font-size:20px;width:5.4em;text-align:center;letter-spacing:.3em;text-transform:uppercase;padding:9px 6px;color:var(--moon);background:#ffffff12;border:1.5px solid #f2ecd688;border-radius:3px;-webkit-user-select:text;user-select:text}
 #roomCode{font-family:var(--serif);font-weight:800;font-size:54px;letter-spacing:.3em;color:var(--sakura);line-height:1}
@@ -191,8 +193,21 @@ html{color-scheme:dark}
   </div></div>
   <div id="rec" hidden><div class="rbox"><h3>戦績</h3><div id="recBody"></div><div class="rh" style="margin-top:12px">ランキング（みんなの記録）</div><div class="rtab" id="rtab"><button class="btn on" data-rk="w">勝利数</button><button class="btn" data-rk="bs">最高連勝</button><button class="btn" data-rk="cw">協力WAVE</button></div><div id="rankBox"></div><div class="row" style="justify-content:center;margin-top:10px"><button class="btn" id="recClose">閉じる</button><button class="btn" id="recReset">戦績を消す</button></div></div></div>
   <div id="menu" hidden>
-    <h1>桜閃</h1>
-    <div class="sub">SAKURASEN ／ 剣戟バトル</div>
+    <div id="brand"><h1>桜閃</h1>
+    <div class="sub">SAKURASEN ／ 剣戟バトル</div></div>
+    <div class="pg" data-pg="home">
+      <div class="tip" id="homeNote"></div>
+      <div class="tiles">
+        <button class="tile big" style="background:#ff9fc2" data-go="solo"><b>ひとりで遊ぶ</b><span>CPUと戦う（1対1・乱戦・チーム戦・協力）</span></button>
+        <button class="tile big" style="background:#5be7ff" id="onlineBtn" data-go="online"><b>友達と遊ぶ</b><span>オンライン ／ 部屋を作る・入る</span></button>
+        <button class="tile" style="background:#e9c46a" data-go="chars"><b>キャラクター</b><span id="tileCh"></span></button>
+        <button class="tile" style="background:#7dff9a" id="recBtn"><b>戦績・ランキング</b><span>記録を見る</span></button>
+        <button class="tile" style="background:#c3a6ff" data-go="rules"><b>ルール設定</b><span>本数・時間・ダメージ</span></button>
+        <button class="tile" style="background:#f2ecd6" data-go="help"><b>あそびかた</b><span>操作と連続技</span></button>
+      </div>
+    </div>
+    <div class="pg" data-pg="chars" hidden>
+    <div class="pgh"><button class="btn back" data-go="home">← もどる</button><span class="pgt">キャラクター</span></div>
     <div class="row chs"><span class="lab">キャラ</span>
       <button class="btn on" data-ch="nagi">凪</button>
       <button class="btn" data-ch="onimaru">鬼丸</button>
@@ -210,14 +225,11 @@ html{color-scheme:dark}
       <button class="btn" data-ch="arashi">嵐</button>
     </div>
     <div class="tip" id="chNote"></div>
-    <div class="row"><span class="lab">ステージ</span>
-      <button class="btn on" data-st="plain">大草原</button>
-      <button class="btn" data-st="castle">王城</button>
-      <button class="btn" data-st="shrine">桜社</button>
-      <button class="btn" data-st="snow">雪砦</button>
-      <button class="btn" data-st="volcano">火山</button>
-      <button class="btn" data-st="rand">ランダム</button>
     </div>
+    <div class="pg" data-pg="solo" hidden>
+    <div class="pgh"><button class="btn back" data-go="home">← もどる</button><span class="pgt">ひとりで遊ぶ</span></div>
+      <div class="tip">キャラ：<b class="curCh"></b>（変えるにはホームの「キャラクター」）</div>
+      <div id="slotSolo"><div id="setup">
     <div class="row"><span class="lab">モード</span>
       <button class="btn on" data-md="duel">1対1</button>
       <button class="btn" data-md="br">バトルロイヤル</button>
@@ -228,6 +240,15 @@ html{color-scheme:dark}
       <button class="btn" data-n="3">3人</button>
       <button class="btn on" data-n="4">4人</button>
     </div>
+    <div class="row"><span class="lab">ステージ</span>
+      <button class="btn on" data-st="plain">大草原</button>
+      <button class="btn" data-st="castle">王城</button>
+      <button class="btn" data-st="shrine">桜社</button>
+      <button class="btn" data-st="snow">雪砦</button>
+      <button class="btn" data-st="volcano">火山</button>
+      <button class="btn" data-st="rand">ランダム</button>
+    </div>
+      </div></div>
     <div class="row"><span class="lab">強さ</span>
       <button class="btn" data-d="0">やさしい</button>
       <button class="btn on" data-d="1">ふつう</button>
@@ -235,14 +256,11 @@ html{color-scheme:dark}
     </div>
     <div class="row"><span class="lab">今日のルール</span><button class="btn" id="dailyBtn">OFF</button><span class="tip" id="dailyNote" style="margin:0"></span></div>
     <div class="row"><button class="btn start" id="startBtn">CPUと戦う</button></div>
-    <div class="row"><button class="btn" id="onlineBtn">友達とオンライン対戦</button><button class="btn" id="ruleBtn">ルール設定</button><button class="btn" id="recBtn">戦績</button></div>
-    <div id="rulePanel" hidden>
-      <div class="row"><span class="lab">本数</span><button class="btn" data-r="win" data-v="1">1本</button><button class="btn on" data-r="win" data-v="2">2本先取</button><button class="btn" data-r="win" data-v="3">3本先取</button></div>
-      <div class="row"><span class="lab">時間</span><button class="btn" data-r="time" data-v="30">30秒</button><button class="btn on" data-r="time" data-v="60">60秒</button><button class="btn" data-r="time" data-v="90">90秒</button><button class="btn" data-r="time" data-v="0">なし</button></div>
-      <div class="row"><span class="lab">必殺ゲージ</span><button class="btn on" data-r="gm" data-v="1">ふつう</button><button class="btn" data-r="gm" data-v="1.8">溜まりやすい</button></div>
-      <div class="row"><span class="lab">ダメージ</span><button class="btn" data-r="dm" data-v="0.7">小</button><button class="btn on" data-r="dm" data-v="1">ふつう</button><button class="btn" data-r="dm" data-v="1.4">大</button></div>
-      <div class="tip">オンラインでは、部屋を作った人の設定が使われます。</div>
     </div>
+    <div class="pg" data-pg="online" hidden>
+    <div class="pgh"><button class="btn back" data-go="home">← もどる</button><span class="pgt">友達と遊ぶ</span></div>
+      <div class="tip">キャラ：<b class="curCh"></b>（変えるにはホームの「キャラクター」）</div>
+      <div id="slotOnline"></div>
     <div id="onPanel" hidden>
       <div id="notice" hidden></div>
       <div class="osec"><div class="oh"><i>1</i>部屋を作って、友達を呼ぶ</div>
@@ -264,11 +282,25 @@ html{color-scheme:dark}
         <button id="listBtn" hidden></button>
       </div>
     </div>
+    </div>
+    <div class="pg" data-pg="rules" hidden>
+    <div class="pgh"><button class="btn back" data-go="home">← もどる</button><span class="pgt">ルール設定</span></div>
+    <div id="rulePanel">
+      <div class="row"><span class="lab">本数</span><button class="btn" data-r="win" data-v="1">1本</button><button class="btn on" data-r="win" data-v="2">2本先取</button><button class="btn" data-r="win" data-v="3">3本先取</button></div>
+      <div class="row"><span class="lab">時間</span><button class="btn" data-r="time" data-v="30">30秒</button><button class="btn on" data-r="time" data-v="60">60秒</button><button class="btn" data-r="time" data-v="90">90秒</button><button class="btn" data-r="time" data-v="0">なし</button></div>
+      <div class="row"><span class="lab">必殺ゲージ</span><button class="btn on" data-r="gm" data-v="1">ふつう</button><button class="btn" data-r="gm" data-v="1.8">溜まりやすい</button></div>
+      <div class="row"><span class="lab">ダメージ</span><button class="btn" data-r="dm" data-v="0.7">小</button><button class="btn on" data-r="dm" data-v="1">ふつう</button><button class="btn" data-r="dm" data-v="1.4">大</button></div>
+      <div class="tip">オンラインでは、部屋を作った人の設定が使われます。</div>
+    </div>
+    </div>
+    <div class="pg" data-pg="help" hidden>
+    <div class="pgh"><button class="btn back" data-go="home">← もどる</button><span class="pgt">あそびかた</span></div>
     <div class="help pc">移動 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>／矢印　攻撃 <kbd>J</kbd>　打ち上げ <kbd>K</kbd><br>ジャンプ <kbd>Space</kbd>　ダッシュ <kbd>L</kbd>　必殺 <kbd>E</kbd>（ゲージ満タン）<br>マウス：左クリック＝攻撃　右クリック＝打ち上げ</div>
     <div class="help tc">左のスティックで移動、右のボタンで攻撃・打ち上げ・ジャンプ・ダッシュ・必殺。</div>
     <div class="tip">連続技：攻撃を3回連打 ／ 打ち上げ → ジャンプ → 空中で攻撃連打 → 打ち上げで叩きつけ<br>空中ダッシュは、スティックを離すと敵を高さごと追いかけます。空中で技を当てると、ジャンプとダッシュが1回戻ります。</div>
     <div class="soon">バトルロイヤル：3〜4人で最後の一人を目指す乱戦。友達は最大3人まで入れて、空き枠はCPUが埋めます。部屋を作った人が「開始」を押すと始まります。</div>
     <div class="soon">オンライン：1人が「部屋を作る」、もう1人がそのコードを入れて「入る」。キャラは各自で選べます。</div>
+    </div>
   </div>
   <div id="result" hidden>
     <h2 id="resT">勝利</h2>
@@ -1981,7 +2013,7 @@ function setMenuPose(){
 }
 function menuChars(){ const prev=(sel.me==='onimaru')?'nagi':'onimaru'; P.setChar(sel.me,false); E.setChar(prev,false); }
 function showMenu(){
-  game.state='menu'; fbRoomSync(); game.cine=null; game.winner=null; timeScale=1; $('vig').style.opacity=0; setMode('duel',2); setTeam(false,false); LOC=P; refreshView();
+  game.state='menu'; goPage(net.role!=='off'?'online':'home'); chLabel(); fbRoomSync(); game.cine=null; game.winner=null; timeScale=1; $('vig').style.opacity=0; setMode('duel',2); setTeam(false,false); LOC=P; refreshView();
   $('menu').hidden=false; $('result').hidden=true; $('hud').hidden=true; $('touch').hidden=true; $('pause').hidden=true; setMenuPose(); menuChars(); if(sel.stage!=='rand')setStage(sel.stage,false); else if(curBig)setStage(curStage,false); updateLobby();
 }
 function startMatch(){
@@ -2216,13 +2248,13 @@ document.querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click',()=>
   document.querySelectorAll('[data-d]').forEach(x=>x.classList.remove('on')); b.classList.add('on'); game.diff=parseInt(b.getAttribute('data-d'),10); audioInit(); sfx('ui');
 }));
 function selectChar(k){
-  sel.me=k; document.querySelectorAll('[data-ch]').forEach(x=>x.classList.toggle('on',x.getAttribute('data-ch')===k));
+  sel.me=k; chLabel(); document.querySelectorAll('[data-ch]').forEach(x=>x.classList.toggle('on',x.getAttribute('data-ch')===k));
   $('chNote').textContent=CH[k].name+'：'+CH[k].note; if(game.state==='menu')menuChars();
   if(net.role==='guest'&&net.connected&&(!net.snap||net.snap.g.s==='menu')){ try{ net.conn.send({t:'pick',c:k}); }catch(e){} }
 }
 document.querySelectorAll('[data-ch]').forEach(b=>b.addEventListener('click',()=>{ audioInit(); sfx('ui'); selectChar(b.getAttribute('data-ch')); }));
 $('chNote').textContent=CH[sel.me].name+'：'+CH[sel.me].note;
-function syncDaily(){ const D=DAILY[todayRule()]; $('dailyBtn').textContent=sel.daily?'ON':'OFF'; $('dailyBtn').classList.toggle('on',!!sel.daily); $('dailyNote').textContent='今日は「'+D.n+'」：'+D.d+(sel.daily?'':'（ONで適用。オンラインでは部屋を作った人の設定）'); }
+function syncDaily(){ const D=DAILY[todayRule()]; $('dailyBtn').textContent=sel.daily?'ON':'OFF'; $('dailyBtn').classList.toggle('on',!!sel.daily); $('dailyNote').textContent='今日は「'+D.n+'」：'+D.d+(sel.daily?'':'（ONで適用。オンラインでは部屋を作った人の設定）');  homeInfo(); }
 try{ sel.daily=localStorage.getItem('sakurasen_daily')==='1'; }catch(e){ sel.daily=false; }
 $('dailyBtn').addEventListener('click',()=>{ audioInit(); sfx('ui'); sel.daily=!sel.daily; try{ localStorage.setItem('sakurasen_daily',sel.daily?'1':'0'); }catch(e){} syncDaily(); });
 syncDaily();
@@ -2231,7 +2263,7 @@ document.querySelectorAll('[data-rk]').forEach(b=>b.addEventListener('click',()=
 $('frAdd').addEventListener('click',()=>{ sfx('ui'); frAdd(); });
 $('recClose').addEventListener('click',()=>{ sfx('ui'); $('rec').hidden=true; });
 $('recReset').addEventListener('click',()=>{ const b=$('recReset'); if(b.textContent==='戦績を消す'){ b.textContent='本当に消す？もう一度押す'; return; } REC=null; try{ localStorage.removeItem('sakurasen_rec'); }catch(e){} recLoad(); recSave(); recRender(); b.textContent='戦績を消す'; });
-$('ruleBtn').addEventListener('click',()=>{ audioInit(); sfx('ui'); const p=$('rulePanel'); p.hidden=!p.hidden; });
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{ audioInit(); sfx('ui'); goPage(b.getAttribute('data-go')); }));
 document.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{ audioInit(); sfx('ui'); const k=b.getAttribute('data-r'); rules[k]=parseFloat(b.getAttribute('data-v'));
   document.querySelectorAll('[data-r]').forEach(x=>{ if(x.getAttribute('data-r')===k)x.classList.toggle('on',x===b); }); }));
 document.querySelectorAll('[data-st]').forEach(b=>b.addEventListener('click',()=>{ audioInit(); sfx('ui'); const k=b.getAttribute('data-st'); sel.stage=k;
@@ -2240,7 +2272,6 @@ $('startBtn').addEventListener('click',()=>{ netReset(); setOnMsg(''); $('roomCo
 $('againBtn').addEventListener('click',()=>{ if(net.role==='guest'){ audioInit(); try{ net.conn.send({t:'again'}); }catch(e){} $('resS').textContent='ホストの再開を待っています…'; } else startMatch(); });
 $('menuBtn').addEventListener('click',()=>{ audioInit(); sfx('ui'); leaveOnline(); });
 $('pause').addEventListener('click',()=>{ sfx('ui'); leaveOnline(); });
-$('onlineBtn').addEventListener('click',()=>{ audioInit(); sfx('ui'); const p=$('onPanel'); p.hidden=!p.hidden; if(!p.hidden){ renderAcct(); fbInit(); fbWatch(); } else { fbWatch(); } });
 $('loginBtn').addEventListener('click',()=>{ audioInit(); sfx('ui'); if(fb.ok)fbAuth(false); });
 $('signupBtn').addEventListener('click',()=>{ audioInit(); sfx('ui'); if(fb.ok)fbAuth(true); });
 $('gLogin').addEventListener('click',()=>{ audioInit(); sfx('ui'); if(fb.ok)fbAuth(false,true); });
@@ -2252,6 +2283,15 @@ $('pubBtn').addEventListener('click',()=>{ sfx('ui'); fb.pub=!fb.pub; renderAcct
 $('listBtn').addEventListener('click',()=>{ audioInit(); sfx('ui'); fbInit(()=>{ listOpen=!listOpen; if(listOpen&&!fb.user)$('acct').textContent='部屋の一覧を見るには、ログインしてください。'; fbWatch(); renderRooms(); }); });
 $('hostBtn').addEventListener('click',()=>{ audioInit(); hostRoom(); });
 $('brGo').addEventListener('click',()=>{ audioInit(); if(net.role==='host'&&net.peers.some(p=>p.ready))startMatch(); });
+function goPage(p){
+  document.querySelectorAll('.pg').forEach(x=>{ x.hidden=(x.getAttribute('data-pg')!==p); });
+  $('brand').hidden=(p!=='home'); const sl=(p==='online')?$('slotOnline'):$('slotSolo'); if(p==='online'||p==='solo')sl.appendChild($('setup'));
+  const on=$('onPanel'); on.hidden=(p!=='online'); if(p==='online'){ renderAcct(); fbInit(); }
+  fbWatch(); $('menu').scrollTop=0;
+  if(p==='home')homeInfo();
+}
+function homeInfo(){ const e=$('homeNote'); if(e)e.textContent=sel.daily?'今日のルール：'+DAILY[todayRule()].n+'（ONで遊べます）':''; }
+function chLabel(){ const n=(CH[sel.me]&&CH[sel.me].name)||''; const t=$('tileCh'); if(t)t.textContent='いま：'+n; document.querySelectorAll('.curCh').forEach(x=>{ x.textContent=n; }); }
 function syncModeUI(){ const br=(sel.mode==='br'),tm=br&&sel.team,co=br&&sel.coop; $('cntRow').hidden=(!br)||tm||co; $('startBtn').textContent=co?'CPUと協力戦':(tm?'CPUとチーム戦':(br?'CPUと乱戦':'CPUと戦う')); $('hostBtn').textContent=co?'部屋を作る（協力）':(tm?'部屋を作る（チーム戦）':(br?'部屋を作る（乱戦）':'部屋を作る')); }
 function resetOnlineForChange(){ if(net.role!=='off'){ netReset(); setOnMsg(''); $('roomCode').textContent=''; } }
 document.querySelectorAll('[data-md]').forEach(b=>b.addEventListener('click',()=>{ audioInit(); sfx('ui'); resetOnlineForChange(); { const md=b.getAttribute('data-md'); sel.team=(md==='team'); sel.coop=(md==='coop'); sel.mode=(sel.team||sel.coop)?'br':md; }
