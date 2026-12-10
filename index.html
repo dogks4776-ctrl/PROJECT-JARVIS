@@ -234,7 +234,7 @@ html{color-scheme:dark}
     </div>
     <div class="help pc">移動 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>／矢印　攻撃 <kbd>J</kbd>　打ち上げ <kbd>K</kbd><br>ジャンプ <kbd>Space</kbd>　ダッシュ <kbd>L</kbd>　必殺 <kbd>E</kbd>（ゲージ満タン）<br>マウス：左クリック＝攻撃　右クリック＝打ち上げ</div>
     <div class="help tc">左のスティックで移動、右のボタンで攻撃・打ち上げ・ジャンプ・ダッシュ・必殺。</div>
-    <div class="tip">連続技：攻撃を3回連打 ／ 打ち上げ → ジャンプ → 空中で攻撃連打 → 打ち上げで叩きつけ</div>
+    <div class="tip">連続技：攻撃を3回連打 ／ 打ち上げ → ジャンプ → 空中で攻撃連打 → 打ち上げで叩きつけ<br>空中ダッシュは、スティックを離すと敵を高さごと追いかけます。空中で技を当てると、ジャンプとダッシュが1回戻ります。</div>
     <div class="soon">バトルロイヤル：3〜4人で最後の一人を目指す乱戦。友達は最大3人まで入れて、空き枠はCPUが埋めます。部屋を作った人が「開始」を押すと始まります。</div>
     <div class="soon">オンライン：1人が「部屋を作る」、もう1人がそのコードを入れて「入る」。キャラは各自で選べます。</div>
   </div>
@@ -1432,14 +1432,18 @@ class Fighter{
   tryDash(mx,mz,nx,nz,ml){
     if(this.onGround){ if(this.dashCd>0)return false; this.dashCd=0.45; } else { if(this.dashes<=0)return false; this.dashes--; }
     let dx,dz; if(ml>0.2){dx=mx/ml;dz=mz/ml;} else {dx=nx;dz=nz;}
+    this.dashVy=0;
+    if(!this.onGround){ const tg=targetOf(this); if(tg&&!tg.dead){ const dd=Math.hypot(tg.pos.x-this.pos.x,tg.pos.z-this.pos.z);
+        if(ml<=0.2||(dd<12&&(dx*(tg.pos.x-this.pos.x)+dz*(tg.pos.z-this.pos.z))/(dd||1)>0.6)) this.dashVy=clamp((tg.pos.y+0.9-this.pos.y)/0.2,-16,16); }
+      burst(this.pos.x,this.pos.y+1,this.pos.z,14,5,this.color,0.2); spawnRing(this.pos.x,this.pos.z,this.color); }
     this.dashDir={x:dx,z:dz}; this.state='dash'; this.st=0; this.invuln=Math.max(this.invuln,0.22); this.atk=null; this.buf=null; sfx('dash'); return true;
   }
   stateDash(dt){
     const sp=26*RX.spd*this.ch.dsp*(1-this.st/0.3*0.45);
-    this.vel.x=this.dashDir.x*sp; this.vel.z=this.dashDir.z*sp; this.vel.y=0;
+    this.vel.x=this.dashDir.x*sp; this.vel.z=this.dashDir.z*sp; this.vel.y=this.onGround?0:(this.dashVy||0);
     const c=_c.setHex(this.color);
     for(let i=0;i<2;i++)emit(this.pos.x+rand(-0.3,0.3),this.pos.y+rand(0.2,1.8),this.pos.z+rand(-0.3,0.3),0,0.3,0,0.35,c.r,c.g,c.b);
-    if(this.st>=0.22){ this.state='idle'; this.st=0; this.vel.x*=0.3; this.vel.z*=0.3; }
+    if(this.st>=0.22){ this.state='idle'; this.st=0; this.vel.x*=0.3; this.vel.z*=0.3; this.vel.y*=0.2; }
   }
   startAttack(name,foe){
     const a=Object.assign({name:name,hit:false,fx:false,hits:[]},this.ch.atk[name]); this.atk=a; this.state='attack'; this.st=0; this.buf=null;
@@ -1494,6 +1498,7 @@ class Fighter{
     return {dmg:dmg};
   }
   onHitConfirm(a,foe,r){
+    if(!this.onGround&&a.air){ if(this.jumps<1||this.dashes<1){ this.jumps=Math.max(this.jumps,1); this.dashes=Math.max(this.dashes,1); spawnRing(this.pos.x,this.pos.z,0x9afcff); } }
     this.gauge=Math.min(100,this.gauge+a.gain*(rules.gm*RX.gm)*(this.ch.gain||1));
     const cx=foe.pos.x,cy=foe.pos.y+1.2,cz=foe.pos.z;
     burst(cx,cy,cz,a.heavy?40:24,a.heavy?10:7,a.heavy?0xffd2e4:0xdff8ff,0.4);
