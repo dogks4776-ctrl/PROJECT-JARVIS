@@ -624,7 +624,12 @@ function admConfirm(b,t,fn){ if(b.getAttribute('data-c')==='1'){ fn(); return; }
 function admRender(){
   const su=$('admSetup'), bd=$('admBody'); if(!su)return;
   if(!fb.adminAcct){ su.hidden=true; bd.hidden=true; return; }
-  if(!fb.admin){ su.hidden=false; bd.hidden=true; su.textContent=(fb.admErr?'【読み取りエラー：'+fb.admErr+'】Firebase の「ルール」に、admins の読み取りを許可する部分が入っていません。最新のルールを全部貼って「公開」を押してください。　':'管理者の登録がまだ見つかりません（admins/このID の値：'+(fb.admSeen||'不明')+'）。Firebase の「データ」で、admins の下に、次のIDを名前にして、値を true にして追加してください。　')+'このアカウントのID：'+fb.user.uid; return; }
+  if(!fb.admin){ su.hidden=false; bd.hidden=true; su.textContent='';
+    su.appendChild(admEl('div','',fb.admErr?('【読み取りエラー：'+fb.admErr+'】Firebase の「ルール」に、admins の読み取りを許可する部分が入っていません。最新のルールを全部貼って「公開」を押してください。'):('管理者の登録がまだ見つかりません（admins/このID の値：'+(fb.admSeen||'不明')+'）。下のIDは、I（アイ）と l（エル）、0（ゼロ）と O（オー）が見分けにくいので、手で打たず、「IDをコピー」を押して、Firebase の admins の下の名前に貼ってください。')));
+    const u=admEl('div','',fb.user.uid); u.style.cssText='font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px;letter-spacing:.04em;margin:8px 0;padding:8px;border:1px dashed #f2ecd688;border-radius:4px;word-break:break-all;-webkit-user-select:all;user-select:all;color:var(--moon)';
+    su.appendChild(u);
+    const cb=admBtn('IDをコピー',()=>{ try{ navigator.clipboard.writeText(fb.user.uid).then(()=>{ cb.textContent='コピーしました'; },()=>{ cb.textContent='コピーできません。上のIDを長押しして選んでください'; }); }catch(e){ cb.textContent='コピーできません。上のIDを長押しして選んでください'; } });
+    cb.className='btn'; su.appendChild(cb); return; }
   su.hidden=true; bd.hidden=false;
 }
 function admLoad(){
