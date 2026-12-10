@@ -79,6 +79,9 @@ html,body{height:100%;margin:0;background:var(--ink);color:var(--moon);overflow:
 .help kbd{font:inherit;font-weight:700;background:#ffffff1c;border:1px solid #f2ecd666;border-radius:3px;padding:0 6px;margin:0 2px}
 .tip{color:var(--cyan);font-size:13px;max-width:34em;line-height:1.7}
 .soon{font-size:12px;letter-spacing:.12em;opacity:.7;border-left:3px solid var(--gold);padding-left:10px;max-width:32em}
+#roomList{display:flex;flex-direction:column;gap:6px;max-width:640px}
+.rm{display:flex;align-items:center;gap:10px;padding:7px 10px;border:1px solid #f2ecd655;border-radius:3px;background:#ffffff0c;font-size:13px}.rm .rt{flex:1;min-width:0}.rm b{color:var(--sakura)}
+.tin{font:inherit;font-size:15px;width:9em;padding:8px 8px;color:var(--moon);background:#ffffff12;border:1.5px solid #f2ecd688;border-radius:3px;-webkit-user-select:text;user-select:text}
 #codeIn{font:inherit;font-weight:800;font-size:20px;width:5.4em;text-align:center;letter-spacing:.3em;text-transform:uppercase;padding:9px 6px;color:var(--moon);background:#ffffff12;border:1.5px solid #f2ecd688;border-radius:3px;-webkit-user-select:text;user-select:text}
 #roomCode{font-family:var(--serif);font-weight:800;font-size:54px;letter-spacing:.3em;color:var(--sakura);line-height:1}
 #onMsg{min-height:1.4em}
@@ -227,6 +230,11 @@ html{color-scheme:dark}
       <div class="tip">オンラインでは、部屋を作った人の設定が使われます。</div>
     </div>
     <div id="onPanel" hidden>
+      <div id="acct" class="tip"></div>
+      <div id="acctForm" class="row" hidden><input class="tin" id="uName" maxlength="10" placeholder="ユーザー名" autocomplete="username" autocapitalize="off"><input class="tin" id="uPass" type="password" maxlength="40" placeholder="パスワード" autocomplete="current-password"><button class="btn" id="loginBtn">ログイン</button><button class="btn" id="signupBtn">新規登録</button></div>
+      <div id="acctOn" class="row" hidden><span id="acctName"></span><button class="btn" id="logoutBtn">ログアウト</button><button class="btn" id="pubBtn">公開：OFF（友達だけ）</button></div>
+      <div class="row"><button class="btn" id="listBtn">いま開いている部屋を見る</button></div>
+      <div id="roomList"></div>
       <div class="row"><button class="btn" id="hostBtn">部屋を作る</button><span class="lab" style="min-width:0">または</span><input id="codeIn" maxlength="4" placeholder="コード" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text"><button class="btn" id="joinBtn">入る</button></div>
       <div id="roomCode"></div>
       <div id="onMsg" class="tip"></div>
@@ -337,7 +345,7 @@ function netReset(){
   const c=net.conn,p=net.peer,ps=net.peers; net.role='off'; net.peer=null; net.conn=null; net.connected=false; net.q=[]; net.snap=null; net.pend=null; net.peers=[]; net.slot=1;
   try{ if(c)c.close(); }catch(e){} for(const pr of ps){ try{ pr.conn.close(); }catch(e){} } try{ if(p)p.destroy(); }catch(e){}
   if(FS.length)LOC=FS[0];
-  $('lobby').hidden=true;
+  $('lobby').hidden=true; fbUnpublish();
 }
 function leaveOnline(){ netReset(); setOnMsg(''); $('roomCode').textContent=''; showMenu(); if(P)setNames(); }
 function netLost(){
@@ -351,6 +359,88 @@ function updateLobby(){
   $('lobbyList').textContent='参加：あなた'+rd.map((p,i)=>'、友達'+(i+1)+'（'+CH[p.key].name+(net.team&&!net.coop?(((p.slot>>1)===0)?'・味方':'・敵'):'')+'）').join('')+'　／　全'+net.count+'人'+(net.coop?'（協力。友達はみんな味方。空きはCPU味方）':net.team?'（2対2。友達1は味方、2人目以降は敵。空きはCPU）':'（空きはCPUが入ります）');
   $('brGo').disabled=(rd.length===0);
 }
+
+/* ---------- accounts & public rooms (Firebase) ---------- */
+const FB_CONFIG=null; /* ← ここにFirebaseの設定（apiKey 等）を入れると、ログインと部屋一覧が使えます */
+const fb={ok:false,loading:false,failed:false,user:null,db:null,auth:null,pub:false,offset:0,room:null,hb:0,watching:false,rooms:{}};
+const FB_VER='10.12.2', MODEJP={duel:'サシ',br:'乱戦',team:'チーム戦',coop:'協力'};
+function fbInit(cb){
+  if(!FB_CONFIG){ renderAcct(); return; }
+  if(fb.ok){ cb&&cb(); return; }
+  if(fb.loading)return; fb.loading=true; renderAcct();
+  const urls=['app','auth','database'].map(n=>'https://www.gstatic.com/firebasejs/'+FB_VER+'/firebase-'+n+'-compat.js');
+  const next=(i)=>{
+    if(i>=urls.length){ try{
+        if(!window.firebase.apps.length)window.firebase.initializeApp(FB_CONFIG);
+        fb.auth=window.firebase.auth(); fb.db=window.firebase.database(); fb.ok=true; fb.loading=false;
+        fb.auth.onAuthStateChanged(u=>{ fb.user=u||null; if(!u)fb.pub=false; renderAcct(); fbWatch(); });
+        fb.db.ref('.info/serverTimeOffset').on('value',sn=>{ fb.offset=sn.val()||0; });
+        cb&&cb();
+      }catch(e){ fb.failed=true; fb.loading=false; renderAcct(); } return; }
+    const sc=document.createElement('script'); sc.src=urls[i]; sc.onload=()=>next(i+1); sc.onerror=()=>{ fb.failed=true; fb.loading=false; renderAcct(); };
+    document.head.appendChild(sc);
+  };
+  next(0);
+}
+function fbEmail(name){ const b=new TextEncoder().encode(name.toLowerCase()); let h=''; for(const x of b)h+=('0'+x.toString(16)).slice(-2); return 'u'+h+'@sakurasen.app'; }
+function fbNameOk(n){ return /^[A-Za-z0-9_぀-ヿ一-鿿]{2,10}$/.test(n); }
+function fbErr(e){ const c=(e&&e.code)||''; return c.indexOf('email-already-in-use')>=0?'そのユーザー名はもう使われています。':c.indexOf('weak-password')>=0?'パスワードは6文字以上にしてください。':(c.indexOf('wrong-password')>=0||c.indexOf('invalid-credential')>=0||c.indexOf('user-not-found')>=0||c.indexOf('invalid-login')>=0)?'ユーザー名かパスワードが違います。':c.indexOf('too-many')>=0?'試行が多すぎます。少し待ってからもう一度。':c.indexOf('network')>=0?'通信できません。':'うまくいきませんでした（'+(c||'不明')+'）'; }
+function fbAuth(signup){
+  const n=$('uName').value.trim(), p=$('uPass').value;
+  if(!fbNameOk(n)){ $('acct').textContent='ユーザー名は2〜10文字（ひらがな・カタカナ・漢字・英数字・_）です。'; return; }
+  if(p.length<6){ $('acct').textContent='パスワードは6文字以上にしてください。'; return; }
+  $('acct').textContent=signup?'登録中…':'ログイン中…';
+  const em=fbEmail(n);
+  const pr=signup?fb.auth.createUserWithEmailAndPassword(em,p).then(c=>c.user.updateProfile({displayName:n}).then(()=>{ fb.user=fb.auth.currentUser; })):fb.auth.signInWithEmailAndPassword(em,p);
+  pr.then(()=>{ $('uPass').value=''; renderAcct(); }).catch(e=>{ $('acct').textContent=fbErr(e); });
+}
+function fbName(){ return (fb.user&&fb.user.displayName)||'名無し'; }
+function renderAcct(){
+  const a=$('acct'),f=$('acctForm'),o=$('acctOn'); if(!a)return;
+  if(!FB_CONFIG){ a.textContent='ユーザー名でのログインと部屋一覧は、準備中です。いまはコードで友達とつながれます。'; f.hidden=true; o.hidden=true; $('listBtn').hidden=true; return; }
+  $('listBtn').hidden=false;
+  if(fb.failed){ a.textContent='ログイン機能を読み込めませんでした。通信を確認して再読み込みしてください。'; f.hidden=true; o.hidden=true; return; }
+  if(!fb.ok){ a.textContent='読み込み中…'; f.hidden=true; o.hidden=true; return; }
+  if(fb.user){ a.textContent=''; f.hidden=true; o.hidden=false; $('acctName').textContent='ログイン中：'+fbName(); $('pubBtn').textContent=fb.pub?'公開：ON（一覧に出る）':'公開：OFF（友達だけ）'; $('pubBtn').classList.toggle('on',fb.pub); }
+  else { if(!/…|中/.test(a.textContent)||a.textContent==='読み込み中…')a.textContent='ユーザー名とパスワードでログインすると、部屋の一覧を見たり、公開したりできます。'; f.hidden=false; o.hidden=true; }
+}
+function fbRoomData(){
+  const code=$('roomCode').textContent, mk=net.coop?'coop':(net.team?'team':net.mode);
+  return {h:fb.user.uid,hn:fbName(),hc:sel.me,m:mk,st:sel.stage,n:net.count,c:1+net.peers.filter(p=>p.ready).length,p:game.state==='menu'?0:1,t:window.firebase.database.ServerValue.TIMESTAMP};
+}
+function fbPublish(code){
+  if(!fb.ok||!fb.user||!fb.pub||net.role!=='host')return;
+  try{ fb.room=fb.db.ref('rooms/'+code); fb.room.onDisconnect().remove(); fb.room.set(fbRoomData());
+    clearInterval(fb.hb); fb.hb=setInterval(()=>{ if(fb.room)fb.room.update({t:window.firebase.database.ServerValue.TIMESTAMP}); },20000); }catch(e){}
+}
+function fbRoomSync(){
+  if(!fb.room||net.role!=='host')return;
+  try{ fb.room.update({c:1+net.peers.filter(p=>p.ready).length,p:game.state==='menu'?0:1,t:window.firebase.database.ServerValue.TIMESTAMP}); }catch(e){}
+}
+function fbUnpublish(){
+  clearInterval(fb.hb); const r=fb.room; fb.room=null; if(!r)return;
+  try{ r.remove(); r.onDisconnect().cancel(); }catch(e){}
+}
+function fbWatch(){
+  if(!fb.ok)return; const want=!!fb.user&&!$('onPanel').hidden&&listOpen;
+  if(want&&!fb.watching){ fb.watching=true; fb.db.ref('rooms').on('value',sn=>{ fb.rooms=sn.val()||{}; renderRooms(); },()=>{ fb.watching=false; $('roomList').textContent='一覧を読めませんでした（ログインしているか確認してください）。'; }); }
+  else if(!want&&fb.watching){ fb.watching=false; try{ fb.db.ref('rooms').off(); }catch(e){} }
+}
+let listOpen=false;
+function renderRooms(){
+  const box=$('roomList'); if(!box)return; box.textContent='';
+  if(!listOpen)return;
+  const now=Date.now()+fb.offset, ks=Object.keys(fb.rooms).filter(k=>fb.rooms[k]&&now-(fb.rooms[k].t||0)<75000);
+  if(!ks.length){ box.textContent='いま公開されている部屋はありません。'; return; }
+  for(const k of ks){ const r=fb.rooms[k], d=document.createElement('div'); d.className='rm';
+    const st=(STAGES[r.st]&&STAGES[r.st].name)||'', ch=(CH[r.hc]&&CH[r.hc].name)||'';
+    const full=(r.c>=r.n), live=!!r.p, can=!full&&(!live||r.m!=='duel');
+    const t=document.createElement('div'); t.className='rt'; const b=document.createElement('b'); b.textContent=r.hn||'名無し'; t.appendChild(b);
+    t.appendChild(document.createTextNode('（'+ch+'）　'+(MODEJP[r.m]||r.m)+'　'+st+'　'+r.c+'/'+r.n+'人'+(live?'　試合中':'')));
+    const bt=document.createElement('button'); bt.className='btn'; bt.textContent=can?(live?'乱入':'参加'):(full?'満員':'試合中'); bt.disabled=!can;
+    bt.addEventListener('click',()=>{ audioInit(); sfx('ui'); $('codeIn').value=k; joinRoom(k); });
+    d.appendChild(t); d.appendChild(bt); box.appendChild(d); }
+}
 function hostRoom(){
   if(!window.Peer){ setOnMsg('オンライン機能を読み込めませんでした。通信を確認して再読み込みしてください。'); return; }
   netReset(); net.role='host'; net.mode=sel.mode; net.team=(sel.mode==='br')&&sel.team; net.coop=(sel.mode==='br')&&sel.coop; net.count=(net.team||net.coop)?4:((sel.mode==='br')?sel.count:2); setOnMsg('部屋を準備中…'); $('roomCode').textContent='';
@@ -359,7 +449,7 @@ function hostRoom(){
     let peer; try{ peer=new Peer(PFX+code); }catch(e){ setOnMsg('オンラインを開始できませんでした。'); netReset(); return; }
     net.peer=peer; let opened=false;
     const to=setTimeout(()=>{ if(!opened&&net.peer===peer){ setOnMsg('オンラインに接続できません。この画面では使えない場合があります。公開ページ（GitHub）で試してください。'); netReset(); } },12000);
-    peer.on('open',()=>{ opened=true; clearTimeout(to); $('roomCode').textContent=code;
+    peer.on('open',()=>{ opened=true; clearTimeout(to); $('roomCode').textContent=code; fbPublish(code);
       setOnMsg(net.mode==='br'?'このコードを友達に伝えてください（あと'+(net.count-1)+'人まで入れます）。そろったら「開始」を押します。':'このコードを友達に伝えてください。入ってくるのを待っています…'); updateLobby(); });
     peer.on('connection',conn=>hostGotConn(conn));
     peer.on('error',err=>{ clearTimeout(to); if(err&&err.type==='unavailable-id'&&n<5){ try{peer.destroy();}catch(e){} net.peer=null; make(n+1); } else if(net.peer===peer){ setOnMsg('接続エラー: '+((err&&err.type)||'不明')); netReset(); } });
@@ -367,29 +457,40 @@ function hostRoom(){
   make(0);
 }
 function hostGotConn(conn){
-  if(net.peers.length>=net.count-1||game.state!=='menu'){
+  const inM=(game.state!=='menu'); let lateF=null;
+  if(inM&&net.mode==='br'&&game.state!=='mend'&&game.state!=='rend'){
+    const cands=AF.filter(f=>f.idx>0&&f.idx<4&&f.ctrl==='cpu'&&!f.peer);
+    if(cands.length){ lateF=cands[0];
+      if(game.team&&!game.coop){ const hum=[0,0]; for(const f of AF)if(f.idx<4&&f.ctrl!=='cpu')hum[f.idx>>1]++; lateF=cands.slice().sort((a,b)=>hum[a.idx>>1]-hum[b.idx>>1]||a.idx-b.idx)[0]; } }
+  }
+  if((!inM&&net.peers.length>=net.count-1)||(inM&&!lateF)){
     const rej=()=>{ try{ conn.send({t:'full'}); }catch(e){} setTimeout(()=>{ try{ conn.close(); }catch(e){} },500); };
     if(conn.open)rej(); else conn.on('open',rej); return;
   }
-  const used=net.peers.map(p=>p.slot); let slot=1; while(used.indexOf(slot)>=0)slot++;
-  const pr={conn:conn,slot:slot,rin:newRin(),key:'onimaru',ready:false}; net.peers.push(pr);
+  const used=net.peers.map(p=>p.slot); let slot=1; while(used.indexOf(slot)>=0)slot++; if(lateF)slot=lateF.idx;
+  const pr={conn:conn,slot:slot,rin:newRin(),key:'onimaru',ready:false,late:!!lateF,f:lateF}; net.peers.push(pr);
   const op=()=>{ if(pr.ready)return; pr.ready=true; net.connected=true; net.q=[];
     if(net.mode==='duel')$('roomCode').textContent='';
     try{ conn.send({t:'hi',i:slot,m:net.mode,n:net.count,tq:net.team?1:0,co:net.coop?1:0}); }catch(e){}
+    if(pr.late)dropIn(pr);
+    fbRoomSync();
     setOnMsg(net.mode==='br'?'友達が入りました！（'+net.peers.filter(p=>p.ready).length+'/'+(net.count-1)+'人）':'友達が入りました！キャラ選択を待っています…'); updateLobby(); };
   if(conn.open)op(); else conn.on('open',op);
   conn.on('data',d=>{
     if(!d)return;
     if(d.t==='in'){ const r=pr.rin; r.mx=d.mx||0; r.mz=d.mz||0; r.attackHeld=!!d.h; if(d.a)r.attack=true; if(d.l)r.launch=true; if(d.j)r.jump=true; if(d.d)r.dash=true; if(d.s)r.special=true; }
-    else if(d.t==='pick'){ if(CH[d.c]){ pr.key=d.c; if(net.mode==='duel'){ sel.guest=d.c; if(game.state==='menu')startMatch(); } else updateLobby(); } }
+    else if(d.t==='pick'){ if(CH[d.c]){ pr.key=d.c; if(pr.late&&pr.f&&pr.f.peer===pr){ pr.f.setChar(pr.key,AF.some(o=>o!==pr.f&&o.key===pr.key)); setNames(); } else if(net.mode==='duel'){ sel.guest=d.c; if(game.state==='menu')startMatch(); } else updateLobby(); } }
     else if(d.t==='again'&&game.state==='mend'){ $('resS').textContent='友達も再戦を待っています'; }
   });
   conn.on('close',()=>peerLost(pr)); conn.on('error',()=>peerLost(pr));
 }
+function dropIn(pr){
+  const f=pr.f; if(!f)return; f.ctrl='peer'; f.peer=pr; f.setChar(pr.key,AF.some(o=>o!==f&&o.key===pr.key)); setNames(); banner('友達が乱入！','');
+}
 function peerLost(pr){
   const i=net.peers.indexOf(pr); if(i<0)return;
   if(net.mode==='duel'){ netLost(); return; }
-  net.peers.splice(i,1); net.connected=net.peers.some(p=>p.ready);
+  net.peers.splice(i,1); net.connected=net.peers.some(p=>p.ready); fbRoomSync();
   for(const f of FS){ if(f.peer===pr){ f.peer=null; f.ctrl='cpu'; } }
   if(game.state==='menu'){ setOnMsg('友達が抜けました。'); updateLobby(); }
 }
@@ -472,7 +573,7 @@ function applyF(f,d,dt){
   f.pose(dt);
 }
 function onGuestState(s){
-  if(s==='intro'){ $('menu').hidden=true; $('result').hidden=true; $('hud').hidden=false; $('touch').hidden=false; $('pause').hidden=false; clearPressed(); setNames(); setWins(); }
+  if(s==='intro'||((s==='fight'||s==='rend')&&!$('menu').hidden)){ $('menu').hidden=true; $('result').hidden=true; $('hud').hidden=false; $('touch').hidden=false; $('pause').hidden=false; clearPressed(); setNames(); setWins(); }
   else if(s==='mend'){ if(game.mode==='br')showResult(isWinner()); else showResult((LOC===P)?game.pw>=rules.win:game.ew>=rules.win); }
 }
 function guestStep(dt){
@@ -1773,13 +1874,14 @@ function setMenuPose(){
 }
 function menuChars(){ const prev=(sel.me==='onimaru')?'nagi':'onimaru'; P.setChar(sel.me,false); E.setChar(prev,false); }
 function showMenu(){
-  game.state='menu'; game.cine=null; game.winner=null; timeScale=1; $('vig').style.opacity=0; setMode('duel',2); setTeam(false,false); LOC=P; refreshView();
+  game.state='menu'; fbRoomSync(); game.cine=null; game.winner=null; timeScale=1; $('vig').style.opacity=0; setMode('duel',2); setTeam(false,false); LOC=P; refreshView();
   $('menu').hidden=false; $('result').hidden=true; $('hud').hidden=true; $('touch').hidden=true; $('pause').hidden=true; setMenuPose(); menuChars(); if(sel.stage!=='rand')setStage(sel.stage,false); else if(curBig)setStage(curStage,false); updateLobby();
 }
 function startMatch(){
   audioInit(); sfx('ui');
   const hostMode=(net.role==='host'), online=(hostMode&&net.connected);
   const mode=hostMode?net.mode:sel.mode, team=(mode==='br')&&(hostMode?net.team:sel.team), coop=(mode==='br')&&(hostMode?net.coop:sel.coop), n=(team||coop)?4:((mode==='br')?(hostMode?net.count:sel.count):2);
+  fbRoomSync();
   game.dr=(hostMode||net.role!=='guest')&&sel.daily?todayRule():-1; game.recDone=false;
   { const D=DAILY[game.dr]||{}; RX.dm=D.dm||1; RX.gm=D.gm||1; RX.spd=D.spd||1; RX.grav=D.grav||1; GRAV=32*RX.grav; }
   setMode(mode,n); setTeam(team,coop); LOC=P; $('lobby').hidden=true;
@@ -2029,7 +2131,12 @@ $('startBtn').addEventListener('click',()=>{ netReset(); setOnMsg(''); $('roomCo
 $('againBtn').addEventListener('click',()=>{ if(net.role==='guest'){ audioInit(); try{ net.conn.send({t:'again'}); }catch(e){} $('resS').textContent='ホストの再開を待っています…'; } else startMatch(); });
 $('menuBtn').addEventListener('click',()=>{ audioInit(); sfx('ui'); leaveOnline(); });
 $('pause').addEventListener('click',()=>{ sfx('ui'); leaveOnline(); });
-$('onlineBtn').addEventListener('click',()=>{ audioInit(); sfx('ui'); const p=$('onPanel'); p.hidden=!p.hidden; });
+$('onlineBtn').addEventListener('click',()=>{ audioInit(); sfx('ui'); const p=$('onPanel'); p.hidden=!p.hidden; if(!p.hidden){ renderAcct(); fbInit(); } else { listOpen=false; fbWatch(); } });
+$('loginBtn').addEventListener('click',()=>{ audioInit(); sfx('ui'); if(fb.ok)fbAuth(false); });
+$('signupBtn').addEventListener('click',()=>{ audioInit(); sfx('ui'); if(fb.ok)fbAuth(true); });
+$('logoutBtn').addEventListener('click',()=>{ sfx('ui'); if(fb.ok){ fbUnpublish(); fb.auth.signOut(); listOpen=false; fbWatch(); renderRooms(); } });
+$('pubBtn').addEventListener('click',()=>{ sfx('ui'); fb.pub=!fb.pub; renderAcct(); if(!fb.pub)fbUnpublish(); else if(net.role==='host'&&$('roomCode').textContent)fbPublish($('roomCode').textContent); });
+$('listBtn').addEventListener('click',()=>{ audioInit(); sfx('ui'); fbInit(()=>{ listOpen=!listOpen; if(listOpen&&!fb.user)$('acct').textContent='部屋の一覧を見るには、ログインしてください。'; fbWatch(); renderRooms(); }); });
 $('hostBtn').addEventListener('click',()=>{ audioInit(); hostRoom(); });
 $('brGo').addEventListener('click',()=>{ audioInit(); if(net.role==='host'&&net.peers.some(p=>p.ready))startMatch(); });
 function syncModeUI(){ const br=(sel.mode==='br'),tm=br&&sel.team,co=br&&sel.coop; $('cntRow').hidden=(!br)||tm||co; $('startBtn').textContent=co?'CPUと協力戦':(tm?'CPUとチーム戦':(br?'CPUと乱戦':'CPUと戦う')); $('hostBtn').textContent=co?'部屋を作る（協力）':(tm?'部屋を作る（チーム戦）':(br?'部屋を作る（乱戦）':'部屋を作る')); }
