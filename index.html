@@ -281,6 +281,11 @@ html{color-scheme:dark}
       <button class="btn" data-ch="hisui">翡翠</button>
       <button class="btn" data-ch="miyabi">雅</button>
       <button class="btn" data-ch="arashi">嵐</button>
+      <button class="btn" data-ch="soryu">蒼龍</button>
+      <button class="btn" data-ch="tesshin">鉄心</button>
+      <button class="btn" data-ch="tsubaki">椿</button>
+      <button class="btn" data-ch="yasha">夜叉</button>
+      <button class="btn" data-ch="chidori">千鳥</button>
     </div>
     <div class="tip" id="chNote"></div>
     </div></div>
@@ -1843,13 +1848,38 @@ const CH={
     model:{kimono:0x9a5ac8,hakama:0x2a1a3a,obi:0xf2d28a,band:0xd98ad0,hair:0x2a1a3a,skin:0xf4dcd0,eye:0xd98ad0,glow:0xd98ad0,weapon:'fan',dual:true,longhair:true,gain:1.5},
     alt:{kimono:0xe8c0d0,hakama:0x8a2a4a},
     atk:mkAtk({dmg:0.92,dur:0.85,lunge:0.9,range:3.0,launchRange:3.0,airRange:3.2}),sp:{n:6,iv:0.13,dmg:5,fin:15,tFin:1.7,tEnd:2.25,name:'雅乱舞',pat:'spiral',fx:'petal',ff:'sakura',c2:0xf0b8ff,txt:'雅'}},
+  soryu:{key:'soryu',name:'蒼龍',en:'SORYU',glow:0x3a8aff,spd:1.0,dsp:1.05,def:1.0,R:3.8,
+    note:'長槍の龍使い。突きの間合いが広く、打ち上げが得意。必殺：蒼龍昇破',
+    model:{kimono:0x1f3f8a,hakama:0x0e1a3a,obi:0xdfe8ff,band:0x3a8aff,hair:0x14201a,skin:0xe6bd98,eye:0x3a8aff,glow:0x3a8aff,weapon:'spear'},
+    alt:{kimono:0x8a1f3f,hakama:0x3a0e1a},
+    atk:mkAtk({dmg:0.9,dur:1.0,lunge:0.75,range:3.8,launchRange:3.6,airRange:3.6,stand:2.4,launchStand:2.2,fxd:2.0,fxs:1.2}),sp:{n:4,iv:0.2,dmg:7.5,fin:21,tFin:1.75,tEnd:2.35,name:'蒼龍昇破',pat:'line',fx:'pillar',ff:'nova',c2:0xa8d0ff,txt:'蒼龍'}},
+  tesshin:{key:'tesshin',name:'鉄心',en:'TESSHIN',glow:0xd0a040,spd:0.88,dsp:0.88,def:0.9,R:3.1,size:1.12,
+    note:'金棒の武僧。守りが硬く、振り下ろしが重い。必殺：鉄心砕破',
+    model:{kimono:0x6a5a2a,hakama:0x2a2210,obi:0xd0a040,band:0xd0a040,hair:0x14151f,skin:0xc9906a,eye:0xffd060,glow:0xd0a040,weapon:'kanabo',size:1.12},
+    alt:{kimono:0x2a4a6a,hakama:0x10202a},
+    atk:mkAtk({dmg:1.2,dur:1.2,kb:1.35,lunge:0.75,range:3.1,launchRange:3.1,airRange:3.2,fxd:1.2,fxs:1.25}),sp:{n:3,iv:0.28,dmg:10,fin:23,tFin:1.8,tEnd:2.4,name:'鉄心砕破',pat:'above',fx:'vert',ff:'nova',c2:0xffe08a,txt:'鉄心'}},
+  tsubaki:{key:'tsubaki',name:'椿',en:'TSUBAKI',glow:0xe0203a,spd:1.08,dsp:1.05,def:1.0,R:2.9,gain:1.3,
+    note:'紅の双扇舞い。必殺ゲージが溜まりやすく、連撃が速い。必殺：紅椿散華',
+    model:{kimono:0xe0203a,hakama:0x2a0a14,obi:0xf2ecd6,band:0xe0203a,hair:0x14080c,skin:0xf4dcd0,eye:0xe0203a,glow:0xe0203a,weapon:'fan',dual:true,longhair:true,gain:1.3},
+    alt:{kimono:0xf2ecd6,hakama:0x8a1a2a},
+    atk:mkAtk({dmg:0.95,dur:0.78,lunge:1.0,range:2.9,launchRange:2.9,airRange:3.1}),sp:{n:6,iv:0.13,dmg:5.2,fin:16,tFin:1.7,tEnd:2.25,name:'紅椿散華',pat:'spiral',fx:'petal',ff:'nova',c2:0xff8090,txt:'散華'}},
+  yasha:{key:'yasha',name:'夜叉',en:'YASHA',glow:0x9a3aff,spd:1.12,dsp:1.1,def:1.18,R:2.8,
+    note:'紫電の二刀鬼。攻撃力は高いが打たれ弱い、危険な賭け型。必殺：夜叉乱斬',
+    model:{kimono:0x2a1a4a,hakama:0x0e0a1a,obi:0x9a3aff,band:0x9a3aff,hair:0xe8e6ef,skin:0xd9a68a,eye:0x9a3aff,glow:0x9a3aff,weapon:'katana',blade:1.1,dual:true,horns:true},
+    alt:{kimono:0x4a1a1a,hakama:0x1a0a0a},
+    atk:mkAtk({dmg:1.18,dur:0.85,lunge:1.15,range:2.8,launchRange:2.8,airRange:3.0}),sp:{n:6,iv:0.12,dmg:6,fin:19,tFin:1.7,tEnd:2.3,name:'夜叉乱斬',pat:'around',fx:'cross',ff:'cross',c2:0xd9a0ff,txt:'夜叉'}},
+  chidori:{key:'chidori',name:'千鳥',en:'CHIDORI',glow:0xfff08a,spd:1.0,dsp:1.1,def:1.0,R:3.4,
+    note:'雷の杖術士。中距離から稲妻の斬撃を連ねる。必殺：千鳥迅雷',
+    model:{kimono:0x3a3a5a,hakama:0x14142a,obi:0xfff08a,band:0xfff08a,hair:0xfff8d0,skin:0xf1c9a5,eye:0xfff08a,glow:0xfff08a,weapon:'staff'},
+    alt:{kimono:0x5a3a3a,hakama:0x2a1414},
+    atk:mkAtk({dmg:0.9,dur:0.95,lunge:0.55,range:3.4,launchRange:3.1,airRange:3.3,stand:2.1,launchStand:1.9,fxd:1.9,fxs:1.2}),sp:{n:5,iv:0.15,dmg:6.5,fin:18,tFin:1.75,tEnd:2.3,name:'千鳥迅雷',pat:'ring',fx:'wide',ff:'pillar',c2:0xffffff,txt:'迅雷'}},
   arashi:{key:'arashi',name:'嵐',en:'ARASHI',glow:0x9aff6a,spd:1.22,dsp:1.35,def:1.0,R:2.6,
     note:'疾風の剣士。最速の移動で斬り込む。必殺：疾風千裂',
     model:{kimono:0x2a4a3a,hakama:0x14201a,obi:0x9aff6a,band:0x9aff6a,hair:0x14302a,skin:0xe6bd98,eye:0x9aff6a,glow:0x9aff6a,weapon:'katana',blade:0.95,scarf:0x9aff6a},
     alt:{kimono:0x4a2a5a,hakama:0x20143a},
     atk:mkAtk({dmg:0.95,dur:0.72,lunge:1.35,range:2.7,launchRange:2.7,airRange:2.9}),sp:{n:8,iv:0.1,dmg:4.5,fin:14,tFin:1.75,tEnd:2.3,name:'疾風千裂',pat:'line',fx:'pierce',ff:'cross',c2:0xd0ffb0,txt:'疾風'}}
 };
-const CHKEYS=['nagi','onimaru','kage','mio','raiga','momiji','gantetsu','kitsune','tsukikage','hisame','homura','hisui','miyabi','arashi'];
+const CHKEYS=['nagi','onimaru','kage','mio','raiga','momiji','gantetsu','kitsune','tsukikage','hisame','homura','hisui','miyabi','arashi','soryu','tesshin','tsubaki','yasha','chidori'];
 function buildModel(c){
   curMats=[];
   const root=new T.Group(), model=new T.Group(); model.rotation.order='YXZ'; root.add(model);
