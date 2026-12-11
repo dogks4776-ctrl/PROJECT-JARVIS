@@ -92,7 +92,10 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}#hud,#touch,#t
 #resTbl{width:100%;display:flex;flex-direction:column;gap:6px}.rr{display:grid;grid-template-columns:2.2em minmax(0,1.5fr) minmax(0,1.6fr) 4.4em 2.6em 3.8em 2.6em;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;background:#141a38e8;border:1.5px solid #f2ecd633;font-size:14px;animation:rsRow .5s both;text-align:left}.rr.h{white-space:nowrap;background:transparent;border:none;font-size:11px;letter-spacing:.12em;opacity:.7;padding-block:0;animation:none}.rr.me{box-shadow:0 0 0 2px var(--moon),0 0 18px #ffffff33}.rr.w{border-color:var(--c)}.rr .rk{font-family:var(--serif);font-size:22px;font-weight:900;color:var(--c)}.rr .nm{display:flex;flex-direction:column;min-width:0}.rr .nm b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rr .nm small{font-size:11px;opacity:.7;letter-spacing:.08em}.rr .bar{position:relative;height:18px;border-radius:9px;background:#ffffff14;overflow:hidden}.rr .bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--c);border-radius:9px;transition:width 1s .4s cubic-bezier(.2,.8,.2,1)}.rr .bar em{position:absolute;right:8px;top:0;line-height:18px;font-style:normal;font-size:12px;font-weight:800;color:#fff;text-shadow:0 1px 2px #000}.rr .n{text-align:right;font-variant-numeric:tabular-nums}.rr .tag{display:inline-block;margin-left:6px;font-size:10px;font-weight:900;padding:1px 7px;border-radius:99px;background:var(--c);color:#10142a;letter-spacing:.08em}@keyframes rsRow{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
 #resRec{font-size:13px;letter-spacing:.1em;opacity:.9;text-align:center;line-height:1.8;animation:rsFade .6s 1.4s both}#resFx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}#resFx i{position:absolute;top:-30px;width:14px;height:11px;border-radius:12px 0 12px 0;background:#ffb7d0;opacity:.9;animation:fall linear infinite}#result.lose #resFx{display:none}@keyframes fall{0%{transform:translate3d(0,-30px,0) rotate(0)}100%{transform:translate3d(var(--dx),110vh,0) rotate(540deg)}}
 @media (max-width:620px){.rr{grid-template-columns:1.8em minmax(0,1.3fr) minmax(0,1.4fr) 2.4em 3.6em;font-size:13px}.rr .c-t,.rr .c-s{display:none}}
-#trHud{position:absolute;left:max(12px,env(safe-area-inset-left,0px));top:120px;z-index:21;pointer-events:auto;display:flex;flex-direction:column;gap:5px;width:170px;padding:8px 10px;border-radius:10px;background:#0a0f24cc;border:1.5px solid #f2ecd655;font-size:12px}#trHud b{letter-spacing:.15em;font-size:13px;color:#ffd27a}.trS{display:flex;justify-content:space-between;align-items:baseline}.trS em{font-style:normal;font-weight:800;font-size:15px}#trHud .btn.sm{font-size:11px;padding:5px 6px;min-height:0}
+#trHud{position:absolute;left:max(12px,env(safe-area-inset-left,0px));top:120px;z-index:21;pointer-events:auto;display:flex;flex-direction:column;gap:5px;width:170px;padding:8px 10px;border-radius:10px;background:#0a0f24cc;border:1.5px solid #f2ecd655;font-size:12px}#trHud b{letter-spacing:.15em;font-size:13px;color:#ffd27a}.trS{display:flex;justify-content:space-between;align-items:baseline}.trS em{font-style:normal;font-weight:800;font-size:15px}#trHud #stBtn{position:fixed;right:max(14px,env(safe-area-inset-right,0px));top:134px;width:40px;height:40px;border-radius:50%;border:1.5px solid #f2ecd688;background:#0a0f24cc;font-size:18px;cursor:pointer;z-index:60;pointer-events:auto}
+#stPanel{position:fixed;right:max(14px,env(safe-area-inset-right,0px));top:182px;z-index:60;display:grid;grid-template-columns:repeat(2,1fr);gap:6px;padding:8px;border-radius:10px;background:#0a0f24ee;border:1.5px solid #f2ecd655;pointer-events:auto}#stPanel button{font:inherit;font-size:14px;font-weight:700;padding:8px 10px;border-radius:8px;border:1.5px solid #f2ecd666;background:#1a2146;color:var(--moon,#f2ecd6);cursor:pointer;white-space:nowrap}
+#stBox{position:fixed;left:50%;top:max(70px,env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:61;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;width:min(90vw,420px)}#stBox div{padding:7px 16px;border-radius:99px;background:#0a0f24ee;border:2px solid #ffb7d0;font-size:15px;font-weight:800;letter-spacing:.06em;animation:stIn .25s cubic-bezier(.2,1.6,.4,1) both;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#stBox div small{font-size:11px;opacity:.75;margin-right:8px;font-weight:600}@keyframes stIn{from{opacity:0;transform:scale(.6) translateY(-10px)}to{opacity:1;transform:none}}
+.btn.sm{font-size:11px;padding:5px 6px;min-height:0}
 #rpBar{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:12px;padding:8px 14px;border-radius:99px;background:#0a0f24dd;border:1.5px solid #f2ecd688;font-size:13px;letter-spacing:.12em;pointer-events:auto}
 .btn.sm{font-size:16px;padding:10px 28px;letter-spacing:.2em}
 .tin{font:inherit;font-size:15px;width:9em;padding:8px 8px;color:var(--moon);background:#ffffff12;border:1.5px solid #f2ecd688;border-radius:3px;-webkit-user-select:text;user-select:text}
@@ -199,6 +202,9 @@ html{color-scheme:dark}
     <button class="btn sm" id="trGauge">必殺ゲージMAX：OFF</button>
     <button class="btn sm" id="trReset">位置とスコアをリセット</button>
   </div>
+  <button id="stBtn" hidden aria-label="スタンプ">💬</button>
+  <div id="stPanel" hidden></div>
+  <div id="stBox"></div>
   <div id="rpBar" hidden><span>ハイライト再生中</span><button class="btn sm" id="rpSkip">とじる</button></div>
   <button id="mute" aria-label="音の切り替え">♪</button>
   <div id="gate"><div class="gbox"><h1>桜閃</h1><div class="sub">SAKURASEN ／ 剣戟バトル</div>
@@ -454,6 +460,12 @@ function setMode(md,n){
   $('hud').classList.toggle('br',md==='br');
 }
 function newRin(){ return {mx:0,mz:0,attack:false,launch:false,jump:false,dash:false,special:false,attackHeld:false}; }
+const STAMPS=['よろしく！','ナイス！','ありがとう！','すごい！','ドンマイ！','まいった！','もう一回！','いくぞ！'];
+let stT=0,stAcc=0;
+function showStamp(name,i){ const t=STAMPS[i]; if(!t)return; const box=$('stBox'); const d=document.createElement('div'); const sm=document.createElement('small'); sm.textContent=String(name||'').slice(0,10); d.appendChild(sm); d.appendChild(document.createTextNode(t)); box.appendChild(d); while(box.children.length>3)box.removeChild(box.firstChild); try{ sfx('ui'); }catch(e){} setTimeout(()=>{ try{ box.removeChild(d); }catch(e){} },2800); }
+function stBroadcast(name,i){ const m={t:'st',n:name,i:i}; for(const pr of net.peers){ if(pr.ready&&pr.conn.open){ try{ pr.conn.send(m); }catch(e){} } } for(const sp of net.specs){ if(sp.conn.open){ try{ sp.conn.send(m); }catch(e){} } } }
+function stSend(i){ const now=Date.now(); if(now-stT<1200)return; stT=now; if(net.role==='host'){ const n=fbName(); showStamp(n,i); stBroadcast(n,i); } else if(net.role==='guest'&&net.connected&&!net.spec){ try{ net.conn.send({t:'st',i:i}); }catch(e){} } }
+function stVis(){ const on=(net.role==='host'&&(net.peers.some(p=>p.ready)||net.specs.length>0))||(net.role==='guest'&&net.connected&&!net.spec); $('stBtn').hidden=!on; if(!on)$('stPanel').hidden=true; }
 const rec={fr:[],ev:[],acc:0};
 function recPush(f,g,ev){ rec.fr.push({f:f,cn:g.cn||0,ct:(g.ct===undefined?-1:g.ct),ev:ev}); if(rec.fr.length>380)rec.fr.shift(); }
 function qev(k,a){ if(game.replay)return; if(game.state==='fight'||game.state==='rend'){ if(rec.ev.length<400)rec.ev.push([k,a]); } if(net.role==='host'&&(net.connected||net.specs.length)){ if(net.q.length<500)net.q.push([k,a]); } }
@@ -835,6 +847,7 @@ function hostGotConn(conn){
     if(!d||isSpec)return;
     if(net.pw&&!pr.ready){ if(d.t==='pick'&&d.pw===net.pw){ admit(); } else { if(d.t==='pick'){ try{ conn.send({t:'bad'}); }catch(e){} const i=net.peers.indexOf(pr); if(i>=0)net.peers.splice(i,1); setTimeout(()=>{ try{ conn.close(); }catch(e){} },500); } return; } }
     if(d.t==='in'){ const r=pr.rin; r.mx=d.mx||0; r.mz=d.mz||0; r.attackHeld=!!d.h; if(d.a)r.attack=true; if(d.l)r.launch=true; if(d.j)r.jump=true; if(d.d)r.dash=true; if(d.s)r.special=true; }
+    else if(d.t==='st'){ const t=Date.now(); if(t-(pr.stT||0)>1000&&STAMPS[d.i]){ pr.stT=t; const n=pr.nm||'友達'; showStamp(n,d.i); stBroadcast(n,d.i); } }
     else if(d.t==='rdy'){ pr.rdy=!!d.v; renderLobby(); lobbyBroadcast(); }
     else if(d.t==='pick'){ if(typeof d.nm==='string'&&d.nm)pr.nm=d.nm.slice(0,10); if(CH[d.c]){ if(pr.key!==d.c)pr.rdy=false; pr.key=d.c; if(pr.late&&pr.f&&pr.f.peer===pr){ pr.f.setChar(pr.key,AF.some(o=>o!==pr.f&&o.key===pr.key)); setNames(); } else if(net.mode==='duel'){ sel.guest=d.c; } else updateLobby(); renderLobby(); lobbyBroadcast(); } }
     else if(d.t==='again'&&game.state==='mend'){ $('resS').textContent='友達も再戦を待っています'; }
@@ -901,6 +914,7 @@ function guestData(d){
   if(net.spec&&d.t==='full'&&!d.sp)return;
   if(d.t==='lb'){ net.lobby={s:d.s,m:d.m,n:d.n,st:d.st,c:d.c,lk:d.lk,pub:d.pub}; renderLobby(); return; }
   if(d.t==='hi'){ net.slot=d.i; goPage('lobby'); if(FS[d.i])LOC=FS[d.i]; setOnMsg(d.m==='br'?(d.co?'つながりました！協力ウェーブ戦です。ホストの開始を待っています…':d.tq?(((d.i>>1)===0)?'つながりました！あなたはホストの味方チームです。開始を待っています…':'つながりました！あなたはホストの敵チームです。開始を待っています…'):'つながりました！ホストの開始を待っています（'+d.n+'人乱戦）…'):'つながりました！開始を待っています…'); return; }
+  if(d.t==='st'){ showStamp(d.n,d.i); return; }
   if(d.t==='bad'){ netReset(); setOnMsg('合言葉が違います。'); return; }
   if(d.t==='full'){ netReset(); setOnMsg(d.sp?'観戦席が満員です。':'この部屋は満員か、すでに始まっています。'); return; }
   if(d.t!=='s')return;
@@ -2502,6 +2516,7 @@ function frame(now){
   requestAnimationFrame(frame);
   const rdt=Math.min(0.05,Math.max(0,(now-last)/1000)); last=now; worldT+=rdt;
   netTick(rdt); refreshView(); perfTick(rdt);
+  if((stAcc+=rdt)>0.4){ stAcc=0; stVis(); }
   if(game.replay){ replayStep(rdt); if(game.replay){ updateFx(rdt); updateParticles(rdt); updatePetals(rdt,worldT); cineFx(); const sv=game.state; game.state='fight'; updateCamera(rdt); game.state=sv; renderer.render(scene,camera); return; } }
   { rec.acc+=rdt; if(rec.acc>=0.033){ rec.acc=0; if(net.role!=='guest'&&(game.state==='fight'||game.state==='rend')){ const cn=game.cine?AF.indexOf(game.cine)+1:0, ct=(game.cine&&game.cine.spTarget)?AF.indexOf(game.cine.spTarget):-1; recPush(AF.map(snapF),{cn:cn,ct:ct},rec.ev); rec.ev=[]; } else if(game.state!=='fight'&&game.state!=='rend')rec.ev.length=0; } }
   let dt=rdt*timeScale;
@@ -2579,6 +2594,7 @@ $('trGauge').addEventListener('click',()=>{ sfx('ui'); game.trG=!game.trG; $('tr
 $('trReset').addEventListener('click',()=>{ sfx('ui'); trReset(); });
 $('startBtn').addEventListener('click',()=>{ netReset(); setOnMsg(''); $('roomCode').textContent=''; startMatch(); });
 $('againBtn').addEventListener('click',()=>{ if(net.role==='guest'){ audioInit(); try{ net.conn.send({t:'again'}); }catch(e){} $('resS').textContent='ホストの再開を待っています…'; } else startMatch(); });
+(function(){ const p=$('stPanel'); STAMPS.forEach((t,i)=>{ const b=document.createElement('button'); b.textContent=t; b.addEventListener('click',()=>{ stSend(i); p.hidden=true; }); p.appendChild(b); }); $('stBtn').addEventListener('click',()=>{ audioInit(); p.hidden=!p.hidden; }); })();
 $('hlBtn').addEventListener('click',()=>{ sfx('ui'); replayStart(); });
 $('rpSkip').addEventListener('click',()=>{ sfx('ui'); replayEnd(); });
 $('menuBtn').addEventListener('click',()=>{ audioInit(); sfx('ui'); leaveOnline(); });
