@@ -98,6 +98,8 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}#hud,#touch,#t
 #rkCard{width:100%;padding:14px;border-radius:12px;background:#141a38e8;border:2px solid var(--c,#ffd27a);text-align:center;--c:#ffd27a}#rkCard .rn{font-family:var(--serif);font-size:44px;font-weight:900;color:var(--c);letter-spacing:.1em}#rkCard .rv{font-size:20px;font-weight:800;margin:2px 0 8px}#rkCard .rb{height:12px;border-radius:6px;background:#ffffff1a;overflow:hidden;margin:6px 0}#rkCard .rb i{display:block;height:100%;background:var(--c);transition:width .8s}#rkCard small{display:block;opacity:.8;font-size:12px;letter-spacing:.06em;line-height:1.7}
 #resRk{width:100%;padding:12px;border-radius:12px;background:#141a38f0;border:2px solid var(--c,#ffd27a);text-align:center;--c:#ffd27a;animation:rsFade .6s 1.2s both}#resRk:empty{display:none}#resRk .rn{font-family:var(--serif);font-size:26px;font-weight:900;color:var(--c);letter-spacing:.1em}#resRk .rv{font-size:17px;font-weight:800}#resRk .up{display:inline-block;margin-top:4px;padding:3px 14px;border-radius:99px;background:linear-gradient(90deg,#ff9fc2,#ffd27a);color:#2a0a18;font-weight:900;letter-spacing:.14em}#resRk .dn{opacity:.8;margin-top:4px;font-size:13px}#resRk .rb{height:10px;border-radius:5px;background:#ffffff1a;overflow:hidden;margin:6px 0}#resRk .rb i{display:block;height:100%;background:var(--c)}
 .coinBar{font-size:20px;font-weight:800;letter-spacing:.08em;margin:4px 0;color:#ffd27a}#msBox,#shopBox{display:flex;flex-direction:column;gap:8px;width:min(560px,100%)}.shh{margin-top:8px;font-size:12px;letter-spacing:.2em;color:#ffd27a;opacity:.9}.mc,.si{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 10px;padding:10px 12px;border-radius:10px;background:#141a38e8;border:1.5px solid #f2ecd633}.mc.done{border-color:#7dff9a}.mc.got{opacity:.55}.mc b,.si b{font-size:15px}.mc .mp{grid-column:1/-1;height:10px;border-radius:5px;background:#ffffff1a;overflow:hidden}.mc .mp i{display:block;height:100%;background:linear-gradient(90deg,#ffb86b,#ffd27a)}.mc small,.si small{opacity:.75;font-size:12px}.si .sw{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:-3px;margin-right:8px;border:2px solid #fff8}.si .bt{display:flex;gap:6px}.si.eq{border-color:#ffd27a}.msBadge{display:inline-block;margin-left:6px;padding:0 7px;border-radius:99px;background:#ff4060;color:#fff;font-size:11px}
+#trGuide{position:absolute;right:max(12px,env(safe-area-inset-right,0px));top:120px;z-index:22;width:min(300px,52vw);max-height:70vh;overflow:auto;padding:10px 12px;border-radius:10px;background:#0a0f24ee;border:1.5px solid #f2ecd666;font-size:12px;line-height:1.7;pointer-events:auto}#trGuide h4,#chGuide h4{margin:6px 0 2px;font-size:13px;color:#ffd27a;letter-spacing:.1em}#trGuide p,#chGuide p{margin:0}.stt{display:grid;grid-template-columns:auto 1fr;gap:0 8px;margin:4px 0}.stt span:nth-child(odd){opacity:.7}
+#chMst{width:100%;margin:6px 0;text-align:center;font-size:13px}#chMst .mb{height:8px;border-radius:4px;background:#ffffff1a;overflow:hidden;margin:3px auto;width:min(260px,80%)}#chMst .mb i{display:block;height:100%;background:linear-gradient(90deg,#7dd3fc,#ffd27a)}#chMst b{color:#ffd27a}
 .btn.sm{font-size:11px;padding:5px 6px;min-height:0}
 #rpBar{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:12px;padding:8px 14px;border-radius:99px;background:#0a0f24dd;border:1.5px solid #f2ecd688;font-size:13px;letter-spacing:.12em;pointer-events:auto}
 .btn.sm{font-size:16px;padding:10px 28px;letter-spacing:.2em}
@@ -204,10 +206,12 @@ html{color-scheme:dark}
     <button class="btn sm" id="trAi">相手：動かない</button>
     <button class="btn sm" id="trGauge">必殺ゲージMAX：OFF</button>
     <button class="btn sm" id="trReset">位置とスコアをリセット</button>
+    <button class="btn sm" id="trGuideBtn">コンボ表を見る</button>
   </div>
   <button id="stBtn" hidden aria-label="スタンプ">💬</button>
   <div id="stPanel" hidden></div>
   <div id="stBox"></div>
+  <div id="trGuide" hidden></div>
   <div id="rpBar" hidden><span>ハイライト再生中</span><button class="btn sm" id="rpSkip">とじる</button></div>
   <button id="mute" aria-label="音の切り替え">♪</button>
   <div id="gate"><div class="gbox"><h1>桜閃</h1><div class="sub">SAKURASEN ／ 剣戟バトル</div>
@@ -291,6 +295,8 @@ html{color-scheme:dark}
       <button class="btn" data-ch="chidori">千鳥</button>
     </div>
     <div class="tip" id="chNote"></div>
+    <div id="chMst"></div>
+    <div class="tip" id="chGuide"></div>
     </div></div>
     </div>
     <div class="pg" data-pg="solo" hidden>
@@ -447,6 +453,31 @@ let REC=null;
 function recLoad(){ if(REC)return REC; let r=null; try{ r=JSON.parse(localStorage.getItem('sakurasen_rec')||'null'); }catch(e){} if(!r||!r.modes)r={w:0,l:0,streak:0,best:0,modes:{},chars:{},coop:0}; REC=r; return r; }
 function recSave(){ try{ localStorage.setItem('sakurasen_rec',JSON.stringify(REC)); }catch(e){} try{ fbPushRec(); }catch(e){} }
 const S_=(f)=>f.S||(f.S={d:0,t:0,k:0,m:0,s:0,h:0});
+const PATJP={around:'自分の周り全方向',above:'相手の真上から',line:'前方への直線',ring:'相手を囲む円',spiral:'らせん状に連続'};
+function guideHtml(key){ const c=CH[key]; if(!c)return ''; const tips=[]; const sp=c.sp||{};
+  const rng=c.R>=3.5?'長い':(c.R<=2.7?'短い':'ふつう'), spd=c.spd>=1.1?'速い':(c.spd<=0.9?'遅い':'ふつう'), def=c.def<=0.9?'硬い':(c.def>=1.12?'脆い':'ふつう');
+  const dm=(c.atk&&c.atk.G1)?c.atk.G1.dmg:0;
+  if(c.R>=3.5)tips.push('間合いの先端で当てるのが基本。近づかれたら後ろへダッシュして距離を取り直す。');
+  if(c.R<=2.7)tips.push('間合いが短いので、ダッシュ攻撃で一気に詰めてから連打する。');
+  if(c.spd>=1.1)tips.push('足が速い。ダッシュで割り込んで連打し、押し切る。');
+  if(c.spd<=0.9)tips.push('動きが重いので、相手の攻撃に合わせて振り抜く。打ち上げは確実に当てる。');
+  if(c.def<=0.9)tips.push('打たれ強い。少し被弾しても、攻撃を振り抜いて取り返せる。');
+  if(c.def>=1.12)tips.push('被弾が痛い。先に当てて、相手が近づいたら距離を取る。');
+  if((c.gain||1)>1)tips.push('必殺ゲージが溜まりやすい。ゲージが満タンになったら、すぐ必殺で連続して攻める。');
+  if(c.model&&(c.model.weapon==='staff'||c.model.weapon==='spear'))tips.push('武器が長い。相手の攻撃が届かない位置から突いて、相手を近づけさせない。');
+  if(c.model&&c.model.dual)tips.push('二刀で手数が多い。攻撃連打を止めず、3発目で吹き飛ばしてから打ち上げにつなぐ。');
+  if(!tips.length)tips.push('バランス型。3連打 → 打ち上げ → 空中コンボの基本をそのまま使える。');
+  return '<h4>'+c.name+'の特徴</h4><div class="stt"><span>リーチ</span><span>'+rng+'</span><span>速さ</span><span>'+spd+'</span><span>打たれ強さ</span><span>'+def+'</span><span>必殺</span><span>'+(sp.name||'')+'（'+(sp.n||0)+'ヒット・'+(PATJP[sp.pat]||'')+'）</span></div>'
+   +'<h4>おすすめの動き</h4>'+tips.map(t=>'<p>・'+t+'</p>').join('')
+   +'<h4>基本のコンボ</h4><p>① 攻撃を3回連打（3発目は大きく吹き飛ばす）</p><p>② 打ち上げ → ジャンプ → 空中で攻撃を3回 → 叩きつけ</p><p>③ ゲージ満タンで必殺。相手がひるんでいる間に出すと確実に当たる</p><p>④ 空中ダッシュは、スティックを離すと相手の高さまで追う</p>'; }
+const MLV=[0,20,80,180,320,500,720,980,1280,1620];
+function mastLv(xp){ let l=1; for(let i=1;i<MLV.length;i++)if(xp>=MLV[i])l=i+1; return l; }
+function mastRender(key){ const b=$('chMst'); if(!b)return; const r=recLoad(), xp=(r.mx&&r.mx[key])||0, lv=mastLv(xp); b.textContent='';
+  const t=document.createElement('div'); const bb=document.createElement('b'); bb.textContent=CH[key].name+'　熟練度 Lv.'+lv+(lv>=10?'　【免許皆伝】':''); t.appendChild(bb); b.appendChild(t);
+  const bar=document.createElement('div'); bar.className='mb'; const i=document.createElement('i'); i.style.width=(lv>=10?100:Math.round((xp-MLV[lv-1])/(MLV[lv]-MLV[lv-1])*100))+'%'; bar.appendChild(i); b.appendChild(bar);
+  const sm=document.createElement('small'); sm.textContent=lv>=10?'最高レベルです':'次のレベルまで あと '+(MLV[lv]-xp)+'（試合 +10、勝ち +10、ランク戦 +5）'; b.appendChild(sm); }
+function chGuideRender(key){ const g=$('chGuide'); if(g)g.innerHTML=guideHtml(key); mastRender(key); }
+function mastAdd(key,gain){ const r=recLoad(), m=r.mx||(r.mx={}), o=m[key]||0, a=mastLv(o); m[key]=o+gain; const b=mastLv(m[key]); let coin=0; for(let l=a+1;l<=b;l++)coin+=20*l; if(coin)r.cn=(r.cn||0)+coin; return {from:a,to:b,coin:coin,name:CH[key].name}; }
 const OUTFITS=[null,['紅蓮',200,{kimono:0xb0202a,hakama:0x2a0a10,obi:0xffd27a,band:0xff6a3a},0xb0202a],['藍染',200,{kimono:0x1f3a8a,hakama:0x0a1230,obi:0xdfe8ff,band:0x5be7ff},0x1f3a8a],['翡翠',200,{kimono:0x1f7a52,hakama:0x0a2a1c,obi:0xf2ecd6,band:0x7dff9a},0x1f7a52],['漆黒',350,{kimono:0x15151c,hakama:0x05050a,obi:0xb02030,band:0xff4060},0x2a2a38],['白銀',350,{kimono:0xdfe6f0,hakama:0x8a94aa,obi:0x5a6a8a,band:0xffffff},0xdfe6f0],['黄金',600,{kimono:0xe0b030,hakama:0x6a4a10,obi:0xfff0b0,band:0xffe45a},0xe0b030]];
 const TRAILS=[null,['桜',100,0xff9fc2],['雷',150,0xffe45a],['炎',150,0xff6a3a],['氷',150,0x9fe8ff],['翠',150,0x7dff9a],['紫電',250,0xc08aff],['黄金',400,0xffd27a]];
 function skinParse(str){ const m=/^([0-9])-([0-9])$/.exec(str||''); const o=m?+m[1]:0, t=m?+m[2]:0; return {o:(OUTFITS[o]?o:0),t:(TRAILS[t]?t:0)}; }
@@ -463,7 +494,7 @@ function msProgress(st){ const r=recLoad(), m=msEnsure(r); let done=0; for(const
     x.p=Math.min(d.n,x.p+a); if(x.p>=d.n&&b<d.n)done++; }
   return done; }
 function ecoApply(rs,won,rank){ const r=recLoad(); const row=(rs&&rs.r)?rs.r.find(x=>LOC&&x[0]===LOC.idx):null; const st={won:won,rank:rank,d:row?row[3]:0,k:row?row[5]:0,m:row?row[6]:0,s:row?row[7]:0,onl:net.role!=='off'};
-  const coin=(won?12:5)*(rank?2:1); r.cn=(r.cn||0)+coin; const done=msProgress(st); recSave(); return {coin:coin,done:done}; }
+  const coin=(won?12:5)*(rank?2:1); r.cn=(r.cn||0)+coin; const done=msProgress(st); const mu=(LOC&&LOC.ch)?mastAdd(LOC.ch.key,10+(won?10:0)+(rank?5:0)+(st.m>=7?3:0)):null; recSave(); return {coin:coin,done:done,mu:mu}; }
 function msClaimable(){ const m=msEnsure(recLoad()); let n=0; for(const x of m.l){ const d=MPOOL.find(q=>q.id===x.i); if(d&&!x.c&&x.p>=d.n)n++; } return n; }
 function msRender(){ const r=recLoad(), m=msEnsure(r), box=$('msBox'); $('msCoin').textContent=coinsOf(); box.textContent='';
   m.l.forEach((x,idx)=>{ const d=MPOOL.find(q=>q.id===x.i); if(!d)return; const ok=x.p>=d.n; const c=document.createElement('div'); c.className='mc'+(ok?' done':'')+(x.c?' got':'');
@@ -2393,7 +2424,7 @@ function setMenuPose(){
 }
 function menuChars(){ const prev=(sel.me==='onimaru')?'nagi':'onimaru'; P.setChar(sel.me,false); E.setChar(prev,false); }
 function showMenu(){
-  game.state='menu'; game.rank=false; game.pvp=false; if(game.rulesBak){ Object.assign(rules,game.rulesBak); game.rulesBak=null; } game.train=false; game.replay=null; $('trHud').hidden=true; $('rpBar').hidden=true; goPage(net.role!=='off'?'lobby':'home'); if(net.role!=='off')renderLobby(); chLabel(); fbRoomSync(); game.cine=null; game.winner=null; timeScale=1; $('vig').style.opacity=0; setMode('duel',2); setTeam(false,false); LOC=P; refreshView();
+  game.state='menu'; game.rank=false; game.pvp=false; if(game.rulesBak){ Object.assign(rules,game.rulesBak); game.rulesBak=null; } game.train=false; game.replay=null; $('trHud').hidden=true; $('trGuide').hidden=true; $('rpBar').hidden=true; goPage(net.role!=='off'?'lobby':'home'); if(net.role!=='off')renderLobby(); chLabel(); fbRoomSync(); game.cine=null; game.winner=null; timeScale=1; $('vig').style.opacity=0; setMode('duel',2); setTeam(false,false); LOC=P; refreshView();
   $('menu').hidden=false; $('result').hidden=true; $('hud').hidden=true; $('touch').hidden=true; $('pause').hidden=true; setMenuPose(); menuChars(); if(sel.stage!=='rand')setStage(sel.stage,false); else if(curBig)setStage(curStage,false); updateLobby();
 }
 function startMatch(){
@@ -2554,7 +2585,7 @@ function renderResult(rs,won,rc){
   const rows=(rs&&rs.r)?rs.r.slice():[]; rows.sort((a,b)=>(b[8]-a[8])||(b[3]-a[3]));
   const maxD=Math.max(1,...rows.map(r=>r[3])), mvp=rows.reduce((m,r)=>(r[3]>(m?m[3]:0)?r:m),null), cmb=rows.reduce((m,r)=>(r[6]>(m?m[6]:0)?r:m),null), kos=rows.reduce((m,r)=>(r[5]>(m?m[5]:0)?r:m),null);
   const chips=$('resChips'); chips.textContent=''; const chip=t=>{ const e=document.createElement('span'); e.textContent=t; chips.appendChild(e); };
-  if(rc&&rc.eco){ chip('+'+rc.eco.coin+' コイン'); if(rc.eco.done)chip('ミッション達成！（ホームで受け取り）'); } if(rc&&rc.nb)chip('最高連勝を更新！'); if(rc&&rc.nc)chip('協力 WAVE の最高記録！'); if(rc&&rc.streak>=3)chip(rc.streak+'連勝中！'); if(mvp&&mvp[3]>0&&rows.length>2)chip('MVP：'+mvp[1]);
+  if(rc&&rc.eco){ chip('+'+rc.eco.coin+' コイン'); if(rc.eco.mu&&rc.eco.mu.to>rc.eco.mu.from)chip(rc.eco.mu.name+' 熟練度 Lv.'+rc.eco.mu.to+'！ +'+rc.eco.mu.coin+'コイン'+(rc.eco.mu.to>=10?'（免許皆伝）':'')); if(rc.eco.done)chip('ミッション達成！（ホームで受け取り）'); } if(rc&&rc.nb)chip('最高連勝を更新！'); if(rc&&rc.nc)chip('協力 WAVE の最高記録！'); if(rc&&rc.streak>=3)chip(rc.streak+'連勝中！'); if(mvp&&mvp[3]>0&&rows.length>2)chip('MVP：'+mvp[1]);
   const tb=$('resTbl'); tb.textContent=''; const h=document.createElement('div'); h.className='rr h'; h.innerHTML='<span></span><span>なまえ</span><span>与えたダメージ</span><span class="n c-t">受けた</span><span class="n">KO</span><span class="n">コンボ</span><span class="n c-s">必殺</span>'; tb.appendChild(h);
   rows.forEach((r,i)=>{ const d=document.createElement('div'); d.className='rr'+(r[8]?' w':'')+((LOC&&r[0]===LOC.idx)?' me':''); d.style.setProperty('--c',SLOTC[r[0]]||'#aaa'); d.style.animationDelay=(0.5+i*0.14)+'s';
     const rk=document.createElement('span'); rk.className='rk'; rk.textContent=(i+1);
@@ -2704,11 +2735,11 @@ document.querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click',()=>
 }));
 function selectChar(k){
   sel.me=k; chLabel(); document.querySelectorAll('[data-ch]').forEach(x=>x.classList.toggle('on',x.getAttribute('data-ch')===k));
-  $('chNote').textContent=CH[k].name+'：'+CH[k].note; if(game.state==='menu')menuChars(); if(net.role==='host'&&game.state==='menu'){ renderLobby(); lobbyBroadcast(); }
+  $('chNote').textContent=CH[k].name+'：'+CH[k].note; chGuideRender(k); if(game.state==='menu')menuChars(); if(net.role==='host'&&game.state==='menu'){ renderLobby(); lobbyBroadcast(); }
   if(net.role==='guest'&&net.connected&&(!net.snap||net.snap.g.s==='menu')){ try{ net.conn.send({t:'pick',c:k,nm:fbName(),rt:myRt(),sk:equippedStr()}); }catch(e){} }
 }
 document.querySelectorAll('[data-ch]').forEach(b=>b.addEventListener('click',()=>{ audioInit(); sfx('ui'); selectChar(b.getAttribute('data-ch')); }));
-$('chNote').textContent=CH[sel.me].name+'：'+CH[sel.me].note;
+$('chNote').textContent=CH[sel.me].name+'：'+CH[sel.me].note; chGuideRender(sel.me);
 function syncDaily(){ const D=DAILY[todayRule()]; $('dailyBtn').textContent=sel.daily?'ON':'OFF'; $('dailyBtn').classList.toggle('on',!!sel.daily); $('dailyNote').textContent='今日は「'+D.n+'」：'+D.d+(sel.daily?'':'（ONで適用。オンラインでは部屋を作った人の設定）');  homeInfo(); }
 try{ sel.daily=localStorage.getItem('sakurasen_daily')==='1'; }catch(e){ sel.daily=false; }
 $('dailyBtn').addEventListener('click',()=>{ audioInit(); sfx('ui'); sel.daily=!sel.daily; try{ localStorage.setItem('sakurasen_daily',sel.daily?'1':'0'); }catch(e){} syncDaily(); });
@@ -2730,6 +2761,7 @@ $('trainBtn').addEventListener('click',()=>{ netReset(); setOnMsg(''); $('roomCo
 $('trEnemy').addEventListener('click',()=>{ sfx('ui'); const i=CHKEYS.indexOf(E.key); let k=CHKEYS[(i+1)%CHKEYS.length]; if(k===P.key)k=CHKEYS[(CHKEYS.indexOf(k)+1)%CHKEYS.length]; E.setChar(k,k===sel.me); setNames(); $('trEnemy').textContent='相手：'+(CH[k].name)+' ▶'; trReset(); });
 $('trAi').addEventListener('click',()=>{ sfx('ui'); game.trAi=!game.trAi; $('trAi').textContent=game.trAi?'相手：反撃する':'相手：動かない'; });
 $('trGauge').addEventListener('click',()=>{ sfx('ui'); game.trG=!game.trG; $('trGauge').textContent='必殺ゲージMAX：'+(game.trG?'ON':'OFF'); });
+$('trGuideBtn').addEventListener('click',()=>{ sfx('ui'); const g=$('trGuide'); g.hidden=!g.hidden; if(!g.hidden)g.innerHTML=guideHtml(P.key)+'<hr>'+guideHtml(E.key); });
 $('trReset').addEventListener('click',()=>{ sfx('ui'); trReset(); });
 $('startBtn').addEventListener('click',()=>{ netReset(); setOnMsg(''); $('roomCode').textContent=''; startMatch(); });
 $('againBtn').addEventListener('click',()=>{ if(net.role==='guest'){ audioInit(); try{ net.conn.send({t:'again'}); }catch(e){} $('resS').textContent='ホストの再開を待っています…'; } else startMatch(); });
@@ -2773,6 +2805,7 @@ function goPage(p){
   if(p==='home')homeInfo();
   if(p==='rank'){ rankRender(); renderRankRooms(); }
   if(p==='mission')msRender();
+  if(p==='chars')chGuideRender(sel.me);
   if(p==='shop')shopRender();
   if(p!=='shop'&&shopPrev!==null){ shopPrev=null; skinSync(); }
   if(p==='admin')admRefresh();
