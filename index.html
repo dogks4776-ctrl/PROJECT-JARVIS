@@ -248,6 +248,9 @@ html{color-scheme:dark}
       <div class="tip">勝つとレートが上がり、負けると下がります。レートが高いほどCPUが強く賢くなります（ふだんのCPUの強さ設定とは別です）。本数・時間・ダメージ・ステージは固定です。</div>
       <div class="row"><button class="btn start" id="rkSolo">ソロでランク戦（1対1）</button></div>
       <div class="row"><button class="btn start" id="rkTeam">チームでランク戦（友達と2対2）</button></div>
+      <div class="row"><button class="btn start" id="rkPvp">対人ランク戦（1対1・部屋をつくる）</button></div>
+      <div class="tip">対人ランク戦は人間どうしの1対1です。レートの近い人が選べます。勝敗でレートが動きます（強い相手に勝つほど増えます）。</div>
+      <div class="rh">ひらいている対人ランク戦の部屋</div><div id="rkRooms"></div>
       <div class="tip">チーム戦は部屋をつくって友達を1人呼べます。呼ばなければ味方はCPUです。相手は2人ともCPUです。</div>
       <div class="row">キャラ：<b class="curCh"></b><button class="btn" data-go="chars">変える</button></div>
     </div>
@@ -501,7 +504,7 @@ function recAdd(won){
   const m=r.modes[mk]||(r.modes[mk]=[0,0]); m[won?0:1]++;
   const c=r.chars[ck]||(r.chars[ck]=[0,0]); c[won?0:1]++;
   if(game.coop)r.coop=Math.max(r.coop||0,won?game.waveMax:game.wave-1);
-  if(game.rank){ const o=myRt(); r.rs=won?((r.rs||0)+1):0; let dlt=won?(20+Math.min(10,Math.max(0,r.rs-1)*2)):(o<1100?-10:-16); r.rt=Math.max(0,o+dlt); r.rtMax=Math.max(r.rtMax||0,r.rt); const q=r.rk||(r.rk=[0,0]); q[won?0:1]++; r.sg=(r.sg||0)+1; r.spk=Math.max(r.spk||0,r.rt); rkOut={o:o,n:r.rt,d:r.rt-o,a:rankInfo(o),b:rankInfo(r.rt),rs:r.rs}; }
+  if(game.rank){ const o=myRt(); r.rs=won?((r.rs||0)+1):0; let dlt=won?(20+Math.min(10,Math.max(0,r.rs-1)*2)):(o<1100?-10:-16); if(game.pvp){ const opp=((LOC&&LOC.idx===0)?game.gr:game.hr)||1000, ex=1/(1+Math.pow(10,(opp-o)/400)); dlt=Math.round(32*((won?1:0)-ex)); if(won&&dlt<1)dlt=1; if(!won&&dlt>-1)dlt=-1; } r.rt=Math.max(0,o+dlt); r.rtMax=Math.max(r.rtMax||0,r.rt); const q=r.rk||(r.rk=[0,0]); q[won?0:1]++; r.sg=(r.sg||0)+1; r.spk=Math.max(r.spk||0,r.rt); rkOut={o:o,n:r.rt,d:r.rt-o,a:rankInfo(o),b:rankInfo(r.rt),rs:r.rs}; }
   recSave(); return Object.assign({},r,{nb:r.best>pb,nc:(r.coop||0)>pc,rkr:rkOut});
 }
 function recRender(){
@@ -557,12 +560,12 @@ function qev(k,a){ if(game.replay)return; if(game.state==='fight'||game.state===
 function setOnMsg(t){ $('onMsg').textContent=t; }
 const SLOTC=['#5be7ff','#ff4a5a','#e9c46a','#7dff9a','#ff3a3a','#ff3a3a','#ff3a3a','#ff3a3a','#ff3a3a','#ff3a3a'], SLOTH=[0x5be7ff,0xff4a5a,0xe9c46a,0x7dff9a,0xff3a3a,0xff3a3a,0xff3a3a,0xff3a3a,0xff3a3a,0xff3a3a];
 function netReset(){
-  net.pw=''; net.lobby=null; net.spec=false; net.rank=false; net.rk=false; for(const sp of net.specs){ try{ sp.conn.close(); }catch(e){} } net.specs=[]; const c=net.conn,p=net.peer,ps=net.peers; net.role='off'; net.peer=null; net.conn=null; net.connected=false; net.q=[]; net.snap=null; net.pend=null; net.peers=[]; net.slot=1;
+  net.pw=''; net.lobby=null; net.spec=false; net.rank=false; net.rankPvp=false; net.rk=false; for(const sp of net.specs){ try{ sp.conn.close(); }catch(e){} } net.specs=[]; const c=net.conn,p=net.peer,ps=net.peers; net.role='off'; net.peer=null; net.conn=null; net.connected=false; net.q=[]; net.snap=null; net.pend=null; net.peers=[]; net.slot=1;
   try{ if(c)c.close(); }catch(e){} for(const pr of ps){ try{ pr.conn.close(); }catch(e){} } try{ if(p)p.destroy(); }catch(e){}
   if(FS.length)LOC=FS[0];
   $('lobby').hidden=true; fbUnpublish();
 }
-function leaveOnline(){ netReset(); setOnMsg(''); $('roomCode').textContent=''; showMenu(); if(P)setNames(); }
+function leaveOnline(){ if(game.rank&&game.pvp&&!game.recDone&&(game.state==='fight'||game.state==='rend'||game.state==='intro')){ game.recDone=true; try{ recAdd(false); }catch(e){} } netReset(); setOnMsg(''); $('roomCode').textContent=''; showMenu(); if(P)setNames(); }
 function netLost(){
   if(net.role==='off')return; const was=net.connected; netReset();
   if(game.state!=='menu')showMenu();
@@ -624,7 +627,7 @@ function lobbyConfig(kind,val,btn){
   let s=1; for(const p of net.peers){ p.slot=s++; p.rdy=false; }
   if(btn)document.querySelectorAll(kind==='md'?'[data-md]':'[data-n]').forEach(x=>x.classList.toggle('on',x===btn));
   syncModeUI(); fbRoomSync();
-  for(const p of rd){ try{ p.conn.send({t:'hi',i:p.slot,m:net.mode,n:net.count,tq:net.team?1:0,co:net.coop?1:0,rk:net.rank?1:0}); }catch(e){} }
+  for(const p of rd){ try{ p.conn.send({t:'hi',i:p.slot,m:net.mode,n:net.count,tq:net.team?1:0,co:net.coop?1:0,rk:net.rank?1:0,hr:myRt()}); }catch(e){} }
   renderLobby(); lobbyBroadcast();
 }
 function lobbyLeave(){ netReset(); $('roomCode').textContent=''; setOnMsg(''); goPage('online'); }
@@ -685,10 +688,10 @@ function renderAcct(){
 }
 function fbRoomData(){
   const code=$('roomCode').textContent, mk=net.coop?'coop':(net.team?'team':net.mode);
-  return {rk:net.rank?1:0,h:fb.user.uid,hn:fbName(),hc:sel.me,m:mk,st:sel.stage,n:net.count,c:1+net.peers.filter(p=>p.ready).length,lk:net.pw?1:0,p:game.state==='menu'?0:1,t:window.firebase.database.ServerValue.TIMESTAMP};
+  return {rk:net.rank?(net.rankPvp?2:1):0,hr:myRt(),h:fb.user.uid,hn:fbName(),hc:sel.me,m:mk,st:sel.stage,n:net.count,c:1+net.peers.filter(p=>p.ready).length,lk:net.pw?1:0,p:game.state==='menu'?0:1,t:window.firebase.database.ServerValue.TIMESTAMP};
 }
 function fbPublish(code){
-  if(!fb.ok||!fb.user||!fb.pub||net.role!=='host')return;
+  if(!fb.ok||!fb.user||(!fb.pub&&!net.rankPvp)||net.role!=='host')return;
   try{ fb.room=fb.db.ref('rooms/'+code); fb.room.onDisconnect().remove(); fb.room.set(fbRoomData());
     clearInterval(fb.hb); fb.hb=setInterval(()=>{ if(fb.room)fb.room.update({t:window.firebase.database.ServerValue.TIMESTAMP}); },20000); }catch(e){}
 }
@@ -701,14 +704,27 @@ function fbUnpublish(){
   try{ r.remove(); r.onDisconnect().cancel(); }catch(e){}
 }
 function fbWatch(){
-  if(!fb.ok)return; const want=!!fb.user&&!$('onPanel').hidden&&listOpen;
+  if(!fb.ok)return; const want=!!fb.user&&((!$('onPanel').hidden&&listOpen)||curPage==='rank');
   if(want&&!fb.watching){ fb.watching=true; fb.db.ref('rooms').on('value',sn=>{ fb.rooms=sn.val()||{}; renderRooms(); },()=>{ fb.watching=false; $('roomList').textContent='一覧を読めませんでした（ログインしているか確認してください）。'; }); }
   else if(!want&&fb.watching){ fb.watching=false; try{ fb.db.ref('rooms').off(); }catch(e){} }
 }
-let listOpen=true;
+let listOpen=true, curPage='home';
+function renderRankRooms(){
+  const box=$('rkRooms'); if(!box)return; box.textContent=''; if(curPage!=='rank')return;
+  if(!fb.user){ box.textContent='ログインすると、部屋の一覧が見られます。'; return; }
+  const now=Date.now()+fb.offset, me=myRt(), ks=Object.keys(fb.rooms||{}).filter(k=>{ const r=fb.rooms[k]; return r&&r.rk===2&&now-(r.t||0)<75000&&r.h!==fb.user.uid; });
+  ks.sort((a,b)=>Math.abs((fb.rooms[a].hr||1000)-me)-Math.abs((fb.rooms[b].hr||1000)-me));
+  if(!ks.length){ box.textContent='いまは部屋がありません。上のボタンで部屋をつくって待つと、挑戦者が来ます。'; return; }
+  for(const k of ks){ const r=fb.rooms[k], d=document.createElement('div'); d.className='rm'; const full=(r.c>=r.n), live=!!r.p, can=!full&&!live, q=rankInfo(r.hr||1000);
+    const t=document.createElement('div'); t.className='rt'; const b=document.createElement('b'); b.textContent=r.hn||'名無し'; t.appendChild(b); t.appendChild(document.createTextNode('　'+q.name+'　レート'+(r.hr||1000)+'（あなたとの差 '+Math.abs((r.hr||1000)-me)+'）'+(live?'　試合中':'')));
+    const bt=document.createElement('button'); bt.className='btn'; bt.textContent=can?'挑戦':(live?'試合中':'満員'); bt.disabled=!can; bt.addEventListener('click',()=>{ audioInit(); sfx('ui'); $('codeIn').value=k; joinRoom(k,''); });
+    const sb=document.createElement('button'); sb.className='btn'; sb.textContent='観戦'; sb.addEventListener('click',()=>{ audioInit(); sfx('ui'); $('codeIn').value=k; joinRoom(k,'',true); });
+    d.appendChild(t); d.appendChild(bt); d.appendChild(sb); box.appendChild(d); }
+}
 function renderRooms(){
+  renderRankRooms();
   const box=$('roomList'); if(!box)return; box.textContent='';
-  if(!listOpen)return;
+  if(!listOpen||$('onPanel').hidden)return;
   const now=Date.now()+fb.offset, ks=Object.keys(fb.rooms).filter(k=>fb.rooms[k]&&now-(fb.rooms[k].t||0)<75000);
   ks.sort((a,b)=>(fb.fr[fb.rooms[b].h]?1:0)-(fb.fr[fb.rooms[a].h]?1:0));
   if(!ks.length){ box.textContent='いま開いている部屋はありません。（友達が「公開：ON」で部屋を作ると、ここに出ます）'; return; }
@@ -884,7 +900,7 @@ function pwChange(){
 }
 function hostRoom(rank){
   if(!window.Peer){ setOnMsg('オンライン機能を読み込めませんでした。通信を確認して再読み込みしてください。'); return; }
-  netReset(); net.role='host'; net.mode=sel.mode; net.team=(sel.mode==='br')&&sel.team; net.coop=(sel.mode==='br')&&sel.coop; net.count=(net.team||net.coop)?4:((sel.mode==='br')?sel.count:2); if(rank){ net.rank=true; net.mode='br'; net.team=true; net.coop=false; net.count=4; } setOnMsg('部屋を準備中…'); $('roomCode').textContent='';
+  netReset(); net.role='host'; net.mode=sel.mode; net.team=(sel.mode==='br')&&sel.team; net.coop=(sel.mode==='br')&&sel.coop; net.count=(net.team||net.coop)?4:((sel.mode==='br')?sel.count:2); if(rank==='pvp'){ net.rank=true; net.rankPvp=true; net.mode='duel'; net.team=false; net.coop=false; net.count=2; } else if(rank){ net.rank=true; net.mode='br'; net.team=true; net.coop=false; net.count=4; } setOnMsg('部屋を準備中…'); $('roomCode').textContent='';
   const make=(n)=>{
     let code=''; for(let i=0;i<4;i++)code+=CODE_CH[Math.floor(Math.random()*CODE_CH.length)];
     let peer; try{ peer=new Peer(PFX+code); }catch(e){ setOnMsg('オンラインを開始できませんでした。'); netReset(); return; }
@@ -923,7 +939,7 @@ function hostGotConn(conn){
   const pr={conn:conn,slot:slot,rin:newRin(),key:'onimaru',ready:false,late:!!lateF,f:lateF}; net.peers.push(pr);
   const admit=()=>{ if(pr.ready||isSpec)return; pr.ready=true; net.connected=true; net.q=[];
     if(net.mode==='duel')$('roomCode').textContent='';
-    try{ conn.send({t:'hi',i:pr.slot,m:net.mode,n:net.count,tq:net.team?1:0,co:net.coop?1:0,rk:net.rank?1:0}); }catch(e){}
+    try{ conn.send({t:'hi',i:pr.slot,m:net.mode,n:net.count,tq:net.team?1:0,co:net.coop?1:0,rk:net.rank?1:0,hr:myRt()}); }catch(e){}
     if(pr.late)dropIn(pr);
     fbRoomSync();
     setOnMsg(net.mode==='br'?'友達が入りました！（'+net.peers.filter(p=>p.ready).length+'/'+(net.count-1)+'人）':'友達が入りました！キャラ選択を待っています…'); updateLobby(); renderLobby(); lobbyBroadcast(); };
@@ -980,7 +996,7 @@ function netTick(rdt){
     net.acc+=rdt;
     if(net.acc>=0.033){ net.acc=0;
       const cn=game.cine?AF.indexOf(game.cine)+1:0, ct=(game.cine&&game.cine.spTarget)?AF.indexOf(game.cine.spTarget):-1;
-      const g={s:game.state,tm:rd2(game.time),rd:game.round,pw:game.pw,ew:game.ew,ts:rd2(timeScale),sg:curStage,bg:curBig?1:0,tq:(game.team&&!game.coop)?1:0,co:game.coop?1:0,wv:game.wave||0,wm:game.waveMax||0,wb:rd2(game.wbreak||0),cw:(game.coopWin===undefined?-1:game.coopWin),rw:rules.win,rt:rules.time,md:game.mode,n:AF.length,cn:cn,ct:ct,wi:game.winner?AF.indexOf(game.winner):-1,rk:game.rank?1:0,rs:(game.state==='mend'&&game.rs)?game.rs:undefined};
+      const g={s:game.state,tm:rd2(game.time),rd:game.round,pw:game.pw,ew:game.ew,ts:rd2(timeScale),sg:curStage,bg:curBig?1:0,tq:(game.team&&!game.coop)?1:0,co:game.coop?1:0,wv:game.wave||0,wm:game.waveMax||0,wb:rd2(game.wbreak||0),cw:(game.coopWin===undefined?-1:game.coopWin),rw:rules.win,rt:rules.time,md:game.mode,n:AF.length,cn:cn,ct:ct,wi:game.winner?AF.indexOf(game.winner):-1,rk:game.rank?1:0,pv:game.pvp?1:0,hr:game.hr,gr:game.gr,rs:(game.state==='mend'&&game.rs)?game.rs:undefined};
       const m={t:'s',g:g,f:AF.map(snapF),ev:net.q}; net.q=[];
       for(const pr of net.peers){ if(pr.ready&&pr.conn.open){ try{ pr.conn.send(m); }catch(e){} } } for(const sp of net.specs){ if(sp.conn.open){ try{ sp.conn.send(m); }catch(e){} } } }
   } else if(net.role==='guest'){
@@ -1048,7 +1064,7 @@ function guestStep(dt){
   if(!s){ for(const f of AF)f.update(dt,blank(),targetOf(f)); return; }
   const g=s.g, opw=game.pw, oew=game.ew;
   setMode(g.md||'duel',g.n||2); setTeam(!!g.tq,!!g.co); if(g.co){ game.wave=g.wv; game.waveMax=g.wm; game.wbreak=g.wb; game.coopWin=g.cw; goneTick(dt); } if(FS[net.slot])LOC=FS[net.slot];
-  game.rank=!!g.rk;
+  game.rank=!!g.rk; game.pvp=!!g.pv; if(g.hr!==undefined){ game.hr=g.hr; game.gr=g.gr; }
   if(g.rw)rules.win=g.rw; if(g.rt!==undefined)rules.time=g.rt;
   game.round=g.rd; game.pw=g.pw; game.ew=g.ew; game.time=g.tm; timeScale=g.ts;
   game.cine=g.cn>0?(FS[g.cn-1]||null):null; if(game.cine)game.cine.spTarget=(g.ct>=0)?(FS[g.ct]||null):null;
@@ -2377,7 +2393,7 @@ function setMenuPose(){
 }
 function menuChars(){ const prev=(sel.me==='onimaru')?'nagi':'onimaru'; P.setChar(sel.me,false); E.setChar(prev,false); }
 function showMenu(){
-  game.state='menu'; game.rank=false; if(game.rulesBak){ Object.assign(rules,game.rulesBak); game.rulesBak=null; } game.train=false; game.replay=null; $('trHud').hidden=true; $('rpBar').hidden=true; goPage(net.role!=='off'?'lobby':'home'); if(net.role!=='off')renderLobby(); chLabel(); fbRoomSync(); game.cine=null; game.winner=null; timeScale=1; $('vig').style.opacity=0; setMode('duel',2); setTeam(false,false); LOC=P; refreshView();
+  game.state='menu'; game.rank=false; game.pvp=false; if(game.rulesBak){ Object.assign(rules,game.rulesBak); game.rulesBak=null; } game.train=false; game.replay=null; $('trHud').hidden=true; $('rpBar').hidden=true; goPage(net.role!=='off'?'lobby':'home'); if(net.role!=='off')renderLobby(); chLabel(); fbRoomSync(); game.cine=null; game.winner=null; timeScale=1; $('vig').style.opacity=0; setMode('duel',2); setTeam(false,false); LOC=P; refreshView();
   $('menu').hidden=false; $('result').hidden=true; $('hud').hidden=true; $('touch').hidden=true; $('pause').hidden=true; setMenuPose(); menuChars(); if(sel.stage!=='rand')setStage(sel.stage,false); else if(curBig)setStage(curStage,false); updateLobby();
 }
 function startMatch(){
@@ -2385,8 +2401,8 @@ function startMatch(){
   const hostMode=(net.role==='host'), online=(hostMode&&net.connected);
   const tr0=!!sel.train&&net.role==='off', rk0=net.role==='off'&&(!!sel.rank||(game.rank&&game.state==='mend')), mode=(tr0||rk0)?'duel':(hostMode?net.mode:sel.mode), team=(mode==='br')&&(hostMode?net.team:sel.team), coop=(mode==='br')&&(hostMode?net.coop:sel.coop), n=(team||coop)?4:((mode==='br')?(hostMode?net.count:sel.count):2);
   const tr=!!sel.train&&net.role==='off'; sel.train=false; game.train=tr; game.trAi=false; game.trG=false; rec.fr.length=0; rec.ev.length=0;
-  const rk=(rk0||(hostMode&&net.rank))&&!tr; sel.rank=false; game.rank=rk; game.cpuLv=-1;
-  if(rk){ const hs=[myRt()]; if(hostMode)for(const p of net.peers)if(p.ready)hs.push(typeof p.rt==='number'?p.rt:1000); game.cpuLv=rtToLv(hs.reduce((a,b)=>a+b,0)/hs.length); if(!game.rulesBak)game.rulesBak=Object.assign({},rules); Object.assign(rules,{win:2,time:60,gm:1,dm:1}); }
+  const rk=(rk0||(hostMode&&net.rank))&&!tr; sel.rank=false; game.rank=rk; game.cpuLv=-1; game.pvp=!!(rk&&hostMode&&net.rankPvp); game.hr=myRt(); { const pp=net.peers.filter(q=>q.ready)[0]; game.gr=(game.pvp&&pp&&typeof pp.rt==='number')?pp.rt:1000; }
+  if(rk&&!game.pvp){ const hs=[myRt()]; if(hostMode)for(const p of net.peers)if(p.ready)hs.push(typeof p.rt==='number'?p.rt:1000); game.cpuLv=rtToLv(hs.reduce((a,b)=>a+b,0)/hs.length); if(!game.rulesBak)game.rulesBak=Object.assign({},rules); Object.assign(rules,{win:2,time:60,gm:1,dm:1}); }
   fbRoomSync();
   game.dr=(hostMode||net.role!=='guest')&&sel.daily&&!tr&&!rk?todayRule():-1; game.recDone=false; game.ecoDone=false;
   { const D=DAILY[game.dr]||{}; RX.dm=D.dm||1; RX.gm=D.gm||1; RX.spd=D.spd||1; RX.grav=D.grav||1; GRAV=32*RX.grav; }
@@ -2708,6 +2724,7 @@ document.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>
 document.querySelectorAll('[data-st]').forEach(b=>b.addEventListener('click',()=>{ audioInit(); sfx('ui'); const k=b.getAttribute('data-st'); sel.stage=k;
   document.querySelectorAll('[data-st]').forEach(x=>x.classList.toggle('on',x===b)); if(k!=='rand'&&game.state==='menu')setStage(k); if(net.role==='host'){ for(const p of net.peers)p.rdy=false; fbRoomSync(); renderLobby(); lobbyBroadcast(); } }));
 $('rkSolo').addEventListener('click',()=>{ audioInit(); sfx('ui'); netReset(); setOnMsg(''); $('roomCode').textContent=''; sel.rank=true; startMatch(); });
+$('rkPvp').addEventListener('click',()=>{ audioInit(); sfx('ui'); hostRoom('pvp'); });
 $('rkTeam').addEventListener('click',()=>{ audioInit(); sfx('ui'); hostRoom(true); });
 $('trainBtn').addEventListener('click',()=>{ netReset(); setOnMsg(''); $('roomCode').textContent=''; sel.train=true; startMatch(); });
 $('trEnemy').addEventListener('click',()=>{ sfx('ui'); const i=CHKEYS.indexOf(E.key); let k=CHKEYS[(i+1)%CHKEYS.length]; if(k===P.key)k=CHKEYS[(CHKEYS.indexOf(k)+1)%CHKEYS.length]; E.setChar(k,k===sel.me); setNames(); $('trEnemy').textContent='相手：'+(CH[k].name)+' ▶'; trReset(); });
@@ -2746,6 +2763,7 @@ $('lbLeave').addEventListener('click',()=>{ sfx('ui'); lobbyLeave(); });
 $('lbCopy').addEventListener('click',()=>{ sfx('ui'); const c=$('lbCode').textContent, b=$('lbCopy'); try{ navigator.clipboard.writeText(c).then(()=>{ b.textContent='コピーした'; setTimeout(()=>{ b.textContent='コピー'; },1500); },()=>{}); }catch(e){} });
 $('brGo').addEventListener('click',()=>{ audioInit(); if(net.role==='host'&&net.peers.some(p=>p.ready))startMatch(); });
 function goPage(p){
+  curPage=p;
   document.querySelectorAll('.pg').forEach(x=>{ x.hidden=(x.getAttribute('data-pg')!==p); });
   $('brand').hidden=(p!=='home'); const sl=(p==='online')?$('slotOnline'):$('slotSolo'); if(p==='online'||p==='solo')sl.appendChild($('setup')); if(p==='lobby')renderLobby();
   { const cb=$('charBlock'); const dst=(p==='lobby')?$('slotLobbyCh'):$('slotChars'); if(cb&&dst&&cb.parentNode!==dst)dst.appendChild(cb); }
@@ -2753,7 +2771,7 @@ function goPage(p){
   const on=$('onPanel'); on.hidden=(p!=='online'); if(p==='online'){ renderAcct(); fbInit(); }
   fbWatch(); $('menu').scrollTop=0;
   if(p==='home')homeInfo();
-  if(p==='rank')rankRender();
+  if(p==='rank'){ rankRender(); renderRankRooms(); }
   if(p==='mission')msRender();
   if(p==='shop')shopRender();
   if(p!=='shop'&&shopPrev!==null){ shopPrev=null; skinSync(); }
