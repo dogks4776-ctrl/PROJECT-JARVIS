@@ -529,6 +529,15 @@ function lvNum(lv){ return 1+Math.round(lv*29); }
 const _rdc={};
 function rankD(lv){ const k=Math.round(lv*100); if(_rdc[k])return _rdc[k]; const u=k/100, L=(a,b)=>a+(b-a)*u;
   return _rdc[k]={think:L(0.75,0.13),aggr:L(0.2,0.92),dodge:L(0,0.7),spec:L(0.08,0.95),combo:L(0.8,3.4),speed:L(0.8,1.18),react:L(0.08,0.2),air:L(0.3,0.95),appr:L(0.4,0.85),dashP:L(0.15,0.6),fin:u>0.3}; }
+function h2hAdd(r,won){
+  if(net.role==='off'||net.spec||game.coop||game.replay)return;
+  const me=fbName(), names=[], opp=f=>!game.team||tmOf(f)!==tmOf(LOC);
+  if(net.role==='guest'){ if(net.hn&&opp(FS[0]))names.push(net.hn); }
+  else for(const f of AF){ if(f!==LOC&&f.ctrl==='peer'&&f.peer&&f.peer.nm&&opp(f))names.push(f.peer.nm); }
+  const h=r.h2h||(r.h2h={});
+  for(const n of names){ if(!n||n==='名無し'||n===me)continue; const a=h[n]||(h[n]=[0,0]); a[won?0:1]++; }
+  const ks=Object.keys(h); if(ks.length>30){ ks.sort((a,b)=>(h[a][0]+h[a][1])-(h[b][0]+h[b][1])); for(const k of ks.slice(0,ks.length-30))delete h[k]; }
+}
 function recAdd(won){
   const r=recLoad(), mk=game.rank?'rank':(game.coop?'coop':(game.team?'team':(game.mode==='br'?'br':'duel'))), ck=LOC.ch.key, pb=r.best, pc=r.coop||0; let rkOut=null;
   r.w+=won?1:0; r.l+=won?0:1; r.streak=won?(r.streak+1):0; r.best=Math.max(r.best,r.streak);
@@ -536,6 +545,7 @@ function recAdd(won){
   const c=r.chars[ck]||(r.chars[ck]=[0,0]); c[won?0:1]++;
   if(game.coop)r.coop=Math.max(r.coop||0,won?game.waveMax:game.wave-1);
   if(game.rank){ const o=myRt(); r.rs=won?((r.rs||0)+1):0; let dlt=won?(20+Math.min(10,Math.max(0,r.rs-1)*2)):(o<1100?-10:-16); if(game.pvp){ const opp=((LOC&&LOC.idx===0)?game.gr:game.hr)||1000, ex=1/(1+Math.pow(10,(opp-o)/400)); dlt=Math.round(32*((won?1:0)-ex)); if(won&&dlt<1)dlt=1; if(!won&&dlt>-1)dlt=-1; } r.rt=Math.max(0,o+dlt); r.rtMax=Math.max(r.rtMax||0,r.rt); const q=r.rk||(r.rk=[0,0]); q[won?0:1]++; r.sg=(r.sg||0)+1; r.spk=Math.max(r.spk||0,r.rt); rkOut={o:o,n:r.rt,d:r.rt-o,a:rankInfo(o),b:rankInfo(r.rt),rs:r.rs}; }
+  try{ h2hAdd(r,won); }catch(e){}
   recSave(); return Object.assign({},r,{nb:r.best>pb,nc:(r.coop||0)>pc,rkr:rkOut});
 }
 function recRender(){
@@ -544,6 +554,8 @@ function recRender(){
   let h='<div class="rrow"><b>通算</b>'+(r.w+r.l)+'戦 '+r.w+'勝 '+r.l+'敗（勝率 '+pc([r.w,r.l])+'）</div>';
   h+='<div class="rrow"><b>連勝</b>いま '+r.streak+' ／ 最高 '+r.best+'　<b>協力戦</b>最高 WAVE '+(r.coop||0)+'</div><div class="rh">モード別</div>';
   for(const k of ['duel','br','team','coop','rank']){ const a=r.modes[k]||[0,0]; h+='<div class="rrow"><b>'+MN[k]+'</b>'+a[0]+'勝 '+a[1]+'敗（'+pc(a)+'）</div>'; }
+  { const h2=r.h2h||{}, hk=Object.keys(h2).sort((a,b)=>(h2[b][0]+h2[b][1])-(h2[a][0]+h2[a][1])).slice(0,8);
+    if(hk.length){ h+='<div class="rh">対戦相手別</div>'; for(const k of hk){ const a=h2[k]; h+='<div class="rrow"><b>'+k.replace(/[<>&"]/g,'')+'</b>'+a[0]+'勝 '+a[1]+'敗（'+pc(a)+'）</div>'; } } }
   h+='<div class="rh">キャラ別</div>';
   const ks=Object.keys(r.chars).sort((a,b)=>(r.chars[b][0]+r.chars[b][1])-(r.chars[a][0]+r.chars[a][1]));
   if(!ks.length)h+='<div class="rrow">まだ記録がありません</div>';
@@ -658,7 +670,7 @@ function lobbyConfig(kind,val,btn){
   let s=1; for(const p of net.peers){ p.slot=s++; p.rdy=false; }
   if(btn)document.querySelectorAll(kind==='md'?'[data-md]':'[data-n]').forEach(x=>x.classList.toggle('on',x===btn));
   syncModeUI(); fbRoomSync();
-  for(const p of rd){ try{ p.conn.send({t:'hi',i:p.slot,m:net.mode,n:net.count,tq:net.team?1:0,co:net.coop?1:0,rk:net.rank?1:0,hr:myRt()}); }catch(e){} }
+  for(const p of rd){ try{ p.conn.send({t:'hi',i:p.slot,m:net.mode,n:net.count,tq:net.team?1:0,co:net.coop?1:0,rk:net.rank?1:0,hr:myRt(),hn:fbName()}); }catch(e){} }
   renderLobby(); lobbyBroadcast();
 }
 function lobbyLeave(){ netReset(); $('roomCode').textContent=''; setOnMsg(''); goPage('online'); }
@@ -970,7 +982,7 @@ function hostGotConn(conn){
   const pr={conn:conn,slot:slot,rin:newRin(),key:'onimaru',ready:false,late:!!lateF,f:lateF}; net.peers.push(pr);
   const admit=()=>{ if(pr.ready||isSpec)return; pr.ready=true; net.connected=true; net.q=[];
     if(net.mode==='duel')$('roomCode').textContent='';
-    try{ conn.send({t:'hi',i:pr.slot,m:net.mode,n:net.count,tq:net.team?1:0,co:net.coop?1:0,rk:net.rank?1:0,hr:myRt()}); }catch(e){}
+    try{ conn.send({t:'hi',i:pr.slot,m:net.mode,n:net.count,tq:net.team?1:0,co:net.coop?1:0,rk:net.rank?1:0,hr:myRt(),hn:fbName()}); }catch(e){}
     if(pr.late)dropIn(pr);
     fbRoomSync();
     setOnMsg(net.mode==='br'?'友達が入りました！（'+net.peers.filter(p=>p.ready).length+'/'+(net.count-1)+'人）':'友達が入りました！キャラ選択を待っています…'); updateLobby(); renderLobby(); lobbyBroadcast(); };
@@ -1046,7 +1058,7 @@ function guestData(d){
   if(net.spec&&d.t==='hi'&&d.spec){ setOnMsg('観戦中です。試合が始まると自動で映ります。'); return; }
   if(net.spec&&d.t==='full'&&!d.sp)return;
   if(d.t==='lb'){ net.lobby={s:d.s,m:d.m,n:d.n,st:d.st,c:d.c,lk:d.lk,pub:d.pub,rk:d.rk}; renderLobby(); return; }
-  if(d.t==='hi'){ net.slot=d.i; net.rk=!!d.rk; goPage('lobby'); if(FS[d.i])LOC=FS[d.i]; setOnMsg(d.m==='br'?(d.co?'つながりました！協力ウェーブ戦です。ホストの開始を待っています…':d.tq?(((d.i>>1)===0)?'つながりました！あなたはホストの味方チームです。開始を待っています…':'つながりました！あなたはホストの敵チームです。開始を待っています…'):'つながりました！ホストの開始を待っています（'+d.n+'人乱戦）…'):'つながりました！開始を待っています…'); return; }
+  if(d.t==='hi'){ net.slot=d.i; net.rk=!!d.rk; net.hn=(typeof d.hn==='string')?d.hn.slice(0,10):''; goPage('lobby'); if(FS[d.i])LOC=FS[d.i]; setOnMsg(d.m==='br'?(d.co?'つながりました！協力ウェーブ戦です。ホストの開始を待っています…':d.tq?(((d.i>>1)===0)?'つながりました！あなたはホストの味方チームです。開始を待っています…':'つながりました！あなたはホストの敵チームです。開始を待っています…'):'つながりました！ホストの開始を待っています（'+d.n+'人乱戦）…'):'つながりました！開始を待っています…'); return; }
   if(d.t==='st'){ showStamp(d.n,d.i); return; }
   if(d.t==='bad'){ netReset(); setOnMsg('合言葉が違います。'); return; }
   if(d.t==='full'){ netReset(); setOnMsg(d.sp?'観戦席が満員です。':'この部屋は満員か、すでに始まっています。'); return; }
