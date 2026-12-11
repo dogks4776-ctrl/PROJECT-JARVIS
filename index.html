@@ -87,6 +87,11 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}#hud,#touch,#t
 .adm-in{position:absolute;right:max(12px,env(safe-area-inset-right,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));display:flex;gap:6px;align-items:center;opacity:.55}.adm-in:focus-within{opacity:1}.adm-in input{width:7.5em;font:inherit;font-size:12px;padding:6px;color:var(--moon);background:#ffffff10;border:1px solid #f2ecd655;border-radius:3px}.adm-in button{font:inherit;font-size:12px;padding:6px 9px;color:var(--moon);background:#ffffff10;border:1px solid #f2ecd655;border-radius:3px;cursor:pointer}
 .au{padding:8px 10px;margin:6px 0;border:1px solid #f2ecd633;border-radius:4px;background:#ffffff08;font-size:13px;max-width:34em}.au .ah{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.au .ah b{color:var(--sakura);font-size:15px}.au .as{opacity:.85}.au .ab{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.au .ab button,.au .ed button{font:inherit;font-size:12px;padding:4px 10px;color:var(--moon);background:#ffffff14;border:1px solid #f2ecd666;border-radius:3px;cursor:pointer}.au .ed{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.au .ed input{width:4.6em;font:inherit;font-size:13px;padding:4px;color:var(--moon);background:#ffffff12;border:1px solid #f2ecd688;border-radius:3px}.au .ed input.nm{width:8em}.au.ban{border-color:#ff4a5a}.tin.sel,#admRule{font:inherit;font-size:14px;padding:6px;color:var(--moon);background:#ffffff12;border:1.5px solid #f2ecd688;border-radius:3px}
 .lb{display:flex;flex-direction:column;gap:12px;width:min(760px,100%)}.lbh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px}.lbt{font-family:var(--serif);font-size:26px;font-weight:800;letter-spacing:.14em;color:var(--moon)}.lbc{display:flex;align-items:center;gap:10px;background:#ffffff12;border:1.5px solid #f2ecd666;border-radius:8px;padding:6px 8px 6px 14px}.lbl{font-size:11px;letter-spacing:.2em;opacity:.7}.lbc b{font-family:var(--serif);font-size:38px;letter-spacing:.3em;color:var(--sakura);line-height:1}.lbchips{display:flex;flex-wrap:wrap;gap:8px}.lbchips span{font-size:12px;font-weight:700;letter-spacing:.1em;padding:4px 12px;border-radius:99px;background:#ffffff18;border:1px solid #f2ecd655}.lbarea{display:grid;gap:10px}.lbarea.g2{grid-template-columns:1fr auto 1fr;align-items:center}.lbarea.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.lbarea .vs{font-family:var(--serif);font-size:30px;font-weight:900;color:var(--sakura);text-shadow:0 3px 0 #0008}.tm{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:10px;border:2px solid var(--c);background:#ffffff08}.tm .tmh{font-weight:900;letter-spacing:.2em;color:var(--c);font-size:14px}.ls{position:relative;display:flex;align-items:center;gap:12px;padding:12px 14px 12px 18px;border-radius:10px;background:#141a38;border:1.5px solid #f2ecd633;overflow:hidden;min-height:68px;transform:skewX(-4deg)}.ls>*{transform:skewX(4deg)}.ls::before{content:'';position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--c)}.ls .lsn{font-family:var(--serif);font-size:22px;font-weight:900;color:var(--c);min-width:1.6em}.ls .lsi{flex:1;min-width:0;display:flex;flex-direction:column}.ls .lsi b{font-size:19px;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ls .lsi span{font-size:12px;opacity:.75;letter-spacing:.1em}.ls .lst{font-size:11px;font-weight:800;letter-spacing:.1em;padding:3px 9px;border-radius:99px;background:var(--c);color:#10142a;white-space:nowrap}.ls.me{box-shadow:0 0 0 2px var(--moon),0 0 18px #ffffff33}.ls.wait .lst{background:#ffffff22;color:var(--moon)}.ls.empty{background:transparent;border-style:dashed;opacity:.8}.ls.empty .lsi b{opacity:.65;font-weight:700;font-size:15px}.ls.empty .lst{background:#ffffff22;color:var(--moon)}.ls.cpu .lsi b{opacity:.6}.ls.empty .dots::after{content:'';animation:dots 1.4s steps(4) infinite}@keyframes dots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}.lbmsg{font-size:14px;font-weight:700;letter-spacing:.12em;color:var(--cyan);min-height:1.5em}.lbbtn .btn.start{min-width:10em}
+#result{overflow:auto;padding:14px}#result.win{background:radial-gradient(ellipse at 50% 30%,#3a1a3ad0,#0a0f24e8 70%)}#result.lose{background:radial-gradient(ellipse at 50% 30%,#1a2238d8,#05070ff0 75%)}.resIn{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:12px;width:min(720px,100%);margin:auto}.resTop{text-align:center}#result h2{animation:rsIn .7s cubic-bezier(.2,1.6,.4,1) both}#result.lose h2{text-shadow:0 0 30px #6a8fffaa;color:#c8d4ff}#result.win h2{color:#fff}#result p{animation:rsFade .6s .5s both}@keyframes rsIn{0%{transform:scale(2.6) rotate(-4deg);opacity:0}100%{transform:none;opacity:1}}@keyframes rsFade{from{opacity:0;transform:translateY(8px)}to{opacity:.9;transform:none}}
+#resChips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:1px}#resChips span{font-size:13px;font-weight:800;letter-spacing:.12em;padding:5px 14px;border-radius:99px;background:linear-gradient(90deg,#ff9fc2,#ffd27a);color:#2a0a18;animation:rsFade .5s 1.1s both;box-shadow:0 3px 0 #0007}
+#resTbl{width:100%;display:flex;flex-direction:column;gap:6px}.rr{display:grid;grid-template-columns:2.2em minmax(0,1.5fr) minmax(0,1.6fr) 4.4em 2.6em 3.8em 2.6em;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;background:#141a38e8;border:1.5px solid #f2ecd633;font-size:14px;animation:rsRow .5s both;text-align:left}.rr.h{white-space:nowrap;background:transparent;border:none;font-size:11px;letter-spacing:.12em;opacity:.7;padding-block:0;animation:none}.rr.me{box-shadow:0 0 0 2px var(--moon),0 0 18px #ffffff33}.rr.w{border-color:var(--c)}.rr .rk{font-family:var(--serif);font-size:22px;font-weight:900;color:var(--c)}.rr .nm{display:flex;flex-direction:column;min-width:0}.rr .nm b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rr .nm small{font-size:11px;opacity:.7;letter-spacing:.08em}.rr .bar{position:relative;height:18px;border-radius:9px;background:#ffffff14;overflow:hidden}.rr .bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--c);border-radius:9px;transition:width 1s .4s cubic-bezier(.2,.8,.2,1)}.rr .bar em{position:absolute;right:8px;top:0;line-height:18px;font-style:normal;font-size:12px;font-weight:800;color:#fff;text-shadow:0 1px 2px #000}.rr .n{text-align:right;font-variant-numeric:tabular-nums}.rr .tag{display:inline-block;margin-left:6px;font-size:10px;font-weight:900;padding:1px 7px;border-radius:99px;background:var(--c);color:#10142a;letter-spacing:.08em}@keyframes rsRow{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+#resRec{font-size:13px;letter-spacing:.1em;opacity:.9;text-align:center;line-height:1.8;animation:rsFade .6s 1.4s both}#resFx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}#resFx i{position:absolute;top:-30px;width:14px;height:11px;border-radius:12px 0 12px 0;background:#ffb7d0;opacity:.9;animation:fall linear infinite}#result.lose #resFx{display:none}@keyframes fall{0%{transform:translate3d(0,-30px,0) rotate(0)}100%{transform:translate3d(var(--dx),110vh,0) rotate(540deg)}}
+@media (max-width:620px){.rr{grid-template-columns:1.8em minmax(0,1.3fr) minmax(0,1.4fr) 2.4em 3.6em;font-size:13px}.rr .c-t,.rr .c-s{display:none}}
 .btn.sm{font-size:16px;padding:10px 28px;letter-spacing:.2em}
 .tin{font:inherit;font-size:15px;width:9em;padding:8px 8px;color:var(--moon);background:#ffffff12;border:1.5px solid #f2ecd688;border-radius:3px;-webkit-user-select:text;user-select:text}
 #codeIn{font:inherit;font-weight:800;font-size:20px;width:5.4em;text-align:center;letter-spacing:.3em;text-transform:uppercase;padding:9px 6px;color:var(--moon);background:#ffffff12;border:1.5px solid #f2ecd688;border-radius:3px;-webkit-user-select:text;user-select:text}
@@ -335,9 +340,14 @@ html{color-scheme:dark}
     </div>
   </div>
   <div id="result" hidden>
-    <h2 id="resT">勝利</h2>
-    <p id="resS"></p>
-    <div class="row"><button class="btn start" id="againBtn">もう一戦</button><button class="btn" id="menuBtn">メニューへ</button></div>
+    <div id="resFx"></div>
+    <div class="resIn">
+      <div class="resTop"><h2 id="resT">勝利</h2><p id="resS"></p></div>
+      <div id="resChips"></div>
+      <div id="resTbl"></div>
+      <div id="resRec"></div>
+      <div class="row"><button class="btn start" id="againBtn">もう一戦</button><button class="btn" id="menuBtn">メニューへ</button></div>
+    </div>
   </div>
 </div>
 
@@ -381,13 +391,14 @@ function todayRule(){ try{ if(fb&&fb.ruleOv!=null&&fb.ruleOv>=0&&fb.ruleOv<=6)re
 let REC=null;
 function recLoad(){ if(REC)return REC; let r=null; try{ r=JSON.parse(localStorage.getItem('sakurasen_rec')||'null'); }catch(e){} if(!r||!r.modes)r={w:0,l:0,streak:0,best:0,modes:{},chars:{},coop:0}; REC=r; return r; }
 function recSave(){ try{ localStorage.setItem('sakurasen_rec',JSON.stringify(REC)); }catch(e){} try{ fbPushRec(); }catch(e){} }
+const S_=(f)=>f.S||(f.S={d:0,t:0,k:0,m:0,s:0,h:0});
 function recAdd(won){
-  const r=recLoad(), mk=game.coop?'coop':(game.team?'team':(game.mode==='br'?'br':'duel')), ck=LOC.ch.key;
+  const r=recLoad(), mk=game.coop?'coop':(game.team?'team':(game.mode==='br'?'br':'duel')), ck=LOC.ch.key, pb=r.best, pc=r.coop||0;
   r.w+=won?1:0; r.l+=won?0:1; r.streak=won?(r.streak+1):0; r.best=Math.max(r.best,r.streak);
   const m=r.modes[mk]||(r.modes[mk]=[0,0]); m[won?0:1]++;
   const c=r.chars[ck]||(r.chars[ck]=[0,0]); c[won?0:1]++;
   if(game.coop)r.coop=Math.max(r.coop||0,won?game.waveMax:game.wave-1);
-  recSave(); return r;
+  recSave(); return Object.assign({},r,{nb:r.best>pb,nc:(r.coop||0)>pc});
 }
 function recRender(){
   const r=recLoad(), pc=(a)=>(a[0]+a[1])?Math.round(a[0]/(a[0]+a[1])*100)+'%':'-';
@@ -842,7 +853,7 @@ function netTick(rdt){
     net.acc+=rdt;
     if(net.acc>=0.033){ net.acc=0;
       const cn=game.cine?AF.indexOf(game.cine)+1:0, ct=(game.cine&&game.cine.spTarget)?AF.indexOf(game.cine.spTarget):-1;
-      const g={s:game.state,tm:rd2(game.time),rd:game.round,pw:game.pw,ew:game.ew,ts:rd2(timeScale),sg:curStage,bg:curBig?1:0,tq:(game.team&&!game.coop)?1:0,co:game.coop?1:0,wv:game.wave||0,wm:game.waveMax||0,wb:rd2(game.wbreak||0),cw:(game.coopWin===undefined?-1:game.coopWin),rw:rules.win,rt:rules.time,md:game.mode,n:AF.length,cn:cn,ct:ct,wi:game.winner?AF.indexOf(game.winner):-1};
+      const g={s:game.state,tm:rd2(game.time),rd:game.round,pw:game.pw,ew:game.ew,ts:rd2(timeScale),sg:curStage,bg:curBig?1:0,tq:(game.team&&!game.coop)?1:0,co:game.coop?1:0,wv:game.wave||0,wm:game.waveMax||0,wb:rd2(game.wbreak||0),cw:(game.coopWin===undefined?-1:game.coopWin),rw:rules.win,rt:rules.time,md:game.mode,n:AF.length,cn:cn,ct:ct,wi:game.winner?AF.indexOf(game.winner):-1,rs:(game.state==='mend'&&game.rs)?game.rs:undefined};
       const m={t:'s',g:g,f:AF.map(snapF),ev:net.q}; net.q=[];
       for(const pr of net.peers){ if(pr.ready&&pr.conn.open){ try{ pr.conn.send(m); }catch(e){} } } }
   } else if(net.role==='guest'){
@@ -1909,6 +1920,7 @@ class Fighter{
     if(this.invuln>0||this.state==='ko'||game.state!=='fight')return null;
     const scale=Math.max(0.35,1-0.13*this.juggle); this.juggle++;
     const dmg=a.dmg*scale*this.ch.def*(rules.dm*RX.dm)*this.dmgIn*(src.dmgOut||1); this.hp=Math.max(0,this.hp-dmg);
+    if(src&&src!==this){ const sa=S_(src); sa.d+=dmg; sa.h++; S_(this).t+=dmg; this.lastBy=src; }
     const wasAir=!this.onGround;
     this.state='hit'; this.st=0; this.stun=a.stun||0.4; this.atk=null; this.buf=null; this.slammed=false;
     const dx=this.pos.x-src.pos.x,dz=this.pos.z-src.pos.z,d=Math.hypot(dx,dz)||1;
@@ -1928,7 +1940,7 @@ class Fighter{
     spawnSlash(cx,cy,cz,rand(0,6.28),rand(-1.2,1.2),a.heavy?1.4:1.0,0xffffff,0.15,false);
     addHit(a.heavy?0.1:0.055,a.heavy?0.7:0.35,a.heavy?3:1.2);
     sfx(a.heavy?'heavy':'hit');
-    this.combo++; this.comboT=1.5; this.comboDmg+=r.dmg;
+    this.combo++; this.comboT=1.5; this.comboDmg+=r.dmg; { const sm=S_(this); if(this.combo>sm.m)sm.m=this.combo; }
     if(a.heavy)flashScreen('#fff',0.18);
   }
   stateHit(dt){
@@ -1947,12 +1959,13 @@ class Fighter{
     if(this.st>=0.75){ this.state='idle'; this.invuln=Math.max(this.invuln,0.3); this.juggle=0; this.st=0; }
   }
   startSpecial(foe){
-    this.gauge=0; this.state='special'; this.st=0; this.atk=null; this.buf=null; this.invuln=99; this.vel.set(0,0,0); this.sp={step:0,a0:Math.atan2(foe.pos.z-this.pos.z,foe.pos.x-this.pos.x)+1.57}; this.spTarget=foe;
+    S_(this).s++; this.gauge=0; this.state='special'; this.st=0; this.atk=null; this.buf=null; this.invuln=99; this.vel.set(0,0,0); this.sp={step:0,a0:Math.atan2(foe.pos.z-this.pos.z,foe.pos.x-this.pos.x)+1.57}; this.spTarget=foe;
     foe.frozen=true; foe.state='hit'; foe.atk=null; foe.buf=null; foe.vel.set(0,0,0); foe.stun=99; foe.juggle=0; foe.slammed=false;
     this.yaw=Math.atan2(foe.pos.x-this.pos.x,foe.pos.z-this.pos.z);
     game.cine=this; $('vig').style.opacity=1; sfx('charge'); banner(this.ch.sp.name,'必殺');
   }
   spSlash(foe,dmg,fin){
+    { const dd=dmg*(rules.dm*RX.dm)*foe.dmgIn*this.dmgOut; S_(this).d+=dd; S_(foe).t+=dd; foe.lastBy=this; }
     foe.hp=Math.max(0,foe.hp-dmg*(rules.dm*RX.dm)*foe.dmgIn*this.dmgOut); foe.flash=1;
     const S=this.ch.sp,fx=S.fx||'x',c2=S.c2||0xffe0ee,cx=foe.pos.x,cy=foe.pos.y+1.2,cz=foe.pos.z,ya=this.yaw,col=this.color;
     if(fx==='x'){
@@ -2213,7 +2226,7 @@ function startMatch(){
   game.dr=(hostMode||net.role!=='guest')&&sel.daily?todayRule():-1; game.recDone=false;
   { const D=DAILY[game.dr]||{}; RX.dm=D.dm||1; RX.gm=D.gm||1; RX.spd=D.spd||1; RX.grav=D.grav||1; GRAV=32*RX.grav; }
   setMode(mode,n); setTeam(team,coop); LOC=P; $('lobby').hidden=true;
-  for(const f of FS){ f.ctrl='cpu'; f.peer=null; f.speedMul=1; }
+  for(const f of FS){ f.ctrl='cpu'; f.peer=null; f.speedMul=1; f.S=null; f.lastBy=null; } game.t0=performance.now(); game.rs=null;
   P.ctrl='human';
   const peers=net.peers.filter(p=>p.ready);
   if(mode==='duel'){
@@ -2260,6 +2273,7 @@ function endRound(timeout){
   game.winner=w;
 }
 function knockOut(f){
+  if(f.lastBy&&f.lastBy!==f)S_(f.lastBy).k++;
   f.dead=true; f.state='ko'; f.atk=null; f.buf=null; f.frozen=false; f.slammed=false; f.stun=0; f.combo=0; f.comboDmg=0;
   let nx=f.pos.x,nz=f.pos.z; const t=targetOf(f); if(t){ nx=f.pos.x-t.pos.x; nz=f.pos.z-t.pos.z; } const d=Math.hypot(nx,nz)||1;
   f.vel.set(nx/d*6,7,nz/d*6); f.onGround=false; f.pos.y=Math.max(f.pos.y,0.1);
@@ -2332,19 +2346,48 @@ function brCheck(){
     if(game.team){ const sum=[0,0]; for(const o of alive)sum[o.idx>>1]+=o.hp; const wt=(sum[0]>=sum[1])?0:1; let w=null; for(const o of alive)if((o.idx>>1)===wt&&(!w||o.hp>w.hp))w=o; endBR(w||alive[0],true); }
     else { let w=alive[0]; for(const o of alive)if(o.hp>w.hp)w=o; endBR(w,true); } }
 }
+function nameOf(f){ if(f.ctrl==='peer'&&f.peer)return f.peer.nm||'友達'; if(f.ctrl==='human'||f===P)return (fb.user?fbName():'あなた'); return 'CPU'; }
+function rowWin(f){ if(game.coop)return game.coopWin===1; if(game.mode!=='br')return (f===P)?game.pw>=rules.win:game.ew>=rules.win; const w=game.winner; return !!w&&(game.team?tmOf(f)===tmOf(w):f===w); }
+function resSum(){
+  const lim=game.coop?AF.filter(f=>f.idx<4):AF, rows=[];
+  for(const f of lim){ const x=f.S||{}; rows.push([f.idx,nameOf(f),f.ch.key,Math.round(x.d||0),Math.round(x.t||0),x.k||0,x.m||0,x.s||0,rowWin(f)?1:0,tmOf(f)]); }
+  return {d:Math.round((performance.now()-(game.t0||performance.now()))/1000),r:rows};
+}
+function countUp(el,v,ms){ if(!v){ el.textContent='0'; return; } let t0=null; const step=(t)=>{ if(t0===null)t0=t; const u=Math.min(1,(t-t0)/ms); el.textContent=String(Math.round(v*(1-Math.pow(1-u,3)))); if(u<1)requestAnimationFrame(step); }; el.textContent='0'; try{ requestAnimationFrame(step); }catch(e){ el.textContent=String(v); } }
+function renderResult(rs,won,rc){
+  const R=$('result'); R.classList.toggle('win',won); R.classList.toggle('lose',!won);
+  const fx=$('resFx'); if(won&&!fx.firstChild){ for(let i=0;i<22;i++){ const p=document.createElement('i'); p.style.left=(Math.random()*100)+'%'; p.style.setProperty('--dx',(Math.random()*160-80)+'px'); p.style.animationDuration=(5+Math.random()*5)+'s'; p.style.animationDelay=(-Math.random()*8)+'s'; fx.appendChild(p); } }
+  const rows=(rs&&rs.r)?rs.r.slice():[]; rows.sort((a,b)=>(b[8]-a[8])||(b[3]-a[3]));
+  const maxD=Math.max(1,...rows.map(r=>r[3])), mvp=rows.reduce((m,r)=>(r[3]>(m?m[3]:0)?r:m),null), cmb=rows.reduce((m,r)=>(r[6]>(m?m[6]:0)?r:m),null), kos=rows.reduce((m,r)=>(r[5]>(m?m[5]:0)?r:m),null);
+  const chips=$('resChips'); chips.textContent=''; const chip=t=>{ const e=document.createElement('span'); e.textContent=t; chips.appendChild(e); };
+  if(rc&&rc.nb)chip('最高連勝を更新！'); if(rc&&rc.nc)chip('協力 WAVE の最高記録！'); if(rc&&rc.streak>=3)chip(rc.streak+'連勝中！'); if(mvp&&mvp[3]>0&&rows.length>2)chip('MVP：'+mvp[1]);
+  const tb=$('resTbl'); tb.textContent=''; const h=document.createElement('div'); h.className='rr h'; h.innerHTML='<span></span><span>なまえ</span><span>与えたダメージ</span><span class="n c-t">受けた</span><span class="n">KO</span><span class="n">コンボ</span><span class="n c-s">必殺</span>'; tb.appendChild(h);
+  rows.forEach((r,i)=>{ const d=document.createElement('div'); d.className='rr'+(r[8]?' w':'')+((LOC&&r[0]===LOC.idx)?' me':''); d.style.setProperty('--c',SLOTC[r[0]]||'#aaa'); d.style.animationDelay=(0.5+i*0.14)+'s';
+    const rk=document.createElement('span'); rk.className='rk'; rk.textContent=(i+1);
+    const nm=document.createElement('span'); nm.className='nm'; const b=document.createElement('b'); b.textContent=r[1]; if(LOC&&r[0]===LOC.idx){ const t=document.createElement('span'); t.className='tag'; t.textContent='あなた'; b.appendChild(t); } if(mvp===r&&rows.length>2&&r[3]>0){ const t=document.createElement('span'); t.className='tag'; t.textContent='MVP'; b.appendChild(t); } if(cmb===r&&r[6]>=3){ const t=document.createElement('span'); t.className='tag'; t.textContent='コンボ王'; b.appendChild(t); } if(kos===r&&r[5]>=1&&game.mode==='br'){ const t=document.createElement('span'); t.className='tag'; t.textContent='撃墜王'; b.appendChild(t); }
+    const sm=document.createElement('small'); sm.textContent=(CH[r[2]]&&CH[r[2]].name||'')+(r[8]?'　勝ち':''); nm.appendChild(b); nm.appendChild(sm);
+    const bar=document.createElement('span'); bar.className='bar'; const bi=document.createElement('i'); const be=document.createElement('em'); bar.appendChild(bi); bar.appendChild(be);
+    const mk=(v,c)=>{ const e=document.createElement('span'); e.className='n'+(c?' '+c:''); e.textContent=String(v); return e; };
+    d.appendChild(rk); d.appendChild(nm); d.appendChild(bar); d.appendChild(mk(r[4],'c-t')); d.appendChild(mk(r[5])); d.appendChild(mk(r[6])); d.appendChild(mk(r[7],'c-s')); tb.appendChild(d);
+    setTimeout(()=>{ bi.style.width=Math.max(3,Math.round(r[3]/maxD*100))+'%'; countUp(be,r[3],1000); },(500+i*140));
+  });
+  const m=Math.floor((rs&&rs.d||0)/60), sc=(rs&&rs.d||0)%60;
+  $('resRec').textContent=(rc?('通算 '+rc.w+'勝 '+rc.l+'敗　／　連勝 '+rc.streak+'（最高 '+rc.best+'）'):'')+'　／　試合時間 '+m+'分'+(sc<10?'0':'')+sc+'秒';
+}
 function showResult(localWon){
-  game.state='mend'; let recS=''; if(!game.recDone){ game.recDone=true; const r=recAdd(localWon); recS=r.streak>=2?'　（'+r.streak+'連勝中）':''; } $('hud').hidden=true; $('touch').hidden=true; $('pause').hidden=true;
+  game.state='mend'; let rc=null; if(!game.recDone){ game.recDone=true; rc=recAdd(localWon); } $('hud').hidden=true; $('touch').hidden=true; $('pause').hidden=true;
+  if(net.role!=='guest'||!game.rs){ if(net.role!=='guest')game.rs=resSum(); }
+  const rs=(net.role==='guest')?(net.snap&&net.snap.g&&net.snap.g.rs):game.rs;
   if(game.mode==='br'){
     const w=game.winner||LOC;
-    $('resT').textContent=localWon?'勝利':'敗北';
-    if(game.coop)$('resS').textContent=localWon?'全'+game.waveMax+'ウェーブを突破！':'WAVE '+game.wave+' で全滅';
-    else $('resS').textContent=game.team?(localWon?'あなたのチームの勝ち！':'相手チームの勝ち'):w.ch.name+'が最後の一人！';
+    if(game.coop){ $('resT').textContent=localWon?'制覇':'全滅'; $('resS').textContent=localWon?'全'+game.waveMax+'ウェーブを突破！':'WAVE '+game.wave+' で全滅'; }
+    else { $('resT').textContent=localWon?'勝利':'敗北'; $('resS').textContent=game.team?(localWon?'あなたのチームの勝ち！':'相手チームの勝ち'):w.ch.name+'が最後の一人！'; }
   } else {
-    const w=localWon?LOC:OPP, ls=(LOC===P)?game.pw:game.ew, rs=(LOC===P)?game.ew:game.pw;
-    $('resT').textContent=localWon?'勝利':'敗北';
-    $('resS').textContent=w.ch.name+'の勝ち　'+ls+' - '+rs;
+    const w=localWon?LOC:OPP, ls=(LOC===P)?game.pw:game.ew, rs2=(LOC===P)?game.ew:game.pw;
+    $('resT').textContent=localWon?'勝利':'敗北'; $('resS').textContent=w.ch.name+'の勝ち　'+ls+' - '+rs2;
   }
-  $('resS').textContent+=recS; $('againBtn').textContent=(net.role==='guest')?'再戦を待つ':'もう一戦';
+  renderResult(rs,localWon,rc);
+  $('againBtn').textContent=(net.role==='guest')?'再戦を待つ':'もう一戦'; $('menuBtn').textContent=(net.role!=='off')?'待機画面へ':'メニューへ';
   $('result').hidden=false;
 }
 function separate(){
