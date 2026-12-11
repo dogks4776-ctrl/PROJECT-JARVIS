@@ -475,7 +475,15 @@ function shopRender(){ const r=recLoad(), box=$('shopBox'); $('shCoin').textCont
       bt.appendChild(tr); bt.appendChild(ac); c.appendChild(l); c.appendChild(bt); box.appendChild(c); }); };
   sec('服（色）',OUTFITS,'o','o'); sec('技の色（軌跡・エフェクト）',TRAILS,'t','t'); }
 const RANKS=[['見習い',0,'#9fb0c8'],['足軽',1100,'#c49a5a'],['剣士',1250,'#7dd3fc'],['侍',1400,'#7dff9a'],['武将',1600,'#ffd27a'],['剣豪',1800,'#ff9f6a'],['剣聖',2000,'#ff6a8a'],['桜閃',2200,'#ff9fc2']];
-function myRt(){ const r=recLoad(); return (typeof r.rt==='number')?r.rt:1000; }
+function seasonDays(){ return Math.floor((Date.parse(dayKey())-Date.parse('2026-12-07'))/86400000); }
+function seasonNo(){ return Math.floor(seasonDays()/14)+1; }
+function seasonLeft(){ return 14-(seasonDays()%14); }
+function seasonCheck(){ const r=recLoad(), cur=seasonNo(); if(r.ss===cur)return;
+  const rt=(typeof r.rt==='number')?r.rt:1000;
+  if(r.ss){ if((r.sg||0)>0){ const pk=Math.max(r.spk||0,rt), info=rankInfo(pk), coin=50+100*info.i; r.cn=(r.cn||0)+coin; const h=r.hist||(r.hist=[]); h.push({s:r.ss,r:pk,n:info.name}); if(h.length>12)h.shift(); r.sMsg={s:r.ss,n:info.name,r:pk,c:coin}; r.rt=rt>1000?Math.round(1000+(rt-1000)/2):rt; } r.sg=0; }
+  else { r.sg=r.rk?(r.rk[0]+r.rk[1]):0; }
+  r.ss=cur; r.spk=(typeof r.rt==='number')?r.rt:1000; recSave(); }
+function myRt(){ seasonCheck(); const r=recLoad(); return (typeof r.rt==='number')?r.rt:1000; }
 function rankInfo(rt){ let i=0; for(let k=0;k<RANKS.length;k++)if(rt>=RANKS[k][1])i=k; const nx=RANKS[i+1], lo=RANKS[i][1]; return {i:i,name:RANKS[i][0],c:RANKS[i][2],next:nx?nx[0]:'',need:nx?nx[1]-rt:0,pct:nx?Math.round((rt-lo)/(nx[1]-lo)*100):100}; }
 function rtToLv(rt){ return Math.max(0,Math.min(1,(rt-800)/1600)); }
 function lvNum(lv){ return 1+Math.round(lv*29); }
@@ -488,7 +496,7 @@ function recAdd(won){
   const m=r.modes[mk]||(r.modes[mk]=[0,0]); m[won?0:1]++;
   const c=r.chars[ck]||(r.chars[ck]=[0,0]); c[won?0:1]++;
   if(game.coop)r.coop=Math.max(r.coop||0,won?game.waveMax:game.wave-1);
-  if(game.rank){ const o=myRt(); r.rs=won?((r.rs||0)+1):0; let dlt=won?(20+Math.min(10,Math.max(0,r.rs-1)*2)):(o<1100?-10:-16); r.rt=Math.max(0,o+dlt); r.rtMax=Math.max(r.rtMax||0,r.rt); const q=r.rk||(r.rk=[0,0]); q[won?0:1]++; rkOut={o:o,n:r.rt,d:r.rt-o,a:rankInfo(o),b:rankInfo(r.rt),rs:r.rs}; }
+  if(game.rank){ const o=myRt(); r.rs=won?((r.rs||0)+1):0; let dlt=won?(20+Math.min(10,Math.max(0,r.rs-1)*2)):(o<1100?-10:-16); r.rt=Math.max(0,o+dlt); r.rtMax=Math.max(r.rtMax||0,r.rt); const q=r.rk||(r.rk=[0,0]); q[won?0:1]++; r.sg=(r.sg||0)+1; r.spk=Math.max(r.spk||0,r.rt); rkOut={o:o,n:r.rt,d:r.rt-o,a:rankInfo(o),b:rankInfo(r.rt),rs:r.rs}; }
   recSave(); return Object.assign({},r,{nb:r.best>pb,nc:(r.coop||0)>pc,rkr:rkOut});
 }
 function recRender(){
@@ -738,7 +746,7 @@ function fbSession(){
 function recSaveLocal(){ try{ localStorage.setItem('sakurasen_rec',JSON.stringify(REC)); }catch(e){} }
 function fbBoard(){
   if(!fb.ok||!fb.user||fb.adminAcct)return; const r=recLoad();
-  try{ fb.db.ref('board/'+fb.user.uid).set({n:fbName(),w:r.w||0,l:r.l||0,bs:r.best||0,cw:r.coop||0,rt:(r.rk&&(r.rk[0]+r.rk[1])>0)?(r.rt||0):0,t:window.firebase.database.ServerValue.TIMESTAMP}); }catch(e){}
+  try{ fb.db.ref('board/'+fb.user.uid).set({n:fbName(),w:r.w||0,l:r.l||0,bs:r.best||0,cw:r.coop||0,rt:(r.sg>0)?(r.rt||0):0,ss:r.ss||0,t:window.firebase.database.ServerValue.TIMESTAMP}); }catch(e){}
 }
 function fbPushRec(){
   if(!fb.ok||!fb.user||fb.adminAcct)return;
@@ -756,9 +764,9 @@ function rankLoad(){
   box.textContent='読み込み中…';
   fbInit(()=>{
     if(!fb.user){ box.textContent='ログインすると、ランキングが見られます（オンライン画面の3でログイン）。'; return; }
-    try{ fb.db.ref('board').orderByChild(rankKey).limitToLast(10).once('value',sn=>{
-      const a=[]; sn.forEach(c=>{ const v=c.val(); if(v)a.push({id:c.key,v:v}); });
-      a.sort((x,y)=>(y.v[rankKey]||0)-(x.v[rankKey]||0)); box.textContent='';
+    try{ fb.db.ref('board').orderByChild(rankKey).limitToLast(rankKey==='rt'?40:10).once('value',sn=>{
+      const a=[]; sn.forEach(c=>{ const v=c.val(); if(v&&(rankKey!=='rt'||v.ss===seasonNo()))a.push({id:c.key,v:v}); });
+      a.sort((x,y)=>(y.v[rankKey]||0)-(x.v[rankKey]||0)); a.splice(10); box.textContent='';
       if(!a.length||!(a[0].v[rankKey]>0)){ box.textContent='まだ記録がありません。'; return; }
       const U=rankKey==='w'?'勝':(rankKey==='bs'?'連勝':(rankKey==='rt'?'pt':'WAVE'));
       a.forEach((o,i)=>{ if(!(o.v[rankKey]>0))return; const d=document.createElement('div'); d.className='rk'+(fb.user&&o.id===fb.user.uid?' me':''); const n=document.createElement('b'); n.textContent=(i+1); const nm=document.createElement('span'); nm.textContent=o.v.n||'名無し'; const sc=document.createElement('em'); sc.style.fontStyle='normal'; sc.textContent=(o.v[rankKey]||0)+' '+U; d.appendChild(n); d.appendChild(nm); d.appendChild(sc); box.appendChild(d); });
@@ -2721,10 +2729,13 @@ function goPage(p){
   if(p!=='shop'&&shopPrev!==null){ shopPrev=null; skinSync(); }
   if(p==='admin')admRefresh();
 }
-function rankRender(){ const b=$('rkCard'); if(!b)return; const rt=myRt(), q=rankInfo(rt), r=recLoad(), k=r.rk||[0,0]; b.style.setProperty('--c',q.c); b.textContent='';
+function rankRender(){ const b=$('rkCard'); if(!b)return; const rt=myRt(), SS=recLoad(), q=rankInfo(rt), r=recLoad(), k=r.rk||[0,0]; b.style.setProperty('--c',q.c); b.textContent='';
   const mk=(c,t)=>{ const e=document.createElement(c.t); e.className=c.c||''; e.textContent=t; b.appendChild(e); return e; };
   mk({t:'div',c:'rn'},q.name); mk({t:'div',c:'rv'},'レート '+rt); const rb=document.createElement('div'); rb.className='rb'; const i=document.createElement('i'); i.style.width=q.pct+'%'; rb.appendChild(i); b.appendChild(rb);
-  mk({t:'small'},q.next?('次の段位「'+q.next+'」まであと '+q.need):'最高段位です！'); mk({t:'small'},'ランク戦 '+k[0]+'勝 '+k[1]+'敗　最高レート '+(r.rtMax||rt)+'　／　いまのCPUの強さ Lv.'+lvNum(rtToLv(rt))); }
+  mk({t:'small'},q.next?('次の段位「'+q.next+'」まであと '+q.need):'最高段位です！'); mk({t:'small'},'ランク戦 '+k[0]+'勝 '+k[1]+'敗　最高レート '+(r.rtMax||rt)+'　／　いまのCPUの強さ Lv.'+lvNum(rtToLv(rt)));
+  mk({t:'small'},'シーズン'+seasonNo()+'　あと'+seasonLeft()+'日（終わると最高段位に応じてコイン＋称号。レートは半分だけ戻ります）');
+  if(r.sMsg){ const m=r.sMsg; const e=mk({t:'small'},'🎉 シーズン'+m.s+' 終了！最高段位「'+m.n+'」（レート'+m.r+'）　ごほうび 🪙'+m.c); e.style.color='#ffd27a'; r.sMsg=null; recSave(); }
+  if(r.hist&&r.hist.length){ mk({t:'small'},'これまでの称号：'+r.hist.slice().reverse().map(h=>'S'+h.s+' '+h.n).join(' ／ ')); } }
 function homeInfo(){ { const a=$('tileMs'), c=$('tileCn'); if(a){ const n=msClaimable(); a.textContent=n?('受け取れる報酬が '+n+' つ！'):'毎日の課題でコインをもらう'; } if(c)c.textContent='🪙 '+coinsOf()+'　色違い・技の色'; } const t=$('tileRk'); if(t){ const q=rankInfo(myRt()); t.textContent=q.name+'　レート '+myRt(); } const e=$('homeNote'); if(e)e.textContent=sel.daily?'今日のルール：'+DAILY[todayRule()].n+'（ONで遊べます）':''; }
 function chLabel(){ const n=(CH[sel.me]&&CH[sel.me].name)||''; const t=$('tileCh'); if(t)t.textContent='いま：'+n; document.querySelectorAll('.curCh').forEach(x=>{ x.textContent=n; }); }
 function syncModeUI(){ const br=(sel.mode==='br'),tm=br&&sel.team,co=br&&sel.coop; $('cntRow').hidden=(!br)||tm||co; $('startBtn').textContent=co?'CPUと協力戦':(tm?'CPUとチーム戦':(br?'CPUと乱戦':'CPUと戦う')); $('hostBtn').textContent=co?'部屋を作る（協力）':(tm?'部屋を作る（チーム戦）':(br?'部屋を作る（乱戦）':'部屋を作る')); }
