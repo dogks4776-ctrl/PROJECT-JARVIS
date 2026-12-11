@@ -2403,7 +2403,7 @@ function separate(){
 
 /* ---------- camera ---------- */
 const cam={pos:new T.Vector3(0,6,-14),look:new T.Vector3(0,1.5,0)};
-let menuT=0;
+let menuT=0,showAcc=0,showK=-1;
 const _v=new T.Vector3(),_w=new T.Vector3();
 let cineOn=false,linesOn=false;
 function cineFx(){ const cn=!!game.cine; if(cn!==cineOn){ cineOn=cn; $('lbox').classList.toggle('on',cn); } const ln=cn&&game.cine.st<0.75; if(ln!==linesOn){ linesOn=ln; $('lines').classList.toggle('on',ln); } }
@@ -2443,7 +2443,9 @@ function frame(now){
     const fighting=(game.state==='fight');
     if(net.role==='guest'&&net.connected){ guestStep(dt); }
     else if(game.state==='menu'||game.state==='mend'){
-      for(const f of AF)f.update(dt,blank(),targetOf(f));
+      const showT=(game.state==='menu'&&!$('menu').hidden);
+      if(showT){ showAcc+=dt; }
+      for(const f of AF){ const inp=blank(); if(showT&&f===P&&!f.dead){ const k=Math.floor(showAcc/1.1)%9; if(k!==showK){ showK=k; if(k===0||k===1||k===2)inp.attack=true; else if(k===4)inp.jump=true; else if(k===6){ inp.attack=true; } } } f.update(dt,inp,targetOf(f)); if(showT){ f.hp=100; f.dead=false; } }
     } else {
       const pin=fighting?readPlayerInput():blank();
       clearPressed();
