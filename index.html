@@ -97,6 +97,7 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}#hud,#touch,#t
 #stBox{position:fixed;left:50%;top:max(70px,env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:61;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;width:min(90vw,420px)}#stBox div{padding:7px 16px;border-radius:99px;background:#0a0f24ee;border:2px solid #ffb7d0;font-size:15px;font-weight:800;letter-spacing:.06em;animation:stIn .25s cubic-bezier(.2,1.6,.4,1) both;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#stBox div small{font-size:11px;opacity:.75;margin-right:8px;font-weight:600}@keyframes stIn{from{opacity:0;transform:scale(.6) translateY(-10px)}to{opacity:1;transform:none}}
 #rkCard{width:100%;padding:14px;border-radius:12px;background:#141a38e8;border:2px solid var(--c,#ffd27a);text-align:center;--c:#ffd27a}#rkCard .rn{font-family:var(--serif);font-size:44px;font-weight:900;color:var(--c);letter-spacing:.1em}#rkCard .rv{font-size:20px;font-weight:800;margin:2px 0 8px}#rkCard .rb{height:12px;border-radius:6px;background:#ffffff1a;overflow:hidden;margin:6px 0}#rkCard .rb i{display:block;height:100%;background:var(--c);transition:width .8s}#rkCard small{display:block;opacity:.8;font-size:12px;letter-spacing:.06em;line-height:1.7}
 #resRk{width:100%;padding:12px;border-radius:12px;background:#141a38f0;border:2px solid var(--c,#ffd27a);text-align:center;--c:#ffd27a;animation:rsFade .6s 1.2s both}#resRk:empty{display:none}#resRk .rn{font-family:var(--serif);font-size:26px;font-weight:900;color:var(--c);letter-spacing:.1em}#resRk .rv{font-size:17px;font-weight:800}#resRk .up{display:inline-block;margin-top:4px;padding:3px 14px;border-radius:99px;background:linear-gradient(90deg,#ff9fc2,#ffd27a);color:#2a0a18;font-weight:900;letter-spacing:.14em}#resRk .dn{opacity:.8;margin-top:4px;font-size:13px}#resRk .rb{height:10px;border-radius:5px;background:#ffffff1a;overflow:hidden;margin:6px 0}#resRk .rb i{display:block;height:100%;background:var(--c)}
+.coinBar{font-size:20px;font-weight:800;letter-spacing:.08em;margin:4px 0;color:#ffd27a}#msBox,#shopBox{display:flex;flex-direction:column;gap:8px;width:min(560px,100%)}.shh{margin-top:8px;font-size:12px;letter-spacing:.2em;color:#ffd27a;opacity:.9}.mc,.si{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 10px;padding:10px 12px;border-radius:10px;background:#141a38e8;border:1.5px solid #f2ecd633}.mc.done{border-color:#7dff9a}.mc.got{opacity:.55}.mc b,.si b{font-size:15px}.mc .mp{grid-column:1/-1;height:10px;border-radius:5px;background:#ffffff1a;overflow:hidden}.mc .mp i{display:block;height:100%;background:linear-gradient(90deg,#ffb86b,#ffd27a)}.mc small,.si small{opacity:.75;font-size:12px}.si .sw{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:-3px;margin-right:8px;border:2px solid #fff8}.si .bt{display:flex;gap:6px}.si.eq{border-color:#ffd27a}.msBadge{display:inline-block;margin-left:6px;padding:0 7px;border-radius:99px;background:#ff4060;color:#fff;font-size:11px}
 .btn.sm{font-size:11px;padding:5px 6px;min-height:0}
 #rpBar{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:12px;padding:8px 14px;border-radius:99px;background:#0a0f24dd;border:1.5px solid #f2ecd688;font-size:13px;letter-spacing:.12em;pointer-events:auto}
 .btn.sm{font-size:16px;padding:10px 28px;letter-spacing:.2em}
@@ -233,6 +234,8 @@ html{color-scheme:dark}
         <button class="tile big" style="background:#ffd23f" data-go="rank"><b>ランク戦</b><span id="tileRk">レートで強くなる相手に挑戦</span></button>
         <button class="tile big" style="background:#5be7ff" id="onlineBtn" data-go="online"><b>友達と遊ぶ</b><span>オンライン ／ 部屋を作る・入る</span></button>
         <button class="tile" style="background:#e9c46a" data-go="chars"><b>キャラクター</b><span id="tileCh"></span></button>
+        <button class="tile" style="background:#ffb86b" id="msTile" data-go="mission"><b>ミッション</b><span id="tileMs"></span></button>
+        <button class="tile" style="background:#d6a8ff" data-go="shop"><b>ショップ</b><span id="tileCn"></span></button>
         <button class="tile" style="background:#7dff9a" id="recBtn"><b>戦績・ランキング</b><span>記録を見る</span></button>
         <button class="tile" style="background:#c3a6ff" data-go="rules"><b>ルール設定</b><span>本数・時間・ダメージ</span></button>
         <button class="tile" style="background:#f2ecd6" data-go="help"><b>あそびかた</b><span>操作と連続技</span></button>
@@ -247,6 +250,18 @@ html{color-scheme:dark}
       <div class="row"><button class="btn start" id="rkTeam">チームでランク戦（友達と2対2）</button></div>
       <div class="tip">チーム戦は部屋をつくって友達を1人呼べます。呼ばなければ味方はCPUです。相手は2人ともCPUです。</div>
       <div class="row">キャラ：<b class="curCh"></b><button class="btn" data-go="chars">変える</button></div>
+    </div>
+    <div class="pg" data-pg="mission" hidden>
+      <div class="pgh"><button class="btn back" data-go="home">← もどる</button><span class="pgt">デイリーミッション</span></div>
+      <div class="coinBar">🪙 <b id="msCoin">0</b> コイン</div>
+      <div id="msBox"></div>
+      <div class="tip">ミッションは毎日0時（日本時間）に新しくなります。試合を終えるとコインももらえます（勝ち12・負け5・ランク戦は2倍）。</div>
+    </div>
+    <div class="pg" data-pg="shop" hidden>
+      <div class="pgh"><button class="btn back" data-go="home">← もどる</button><span class="pgt">ショップ</span></div>
+      <div class="coinBar">🪙 <b id="shCoin">0</b> コイン</div>
+      <div class="tip">見た目だけが変わります。強さは変わりません。「試着」で後ろのキャラに反映されます。</div>
+      <div id="shopBox"></div>
     </div>
     <div class="pg" data-pg="chars" hidden>
     <div class="pgh"><button class="btn back" data-go="home">← もどる</button><span class="pgt">キャラクター</span></div>
@@ -424,6 +439,41 @@ let REC=null;
 function recLoad(){ if(REC)return REC; let r=null; try{ r=JSON.parse(localStorage.getItem('sakurasen_rec')||'null'); }catch(e){} if(!r||!r.modes)r={w:0,l:0,streak:0,best:0,modes:{},chars:{},coop:0}; REC=r; return r; }
 function recSave(){ try{ localStorage.setItem('sakurasen_rec',JSON.stringify(REC)); }catch(e){} try{ fbPushRec(); }catch(e){} }
 const S_=(f)=>f.S||(f.S={d:0,t:0,k:0,m:0,s:0,h:0});
+const OUTFITS=[null,['紅蓮',200,{kimono:0xb0202a,hakama:0x2a0a10,obi:0xffd27a,band:0xff6a3a},0xb0202a],['藍染',200,{kimono:0x1f3a8a,hakama:0x0a1230,obi:0xdfe8ff,band:0x5be7ff},0x1f3a8a],['翡翠',200,{kimono:0x1f7a52,hakama:0x0a2a1c,obi:0xf2ecd6,band:0x7dff9a},0x1f7a52],['漆黒',350,{kimono:0x15151c,hakama:0x05050a,obi:0xb02030,band:0xff4060},0x2a2a38],['白銀',350,{kimono:0xdfe6f0,hakama:0x8a94aa,obi:0x5a6a8a,band:0xffffff},0xdfe6f0],['黄金',600,{kimono:0xe0b030,hakama:0x6a4a10,obi:0xfff0b0,band:0xffe45a},0xe0b030]];
+const TRAILS=[null,['桜',100,0xff9fc2],['雷',150,0xffe45a],['炎',150,0xff6a3a],['氷',150,0x9fe8ff],['翠',150,0x7dff9a],['紫電',250,0xc08aff],['黄金',400,0xffd27a]];
+function skinParse(str){ const m=/^([0-9])-([0-9])$/.exec(str||''); const o=m?+m[1]:0, t=m?+m[2]:0; return {o:(OUTFITS[o]?o:0),t:(TRAILS[t]?t:0)}; }
+let shopPrev=null;
+function equippedStr(){ const q=recLoad().eq||{o:0,t:0}; const o=q.o|0,t=q.t|0; return (o||t)?(o+'-'+t):''; }
+function skinFor(f){ if(f===P&&game.state==='menu'&&shopPrev!==null)return shopPrev; if(f===P&&net.role!=='guest')return equippedStr(); if(f.ctrl==='peer'&&f.peer)return f.peer.sk||''; return ''; }
+function skinSync(){ if(net.role==='guest'||!P)return; for(const f of AF){ const w=skinFor(f); if((f.skinStr||'')!==w){ f.skinStr=w; f.setChar(f.key,f.alt,true); } } }
+function coinsOf(){ return recLoad().cn||0; }
+const MPOOL=[{id:'win',t:'勝利する',n:2,r:40},{id:'rwin',t:'ランク戦で勝つ',n:1,r:60},{id:'play',t:'試合を遊ぶ',n:3,r:30},{id:'sp',t:'必殺技を出す',n:5,r:40},{id:'cmb',t:'7コンボ以上をつなぐ',n:1,r:50},{id:'dmg',t:'ダメージを与える（合計）',n:2000,r:40},{id:'rplay',t:'ランク戦を遊ぶ',n:2,r:50},{id:'onl',t:'オンラインで遊ぶ',n:1,r:50}];
+function dayKey(){ return new Date(Date.now()+9*3600*1000).toISOString().slice(0,10); }
+function msEnsure(r){ const dk=dayKey(); if(!r.ms||r.ms.d!==dk){ let h=0; for(const ch of dk)h=(h*31+ch.charCodeAt(0))>>>0; const pool=MPOOL.slice(), pick=[]; for(let i=0;i<3;i++){ h=(h*1103515245+12345)>>>0; pick.push(pool.splice(h%pool.length,1)[0].id); } r.ms={d:dk,l:pick.map(i=>({i:i,p:0,c:0}))}; } return r.ms; }
+function msProgress(st){ const r=recLoad(), m=msEnsure(r); let done=0; for(const x of m.l){ if(x.c)continue; const d=MPOOL.find(q=>q.id===x.i); if(!d)continue; const b=x.p; let a=0;
+    switch(d.id){ case 'win':a=st.won?1:0; break; case 'rwin':a=(st.rank&&st.won)?1:0; break; case 'play':a=1; break; case 'sp':a=st.s||0; break; case 'cmb':a=(st.m||0)>=7?1:0; break; case 'dmg':a=st.d||0; break; case 'rplay':a=st.rank?1:0; break; case 'onl':a=st.onl?1:0; break; }
+    x.p=Math.min(d.n,x.p+a); if(x.p>=d.n&&b<d.n)done++; }
+  return done; }
+function ecoApply(rs,won,rank){ const r=recLoad(); const row=(rs&&rs.r)?rs.r.find(x=>LOC&&x[0]===LOC.idx):null; const st={won:won,rank:rank,d:row?row[3]:0,k:row?row[5]:0,m:row?row[6]:0,s:row?row[7]:0,onl:net.role!=='off'};
+  const coin=(won?12:5)*(rank?2:1); r.cn=(r.cn||0)+coin; const done=msProgress(st); recSave(); return {coin:coin,done:done}; }
+function msClaimable(){ const m=msEnsure(recLoad()); let n=0; for(const x of m.l){ const d=MPOOL.find(q=>q.id===x.i); if(d&&!x.c&&x.p>=d.n)n++; } return n; }
+function msRender(){ const r=recLoad(), m=msEnsure(r), box=$('msBox'); $('msCoin').textContent=coinsOf(); box.textContent='';
+  m.l.forEach((x,idx)=>{ const d=MPOOL.find(q=>q.id===x.i); if(!d)return; const ok=x.p>=d.n; const c=document.createElement('div'); c.className='mc'+(ok?' done':'')+(x.c?' got':'');
+    const l=document.createElement('div'); const b=document.createElement('b'); b.textContent=d.t+(d.n>1?'（'+d.n+'）':''); const sm=document.createElement('small'); sm.textContent='　報酬 🪙'+d.r+'　'+Math.min(x.p,d.n)+' / '+d.n; l.appendChild(b); l.appendChild(sm);
+    const bt=document.createElement('button'); bt.className='btn'; bt.textContent=x.c?'受け取り済み':(ok?'受け取る':'進行中'); bt.disabled=!ok||!!x.c; bt.addEventListener('click',()=>{ audioInit(); sfx('ui'); x.c=1; r.cn=(r.cn||0)+d.r; recSave(); msRender(); homeInfo(); });
+    const pb=document.createElement('div'); pb.className='mp'; const i=document.createElement('i'); i.style.width=Math.round(Math.min(1,x.p/d.n)*100)+'%'; pb.appendChild(i);
+    c.appendChild(l); c.appendChild(bt); c.appendChild(pb); box.appendChild(c); }); }
+function shopRender(){ const r=recLoad(), box=$('shopBox'); $('shCoin').textContent=coinsOf(); box.textContent=''; const own=r.sk||(r.sk=[]), eq=r.eq||(r.eq={o:0,t:0});
+  const sec=(title,list,pre,kind)=>{ const h=document.createElement('div'); h.className='shh'; h.textContent=title; box.appendChild(h);
+    list.forEach((it,i)=>{ if(!it)return; const id=pre+i, has=own.indexOf(id)>=0, on=(eq[kind]===i); const c=document.createElement('div'); c.className='si'+(on?' eq':'');
+      const l=document.createElement('div'); const b=document.createElement('b'); const sw=document.createElement('span'); sw.className='sw'; sw.style.background='#'+('000000'+(kind==='o'?it[3]:it[2]).toString(16)).slice(-6); b.appendChild(sw); b.appendChild(document.createTextNode(it[0])); const sm=document.createElement('small'); sm.textContent=has?(on?'　装備中':'　持っている'):'　🪙'+it[1]; l.appendChild(b); l.appendChild(sm);
+      const bt=document.createElement('div'); bt.className='bt';
+      const tr=document.createElement('button'); tr.className='btn sm'; tr.textContent='試着'; tr.addEventListener('click',()=>{ audioInit(); sfx('ui'); const cur=skinParse(shopPrev!==null?shopPrev:equippedStr()); const o=(kind==='o')?i:cur.o, t=(kind==='t')?i:cur.t; shopPrev=o+'-'+t; skinSync(); });
+      const ac=document.createElement('button'); ac.className='btn sm';
+      if(has){ ac.textContent=on?'はずす':'装備'; ac.addEventListener('click',()=>{ audioInit(); sfx('ui'); eq[kind]=on?0:i; shopPrev=null; recSave(); skinSync(); shopRender(); }); }
+      else { ac.textContent='買う'; ac.disabled=(coinsOf()<it[1]); ac.addEventListener('click',()=>{ audioInit(); if(coinsOf()<it[1])return; sfx('ui'); r.cn-=it[1]; own.push(id); eq[kind]=i; shopPrev=null; recSave(); skinSync(); shopRender(); homeInfo(); }); }
+      bt.appendChild(tr); bt.appendChild(ac); c.appendChild(l); c.appendChild(bt); box.appendChild(c); }); };
+  sec('服（色）',OUTFITS,'o','o'); sec('技の色（軌跡・エフェクト）',TRAILS,'t','t'); }
 const RANKS=[['見習い',0,'#9fb0c8'],['足軽',1100,'#c49a5a'],['剣士',1250,'#7dd3fc'],['侍',1400,'#7dff9a'],['武将',1600,'#ffd27a'],['剣豪',1800,'#ff9f6a'],['剣聖',2000,'#ff6a8a'],['桜閃',2200,'#ff9fc2']];
 function myRt(){ const r=recLoad(); return (typeof r.rt==='number')?r.rt:1000; }
 function rankInfo(rt){ let i=0; for(let k=0;k<RANKS.length;k++)if(rt>=RANKS[k][1])i=k; const nx=RANKS[i+1], lo=RANKS[i][1]; return {i:i,name:RANKS[i][0],c:RANKS[i][2],next:nx?nx[0]:'',need:nx?nx[1]-rt:0,pct:nx?Math.round((rt-lo)/(nx[1]-lo)*100):100}; }
@@ -872,7 +922,7 @@ function hostGotConn(conn){
     if(d.t==='in'){ const r=pr.rin; r.mx=d.mx||0; r.mz=d.mz||0; r.attackHeld=!!d.h; if(d.a)r.attack=true; if(d.l)r.launch=true; if(d.j)r.jump=true; if(d.d)r.dash=true; if(d.s)r.special=true; }
     else if(d.t==='st'){ const t=Date.now(); if(t-(pr.stT||0)>1000&&STAMPS[d.i]){ pr.stT=t; const n=pr.nm||'友達'; showStamp(n,d.i); stBroadcast(n,d.i); } }
     else if(d.t==='rdy'){ pr.rdy=!!d.v; renderLobby(); lobbyBroadcast(); }
-    else if(d.t==='pick'){ if(typeof d.rt==='number')pr.rt=Math.max(0,Math.min(5000,d.rt|0)); if(typeof d.nm==='string'&&d.nm)pr.nm=d.nm.slice(0,10); if(CH[d.c]){ if(pr.key!==d.c)pr.rdy=false; pr.key=d.c; if(pr.late&&pr.f&&pr.f.peer===pr){ pr.f.setChar(pr.key,AF.some(o=>o!==pr.f&&o.key===pr.key)); setNames(); } else if(net.mode==='duel'){ sel.guest=d.c; } else updateLobby(); renderLobby(); lobbyBroadcast(); } }
+    else if(d.t==='pick'){ if(typeof d.sk==='string'&&/^[0-9]-[0-9]$|^$/.test(d.sk))pr.sk=d.sk; if(typeof d.rt==='number')pr.rt=Math.max(0,Math.min(5000,d.rt|0)); if(typeof d.nm==='string'&&d.nm)pr.nm=d.nm.slice(0,10); if(CH[d.c]){ if(pr.key!==d.c)pr.rdy=false; pr.key=d.c; if(pr.late&&pr.f&&pr.f.peer===pr){ pr.f.setChar(pr.key,AF.some(o=>o!==pr.f&&o.key===pr.key)); setNames(); } else if(net.mode==='duel'){ sel.guest=d.c; } else updateLobby(); renderLobby(); lobbyBroadcast(); } }
     else if(d.t==='again'&&game.state==='mend'){ $('resS').textContent='友達も再戦を待っています'; }
   });
   conn.on('close',()=>peerLost(pr)); conn.on('error',()=>peerLost(pr));
@@ -898,7 +948,7 @@ function joinRoom(code,pw,spec){
   const to=setTimeout(()=>{ if(!net.connected&&net.peer===peer){ setOnMsg('つながりませんでした。コードを確認してもう一度。'); netReset(); } },15000);
   peer.on('open',()=>{
     const conn=peer.connect(PFX+code,{reliable:true,serialization:'json'}); net.conn=conn;
-    const op=()=>{ clearTimeout(to); net.connected=true; if(spec){ LOC=FS[0]; setOnMsg('観戦席につながりました…'); try{ conn.send({t:'spec',pw:pw,nm:fbName()}); }catch(e){} return; } LOC=FS[1]; setOnMsg('つながりました！開始を待っています…'); try{ conn.send({t:'pick',c:sel.me,pw:pw,nm:fbName(),rt:myRt()}); }catch(e){} };
+    const op=()=>{ clearTimeout(to); net.connected=true; if(spec){ LOC=FS[0]; setOnMsg('観戦席につながりました…'); try{ conn.send({t:'spec',pw:pw,nm:fbName()}); }catch(e){} return; } LOC=FS[1]; setOnMsg('つながりました！開始を待っています…'); try{ conn.send({t:'pick',c:sel.me,pw:pw,nm:fbName(),rt:myRt(),sk:equippedStr()}); }catch(e){} };
     if(conn.open)op(); else conn.on('open',op);
     conn.on('data',guestData); conn.on('close',netLost); conn.on('error',netLost);
   });
@@ -909,7 +959,7 @@ function remoteInput(f){
   const o={mx:r.mx,mz:r.mz,attack:r.attack,launch:r.launch,jump:r.jump,dash:r.dash,special:r.special,attackHeld:r.attackHeld};
   r.attack=r.launch=r.jump=r.dash=r.special=false; return o;
 }
-function snapF(f){ return {x:rd2(f.pos.x),y:rd2(f.pos.y),z:rd2(f.pos.z),r:rd2(f.yaw),vx:rd2(f.vel.x),vy:rd2(f.vel.y),vz:rd2(f.vel.z),k:f.key,al:f.alt?1:0,s:f.state,a:(f.atk?f.atk.name:''),t:rd2(f.st),h:rd2(f.hp),g:rd2(f.gauge),f:rd2(f.flash),w:f.win?1:0,c:f.combo,cd:rd2(f.comboDmg),dd:f.dead?1:0,q:f.scl||1}; }
+function snapF(f){ return {x:rd2(f.pos.x),y:rd2(f.pos.y),z:rd2(f.pos.z),r:rd2(f.yaw),vx:rd2(f.vel.x),vy:rd2(f.vel.y),vz:rd2(f.vel.z),k:f.key,al:f.alt?1:0,s:f.state,a:(f.atk?f.atk.name:''),t:rd2(f.st),h:rd2(f.hp),g:rd2(f.gauge),f:rd2(f.flash),w:f.win?1:0,c:f.combo,cd:rd2(f.comboDmg),dd:f.dead?1:0,q:f.scl||1,sk:f.skinStr||''}; }
 function netTick(rdt){
   if(!net.connected&&!(net.role==='host'&&net.specs.length))return;
   if(net.role==='host'){
@@ -959,7 +1009,8 @@ function playEv(e){
   }
 }
 function applyF(f,d,dt){
-  if(d.k&&(f.key!==d.k||f.alt!==!!d.al))f.setChar(d.k,!!d.al);
+  const sk=d.sk||'', skCh=((f.skinStr||'')!==sk); if(skCh)f.skinStr=sk;
+  if(d.k&&(f.key!==d.k||f.alt!==!!d.al||skCh))f.setChar(d.k,!!d.al,skCh);
   const k=damp(20,dt),dx=d.x-f.pos.x,dy=d.y-f.pos.y,dz=d.z-f.pos.z;
   const swSp=(f._ss!==d.s)&&(d.s==='special'||f._ss==='special');
   if(dx*dx+dy*dy+dz*dz>9||swSp){ f.pos.set(d.x,d.y,d.z); } else { f.pos.x+=dx*k; f.pos.y+=dy*k; f.pos.z+=dz*k; }
@@ -975,7 +1026,7 @@ function applyF(f,d,dt){
   f.pose(dt);
 }
 function onGuestState(s){
-  if(s==='intro'){ game.recDone=false; rec.fr.length=0; }
+  if(s==='intro'){ game.recDone=false; game.ecoDone=false; rec.fr.length=0; }
   if(s==='intro'||((s==='fight'||s==='rend')&&!$('menu').hidden)){ $('menu').hidden=true; $('result').hidden=true; $('hud').hidden=false; $('touch').hidden=!!net.spec; $('pause').hidden=false; clearPressed(); setNames(); setWins(); }
   else if(s==='mend'){ if(game.mode==='br')showResult(isWinner()); else showResult((LOC===P)?game.pw>=rules.win:game.ew>=rules.win); }
 }
@@ -1859,10 +1910,10 @@ function buildModel(c){
 }
 
 class Fighter{
-  setChar(key,alt){
-    alt=!!alt; if(this.m&&this.key===key&&this.alt===alt)return;
+  setChar(key,alt,force){
+    alt=!!alt; if(this.m&&this.key===key&&this.alt===alt&&!force)return;
     const ch=CH[key]; if(this.m)scene.remove(this.m.root);
-    this.key=key; this.alt=alt; this.ch=ch; this.color=ch.glow; this.m=buildModel(Object.assign({},ch.model,alt?ch.alt:{})); scene.add(this.m.root);
+    const sk=skinParse(this.skinStr); this.key=key; this.alt=alt; this.ch=ch; this.color=sk.t?TRAILS[sk.t][2]:ch.glow; this.m=buildModel(Object.assign({},ch.model,alt?ch.alt:{},sk.o?OUTFITS[sk.o][2]:{})); scene.add(this.m.root);
   }
   constructor(id,key,idx){
     this.id=id; this.idx=idx; this.active=(idx<2); this.ctrl='cpu'; this.peer=null; this.m=null; this.setChar(key,false);
@@ -2299,7 +2350,7 @@ function startMatch(){
   const rk=(rk0||(hostMode&&net.rank))&&!tr; sel.rank=false; game.rank=rk; game.cpuLv=-1;
   if(rk){ const hs=[myRt()]; if(hostMode)for(const p of net.peers)if(p.ready)hs.push(typeof p.rt==='number'?p.rt:1000); game.cpuLv=rtToLv(hs.reduce((a,b)=>a+b,0)/hs.length); if(!game.rulesBak)game.rulesBak=Object.assign({},rules); Object.assign(rules,{win:2,time:60,gm:1,dm:1}); }
   fbRoomSync();
-  game.dr=(hostMode||net.role!=='guest')&&sel.daily&&!tr&&!rk?todayRule():-1; game.recDone=false;
+  game.dr=(hostMode||net.role!=='guest')&&sel.daily&&!tr&&!rk?todayRule():-1; game.recDone=false; game.ecoDone=false;
   { const D=DAILY[game.dr]||{}; RX.dm=D.dm||1; RX.gm=D.gm||1; RX.spd=D.spd||1; RX.grav=D.grav||1; GRAV=32*RX.grav; }
   setMode(mode,n); setTeam(team,coop); LOC=P; $('lobby').hidden=true;
   for(const f of FS){ f.ctrl='cpu'; f.peer=null; f.speedMul=1; f.S=null; f.lastBy=null; } game.t0=performance.now(); game.rs=null;
@@ -2449,7 +2500,7 @@ function renderResult(rs,won,rc){
   const rows=(rs&&rs.r)?rs.r.slice():[]; rows.sort((a,b)=>(b[8]-a[8])||(b[3]-a[3]));
   const maxD=Math.max(1,...rows.map(r=>r[3])), mvp=rows.reduce((m,r)=>(r[3]>(m?m[3]:0)?r:m),null), cmb=rows.reduce((m,r)=>(r[6]>(m?m[6]:0)?r:m),null), kos=rows.reduce((m,r)=>(r[5]>(m?m[5]:0)?r:m),null);
   const chips=$('resChips'); chips.textContent=''; const chip=t=>{ const e=document.createElement('span'); e.textContent=t; chips.appendChild(e); };
-  if(rc&&rc.nb)chip('最高連勝を更新！'); if(rc&&rc.nc)chip('協力 WAVE の最高記録！'); if(rc&&rc.streak>=3)chip(rc.streak+'連勝中！'); if(mvp&&mvp[3]>0&&rows.length>2)chip('MVP：'+mvp[1]);
+  if(rc&&rc.eco){ chip('+'+rc.eco.coin+' コイン'); if(rc.eco.done)chip('ミッション達成！（ホームで受け取り）'); } if(rc&&rc.nb)chip('最高連勝を更新！'); if(rc&&rc.nc)chip('協力 WAVE の最高記録！'); if(rc&&rc.streak>=3)chip(rc.streak+'連勝中！'); if(mvp&&mvp[3]>0&&rows.length>2)chip('MVP：'+mvp[1]);
   const tb=$('resTbl'); tb.textContent=''; const h=document.createElement('div'); h.className='rr h'; h.innerHTML='<span></span><span>なまえ</span><span>与えたダメージ</span><span class="n c-t">受けた</span><span class="n">KO</span><span class="n">コンボ</span><span class="n c-s">必殺</span>'; tb.appendChild(h);
   rows.forEach((r,i)=>{ const d=document.createElement('div'); d.className='rr'+(r[8]?' w':'')+((LOC&&r[0]===LOC.idx)?' me':''); d.style.setProperty('--c',SLOTC[r[0]]||'#aaa'); d.style.animationDelay=(0.5+i*0.14)+'s';
     const rk=document.createElement('span'); rk.className='rk'; rk.textContent=(i+1);
@@ -2479,6 +2530,7 @@ function showResult(localWon){
     $('resT').textContent=localWon?'勝利':'敗北'; $('resS').textContent=w.ch.name+'の勝ち　'+ls+' - '+rs2;
   }
   if(net.spec){ const wn=(rs&&rs.r)?rs.r.filter(r=>r[8]).map(r=>r[1]):[]; $('resT').textContent='決着'; if(wn.length)$('resS').textContent=wn.join('・')+' の勝ち'; localWon=true; }
+  if(rc&&!game.ecoDone){ game.ecoDone=true; rc.eco=ecoApply(rs,localWon,!!game.rank); }
   renderResult(rs,localWon,rc);
   $('againBtn').hidden=!!net.spec; $('hlBtn').hidden=(rec.fr.length<20);
   $('againBtn').textContent=(net.role==='guest')?'再戦を待つ':'もう一戦'; $('menuBtn').textContent=net.spec?'ルームを出る':((net.role!=='off')?'待機画面へ':'メニューへ');
@@ -2546,7 +2598,7 @@ function frame(now){
   requestAnimationFrame(frame);
   const rdt=Math.min(0.05,Math.max(0,(now-last)/1000)); last=now; worldT+=rdt;
   netTick(rdt); refreshView(); perfTick(rdt);
-  if((stAcc+=rdt)>0.4){ stAcc=0; stVis(); }
+  if((stAcc+=rdt)>0.4){ stAcc=0; stVis(); skinSync(); }
   if(game.replay){ replayStep(rdt); if(game.replay){ updateFx(rdt); updateParticles(rdt); updatePetals(rdt,worldT); cineFx(); const sv=game.state; game.state='fight'; updateCamera(rdt); game.state=sv; renderer.render(scene,camera); return; } }
   { rec.acc+=rdt; if(rec.acc>=0.033){ rec.acc=0; if(net.role!=='guest'&&(game.state==='fight'||game.state==='rend')){ const cn=game.cine?AF.indexOf(game.cine)+1:0, ct=(game.cine&&game.cine.spTarget)?AF.indexOf(game.cine.spTarget):-1; recPush(AF.map(snapF),{cn:cn,ct:ct},rec.ev); rec.ev=[]; } else if(game.state!=='fight'&&game.state!=='rend')rec.ev.length=0; } }
   let dt=rdt*timeScale;
@@ -2599,7 +2651,7 @@ document.querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click',()=>
 function selectChar(k){
   sel.me=k; chLabel(); document.querySelectorAll('[data-ch]').forEach(x=>x.classList.toggle('on',x.getAttribute('data-ch')===k));
   $('chNote').textContent=CH[k].name+'：'+CH[k].note; if(game.state==='menu')menuChars(); if(net.role==='host'&&game.state==='menu'){ renderLobby(); lobbyBroadcast(); }
-  if(net.role==='guest'&&net.connected&&(!net.snap||net.snap.g.s==='menu')){ try{ net.conn.send({t:'pick',c:k,nm:fbName(),rt:myRt()}); }catch(e){} }
+  if(net.role==='guest'&&net.connected&&(!net.snap||net.snap.g.s==='menu')){ try{ net.conn.send({t:'pick',c:k,nm:fbName(),rt:myRt(),sk:equippedStr()}); }catch(e){} }
 }
 document.querySelectorAll('[data-ch]').forEach(b=>b.addEventListener('click',()=>{ audioInit(); sfx('ui'); selectChar(b.getAttribute('data-ch')); }));
 $('chNote').textContent=CH[sel.me].name+'：'+CH[sel.me].note;
@@ -2611,7 +2663,7 @@ $('recBtn').addEventListener('click',()=>{ audioInit(); sfx('ui'); recRender(); 
 document.querySelectorAll('[data-rk]').forEach(b=>b.addEventListener('click',()=>{ sfx('ui'); rankKey=b.getAttribute('data-rk'); document.querySelectorAll('[data-rk]').forEach(x=>x.classList.toggle('on',x===b)); rankLoad(); }));
 $('frAdd').addEventListener('click',()=>{ sfx('ui'); frAdd(); });
 $('recClose').addEventListener('click',()=>{ sfx('ui'); $('rec').hidden=true; });
-$('recReset').addEventListener('click',()=>{ const b=$('recReset'); if(b.textContent==='戦績を消す'){ b.textContent='本当に消す？もう一度押す'; return; } REC=null; try{ localStorage.removeItem('sakurasen_rec'); }catch(e){} recLoad(); recSave(); recRender(); b.textContent='戦績を消す'; });
+$('recReset').addEventListener('click',()=>{ const b=$('recReset'); if(b.textContent==='戦績を消す'){ b.textContent='本当に消す？もう一度押す'; return; } const keep=REC?{cn:REC.cn,sk:REC.sk,eq:REC.eq,ms:REC.ms}:{}; REC=null; try{ localStorage.removeItem('sakurasen_rec'); }catch(e){} recLoad(); Object.assign(REC,keep); recSave(); recRender(); b.textContent='戦績を消す'; });
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{ audioInit(); sfx('ui'); let g=b.getAttribute('data-go'); if(g==='home'&&net.role!=='off'&&game.state==='menu'&&b.closest('.pg')&&['rules','chars'].indexOf(b.closest('.pg').getAttribute('data-pg'))>=0)g='lobby'; goPage(g); }));
 document.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{ audioInit(); sfx('ui'); const k=b.getAttribute('data-r'); rules[k]=parseFloat(b.getAttribute('data-v'));
   document.querySelectorAll('[data-r]').forEach(x=>{ if(x.getAttribute('data-r')===k)x.classList.toggle('on',x===b); }); }));
@@ -2664,13 +2716,16 @@ function goPage(p){
   fbWatch(); $('menu').scrollTop=0;
   if(p==='home')homeInfo();
   if(p==='rank')rankRender();
+  if(p==='mission')msRender();
+  if(p==='shop')shopRender();
+  if(p!=='shop'&&shopPrev!==null){ shopPrev=null; skinSync(); }
   if(p==='admin')admRefresh();
 }
 function rankRender(){ const b=$('rkCard'); if(!b)return; const rt=myRt(), q=rankInfo(rt), r=recLoad(), k=r.rk||[0,0]; b.style.setProperty('--c',q.c); b.textContent='';
   const mk=(c,t)=>{ const e=document.createElement(c.t); e.className=c.c||''; e.textContent=t; b.appendChild(e); return e; };
   mk({t:'div',c:'rn'},q.name); mk({t:'div',c:'rv'},'レート '+rt); const rb=document.createElement('div'); rb.className='rb'; const i=document.createElement('i'); i.style.width=q.pct+'%'; rb.appendChild(i); b.appendChild(rb);
   mk({t:'small'},q.next?('次の段位「'+q.next+'」まであと '+q.need):'最高段位です！'); mk({t:'small'},'ランク戦 '+k[0]+'勝 '+k[1]+'敗　最高レート '+(r.rtMax||rt)+'　／　いまのCPUの強さ Lv.'+lvNum(rtToLv(rt))); }
-function homeInfo(){ const t=$('tileRk'); if(t){ const q=rankInfo(myRt()); t.textContent=q.name+'　レート '+myRt(); } const e=$('homeNote'); if(e)e.textContent=sel.daily?'今日のルール：'+DAILY[todayRule()].n+'（ONで遊べます）':''; }
+function homeInfo(){ { const a=$('tileMs'), c=$('tileCn'); if(a){ const n=msClaimable(); a.textContent=n?('受け取れる報酬が '+n+' つ！'):'毎日の課題でコインをもらう'; } if(c)c.textContent='🪙 '+coinsOf()+'　色違い・技の色'; } const t=$('tileRk'); if(t){ const q=rankInfo(myRt()); t.textContent=q.name+'　レート '+myRt(); } const e=$('homeNote'); if(e)e.textContent=sel.daily?'今日のルール：'+DAILY[todayRule()].n+'（ONで遊べます）':''; }
 function chLabel(){ const n=(CH[sel.me]&&CH[sel.me].name)||''; const t=$('tileCh'); if(t)t.textContent='いま：'+n; document.querySelectorAll('.curCh').forEach(x=>{ x.textContent=n; }); }
 function syncModeUI(){ const br=(sel.mode==='br'),tm=br&&sel.team,co=br&&sel.coop; $('cntRow').hidden=(!br)||tm||co; $('startBtn').textContent=co?'CPUと協力戦':(tm?'CPUとチーム戦':(br?'CPUと乱戦':'CPUと戦う')); $('hostBtn').textContent=co?'部屋を作る（協力）':(tm?'部屋を作る（チーム戦）':(br?'部屋を作る（乱戦）':'部屋を作る')); }
 function resetOnlineForChange(){ if(net.role!=='off'){ netReset(); setOnMsg(''); $('roomCode').textContent=''; } }
