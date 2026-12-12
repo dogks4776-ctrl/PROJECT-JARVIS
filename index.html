@@ -2041,13 +2041,28 @@ const CH={
     model:{kimono:0x3a3a5a,hakama:0x14142a,obi:0xfff08a,band:0xfff08a,hair:0xfff8d0,skin:0xf1c9a5,eye:0xfff08a,glow:0xfff08a,weapon:'staff'},
     alt:{kimono:0x5a3a3a,hakama:0x2a1414},
     atk:mkAtk({dmg:0.9,dur:0.95,lunge:0.55,range:3.4,launchRange:3.1,airRange:3.3,stand:2.1,launchStand:1.9,fxd:1.9,fxs:1.2}),sp:{n:5,iv:0.15,dmg:6.5,fin:18,tFin:1.75,tEnd:2.3,name:'千鳥迅雷',pat:'ring',fx:'wide',ff:'pillar',c2:0xffffff,txt:'迅雷'}},
+  hotaru:{key:'hotaru',name:'蛍',en:'HOTARU',glow:0x9aff9a,spd:1.25,dsp:1.3,def:1.1,R:2.5,gain:1.15,
+    note:'蛍火の双苦無使い。とても素早いが打たれ弱い。必殺：蛍火乱舞',
+    model:{kimono:0x1f4a3a,hakama:0x0c1a14,obi:0x9aff9a,band:0x9aff9a,hair:0x14221a,skin:0xf1c9a5,eye:0x9aff9a,glow:0x9aff9a,weapon:'kunai',blade:0.6,dual:true},
+    alt:{kimono:0x4a3a1f,hakama:0x1a140c},
+    atk:mkAtk({dmg:0.86,dur:0.72,lunge:1.3,range:2.5,launchRange:2.6,airRange:2.9}),sp:{n:8,iv:0.1,dmg:4.6,fin:15,tFin:1.7,tEnd:2.25,name:'蛍火乱舞',pat:'spiral',fx:'petal',ff:'sakura',c2:0xd0ffd0,txt:'蛍火'}},
+  hakuro:{key:'hakuro',name:'白狼',en:'HAKURO',glow:0xcfe6ff,spd:1.02,dsp:1.0,def:1.0,R:3.3,
+    note:'銀の長刀を振るう剣客。間合いが広く、バランスが良い。必殺：白狼牙突',
+    model:{kimono:0xdfe6f0,hakama:0x2a3248,obi:0x7a8aa8,band:0xcfe6ff,hair:0xe8eef8,skin:0xf1c9a5,eye:0xcfe6ff,glow:0xcfe6ff,weapon:'katana',blade:1.2},
+    alt:{kimono:0x2a3248,hakama:0x10141f},
+    atk:mkAtk({dmg:1.02,dur:0.95,lunge:0.8,range:3.3,launchRange:3.1,airRange:3.3,stand:2.1,launchStand:1.9}),sp:{n:4,iv:0.17,dmg:8,fin:20,tFin:1.75,tEnd:2.3,name:'白狼牙突',pat:'line',fx:'pierce',ff:'nova',c2:0xffffff,txt:'牙突'}},
+  genbu:{key:'genbu',name:'玄武',en:'GENBU',glow:0x4aa86a,spd:0.82,dsp:0.8,def:0.78,R:3.1,size:1.2,
+    note:'亀甲の大鎧を着た武僧。動きは遅いが、とても打たれ強い。必殺：玄武震',
+    model:{kimono:0x2a5a42,hakama:0x10241a,obi:0xc9b060,band:0x4aa86a,hair:0x14151f,skin:0xc9906a,eye:0x9aff9a,glow:0x4aa86a,weapon:'kanabo',size:1.2},
+    alt:{kimono:0x5a4a2a,hakama:0x241c10},
+    atk:mkAtk({dmg:1.25,dur:1.28,kb:1.4,lunge:0.6,range:3.1,launchRange:3.1,airRange:3.2,fxd:1.2,fxs:1.3}),sp:{n:3,iv:0.3,dmg:10.5,fin:24,tFin:1.8,tEnd:2.4,name:'玄武震',pat:'above',fx:'quake',ff:'nova',c2:0xb0ffc8,txt:'玄武'}},
   arashi:{key:'arashi',name:'嵐',en:'ARASHI',glow:0x9aff6a,spd:1.22,dsp:1.35,def:1.0,R:2.6,
     note:'疾風の剣士。最速の移動で斬り込む。必殺：疾風千裂',
     model:{kimono:0x2a4a3a,hakama:0x14201a,obi:0x9aff6a,band:0x9aff6a,hair:0x14302a,skin:0xe6bd98,eye:0x9aff6a,glow:0x9aff6a,weapon:'katana',blade:0.95,scarf:0x9aff6a},
     alt:{kimono:0x4a2a5a,hakama:0x20143a},
     atk:mkAtk({dmg:0.95,dur:0.72,lunge:1.35,range:2.7,launchRange:2.7,airRange:2.9}),sp:{n:8,iv:0.1,dmg:4.5,fin:14,tFin:1.75,tEnd:2.3,name:'疾風千裂',pat:'line',fx:'pierce',ff:'cross',c2:0xd0ffb0,txt:'疾風'}}
 };
-const CHKEYS=['nagi','onimaru','kage','mio','raiga','momiji','gantetsu','kitsune','tsukikage','hisame','homura','hisui','miyabi','arashi','soryu','tesshin','tsubaki','yasha','chidori'];
+const CHKEYS=['nagi','onimaru','kage','mio','raiga','momiji','gantetsu','kitsune','tsukikage','hisame','homura','hisui','miyabi','arashi','soryu','tesshin','tsubaki','yasha','chidori','hotaru','hakuro','genbu'];
 function buildModel(c){
   curMats=[];
   const root=new T.Group(), model=new T.Group(); model.rotation.order='YXZ'; root.add(model);
