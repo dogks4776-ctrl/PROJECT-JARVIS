@@ -390,6 +390,8 @@ html{color-scheme:dark}
       <div class="row"><span class="lab">時間帯</span><button class="btn on" data-a="t" data-v="auto">ステージのまま</button><button class="btn" data-a="t" data-v="asa">朝</button><button class="btn" data-a="t" data-v="hiru">昼</button><button class="btn" data-a="t" data-v="yu">夕</button><button class="btn" data-a="t" data-v="yoru">夜</button></div>
       <div class="row"><span class="lab">天気</span><button class="btn on" data-a="w" data-v="auto">ステージのまま</button><button class="btn" data-a="w" data-v="clear">晴れ</button><button class="btn" data-a="w" data-v="rain">雨</button><button class="btn" data-a="w" data-v="snow">雪</button><button class="btn" data-a="w" data-v="fog">霧</button></div>
       <div class="tip">オンラインでも、変えた見た目はあなたの画面にだけ反映されます。</div>
+      <div class="oh tc" style="font-size:14px;margin-top:14px">操作ボタンの大きさ（タッチ操作）</div>
+      <div class="row tc"><span class="lab">右のボタン</span><button class="btn" data-tz="0.8">小</button><button class="btn on" data-tz="1">中</button><button class="btn" data-tz="1.2">大</button></div>
       <div class="oh" style="font-size:14px;margin-top:14px">音量（自分の端末だけ）</div>
       <div class="row"><span class="lab">BGM</span><button class="btn" data-au="bgm" data-v="0">なし</button><button class="btn" data-au="bgm" data-v="0.5">小</button><button class="btn on" data-au="bgm" data-v="1">中</button><button class="btn" data-au="bgm" data-v="1.5">大</button></div>
       <div class="row"><span class="lab">効果音</span><button class="btn" data-au="se" data-v="0.5">小</button><button class="btn on" data-au="se" data-v="1">中</button><button class="btn" data-au="se" data-v="1.5">大</button></div>
@@ -1703,6 +1705,9 @@ function applyAtmos(S){
   paintSky(s1,s2); scene.fog.color.set(fg); scene.fog.near=fn; scene.fog.far=ff; hemi.intensity=hi; keyLight.intensity=ki;
   if(world.stars)world.stars.visible=(tp?!tp.day:!S.day)&&(w==='auto'||w==='clear'); if(w==='auto'&&tp&&world.clouds)world.clouds.visible=!!S.clouds;
 }
+function tzApply(v){ const b=$('btns'); if(b){ b.style.transform=(v===1)?'':'scale('+v+')'; b.style.transformOrigin='100% 100%'; } }
+function tzInit(){ let v=1; try{ const a=parseFloat(localStorage.getItem('sakurasen_tz')); if(a>=0.7&&a<=1.4)v=a; }catch(e){}
+  tzApply(v); document.querySelectorAll('[data-tz]').forEach(b=>{ const k=parseFloat(b.dataset.tz); b.classList.toggle('on',k===v); b.addEventListener('click',()=>{ audioInit(); sfx('ui'); try{ localStorage.setItem('sakurasen_tz',String(k)); }catch(e){} tzApply(k); document.querySelectorAll('[data-tz]').forEach(x=>x.classList.toggle('on',x===b)); }); }); }
 function audInit(){ document.querySelectorAll('[data-au]').forEach(b=>{ const k=b.dataset.au; b.classList.toggle('on',AUD[k]===parseFloat(b.dataset.v)); b.addEventListener('click',()=>{ audioInit(); AUD[k]=parseFloat(b.dataset.v); try{ localStorage.setItem('sakurasen_aud',JSON.stringify(AUD)); }catch(e){} document.querySelectorAll('[data-au="'+k+'"]').forEach(x=>x.classList.toggle('on',x===b)); sfx('ui'); }); }); }
 function atmInit(){ document.querySelectorAll('[data-a]').forEach(b=>{ const k=b.dataset.a; b.classList.toggle('on',ATM[k]===b.dataset.v); b.addEventListener('click',()=>{ audioInit(); sfx('ui'); ATM[k]=b.dataset.v; try{ localStorage.setItem('sakurasen_atm',JSON.stringify(ATM)); }catch(e){} document.querySelectorAll('[data-a="'+k+'"]').forEach(x=>x.classList.toggle('on',x===b)); try{ setStage(curStage,curBig); }catch(e){} }); }); }
 
@@ -2977,7 +2982,7 @@ muteBtn.addEventListener('click',()=>{ muted=!muted; audioInit(); if(master)mast
 window.addEventListener('keydown',e=>{ if(e.code==='Escape'&&(game.state==='fight'||game.state==='intro'))leaveOnline(); });
 
 P=new Fighter('P','nagi',0); E=new Fighter('E','onimaru',1); FS=[P,E,new Fighter('F3','mio',2),new Fighter('F4','kage',3)]; for(let i=4;i<10;i++)FS.push(new Fighter('N'+i,'nagi',i)); AF=[P,E]; LOC=P; OPP=E;
-try{ atmInit(); audInit(); }catch(e){}
+try{ atmInit(); audInit(); tzInit(); }catch(e){}
 showMenu();
 if(!FB_CONFIG)$('gate').hidden=true; else { try{ fbInit(); }catch(e){} }
 $('loading').style.display='none';
