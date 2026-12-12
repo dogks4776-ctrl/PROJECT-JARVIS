@@ -398,10 +398,11 @@ html{color-scheme:dark}
       <div class="oh tc" style="font-size:14px;margin-top:14px">操作ボタンの大きさ（タッチ操作）</div>
       <div class="row tc"><span class="lab">右のボタン</span><button class="btn" data-tz="0.8">小</button><button class="btn on" data-tz="1">中</button><button class="btn" data-tz="1.2">大</button></div>
       <div class="oh" style="font-size:14px;margin-top:14px">視点（カメラ）</div>
-      <div class="tip">戦闘中、画面の何もない所をドラッグすると、視点を動かせます（フリー方式では、軽くタップすると相手の方へ向き直します）。</div>
+      <div class="tip">戦闘中、画面の何もない所をドラッグすると、視点を動かせます（フリー方式では、軽くタップすると相手の方へ向き直します）。<br>※は「相手を追う」方式のときだけ使われます。</div>
       <div class="row"><span class="lab">カメラ方式</span><button class="btn on" data-cam="mode" data-v="1">フリー（三人称）</button><button class="btn" data-cam="mode" data-v="0">相手を追う</button></div>
-      <div class="row"><span class="lab">相手への追尾</span><button class="btn on" data-cam="fol" data-v="5">強い</button><button class="btn" data-cam="fol" data-v="2">弱い</button></div>
-      <div class="row"><span class="lab">手を離すと</span><button class="btn on" data-cam="ret" data-v="1">元に戻る</button><button class="btn" data-cam="ret" data-v="0">そのまま</button></div>
+      <div class="row"><span class="lab">追う強さ※</span><button class="btn on" data-cam="fol" data-v="5">強い</button><button class="btn" data-cam="fol" data-v="2">弱い</button></div>
+      <div class="row"><span class="lab">離すと※</span><button class="btn on" data-cam="ret" data-v="1">元に戻る</button><button class="btn" data-cam="ret" data-v="0">そのまま</button></div>
+      <div class="row"><span class="lab">視点の速さ</span><button class="btn" data-cam="sens" data-v="0.6">ゆっくり</button><button class="btn on" data-cam="sens" data-v="1">ふつう</button><button class="btn" data-cam="sens" data-v="1.6">はやい</button></div>
       <div class="row"><span class="lab">ドラッグの向き</span><button class="btn on" data-cam="inv" data-v="1">通常</button><button class="btn" data-cam="inv" data-v="-1">反転</button></div>
       <div class="oh" style="font-size:14px;margin-top:14px">音量（自分の端末だけ）</div>
       <div class="row"><span class="lab">BGM</span><button class="btn" data-au="bgm" data-v="0">なし</button><button class="btn" data-au="bgm" data-v="0.5">小</button><button class="btn on" data-au="bgm" data-v="1">中</button><button class="btn" data-au="bgm" data-v="1.5">大</button></div>
@@ -2805,19 +2806,19 @@ function separate(){
 
 /* ---------- camera ---------- */
 const cam={pos:new T.Vector3(0,6,-14),look:new T.Vector3(0,1.5,0)};
-const CAMV={yaw:0,pitch:0,hold:0,id:-1,lx:0,ly:0,ret:1,fol:5,inv:1,mode:1,fyaw:0,fpitch:0.05,init:true,snap:0,t0:0,x0:0,y0:0};
-try{ const a=JSON.parse(localStorage.getItem('sakurasen_cam')||'null'); if(a){ if(a.ret===0||a.ret===1)CAMV.ret=a.ret; if(a.fol>0&&a.fol<=8)CAMV.fol=a.fol; if(a.inv===1||a.inv===-1)CAMV.inv=a.inv; if(a.mode===0||a.mode===1)CAMV.mode=a.mode; } }catch(e){}
+const CAMV={yaw:0,pitch:0,hold:0,id:-1,lx:0,ly:0,ret:1,fol:5,inv:1,sens:1,mode:1,fyaw:0,fpitch:0.05,init:true,snap:0,t0:0,x0:0,y0:0};
+try{ const a=JSON.parse(localStorage.getItem('sakurasen_cam')||'null'); if(a){ if(a.ret===0||a.ret===1)CAMV.ret=a.ret; if(a.fol>0&&a.fol<=8)CAMV.fol=a.fol; if(a.inv===1||a.inv===-1)CAMV.inv=a.inv; if(a.mode===0||a.mode===1)CAMV.mode=a.mode; if(a.sens>=0.4&&a.sens<=2.5)CAMV.sens=a.sens; } }catch(e){}
 function camPtrInit(){
   const bad=t=>t&&t.closest&&t.closest('.tb,#stick,#pause,#menu,#result,#trHud,#trGuide,#gate,button,input,select,a,textarea');
   const live=()=>game.state!=='menu'&&game.state!=='mend'&&!game.cine;
   window.addEventListener('pointerdown',e=>{ if(CAMV.id>=0||!live()||bad(e.target))return; CAMV.id=e.pointerId; CAMV.lx=e.clientX; CAMV.ly=e.clientY; CAMV.x0=e.clientX; CAMV.y0=e.clientY; CAMV.t0=performance.now(); CAMV.hold=2.2; });
-  window.addEventListener('pointermove',e=>{ if(e.pointerId!==CAMV.id)return; const dx=e.clientX-CAMV.lx, dy=e.clientY-CAMV.ly; CAMV.lx=e.clientX; CAMV.ly=e.clientY; CAMV.hold=2.2;
+  window.addEventListener('pointermove',e=>{ if(e.pointerId!==CAMV.id)return; const dx=(e.clientX-CAMV.lx)*CAMV.sens, dy=(e.clientY-CAMV.ly)*CAMV.sens; CAMV.lx=e.clientX; CAMV.ly=e.clientY; CAMV.hold=2.2;
     if(CAMV.mode===1){ CAMV.fyaw-=dx*0.006*CAMV.inv; CAMV.fpitch=clamp(CAMV.fpitch-dy*0.005*CAMV.inv,-0.5,0.95); CAMV.snap=0; }
     else{ CAMV.yaw=clamp(CAMV.yaw-dx*0.006*CAMV.inv,-1.7,1.7); CAMV.pitch=clamp(CAMV.pitch-dy*0.005*CAMV.inv,-0.55,0.95); } });
   const up=e=>{ if(e.pointerId===CAMV.id){ CAMV.id=-1; CAMV.hold=CAMV.ret?1.2:1e9; if(CAMV.mode===1&&e.type==='pointerup'&&performance.now()-CAMV.t0<260&&Math.hypot(e.clientX-CAMV.x0,e.clientY-CAMV.y0)<12)CAMV.snap=0.6; } };
   window.addEventListener('pointerup',up); window.addEventListener('pointercancel',up);
   document.querySelectorAll('[data-cam]').forEach(b=>{ const k=b.dataset.cam, v=parseFloat(b.dataset.v); b.classList.toggle('on',CAMV[k]===v);
-    b.addEventListener('click',()=>{ audioInit(); sfx('ui'); CAMV[k]=v; try{ localStorage.setItem('sakurasen_cam',JSON.stringify({ret:CAMV.ret,fol:CAMV.fol,inv:CAMV.inv,mode:CAMV.mode})); }catch(e){} document.querySelectorAll('[data-cam="'+k+'"]').forEach(x=>x.classList.toggle('on',x===b)); }); });
+    b.addEventListener('click',()=>{ audioInit(); sfx('ui'); CAMV[k]=v; try{ localStorage.setItem('sakurasen_cam',JSON.stringify({ret:CAMV.ret,fol:CAMV.fol,inv:CAMV.inv,mode:CAMV.mode,sens:CAMV.sens})); }catch(e){} document.querySelectorAll('[data-cam="'+k+'"]').forEach(x=>x.classList.toggle('on',x===b)); }); });
 }
 let menuT=0,showAcc=0,showK=-1;
 const _v=new T.Vector3(),_w=new T.Vector3();
