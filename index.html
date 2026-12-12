@@ -69,7 +69,8 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}#hud,#touch,#t
 #vig{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(ellipse at center,transparent 38%,#000d 100%)}
 #menu{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-start;gap:10px;box-sizing:border-box;padding:24px max(28px,env(safe-area-inset-right,0px)) 24px max(32px,env(safe-area-inset-left,0px));background:linear-gradient(90deg,#0a0f24f0 0%,#0a0f24b0 42%,#0a0f2400 78%);overflow:auto}
 #menu::before,#menu::after{content:'';flex:1 1 0;min-height:0}
-#menu h1{margin:0;font-family:var(--serif);font-weight:800;font-size:clamp(60px,11vw,118px);letter-spacing:.08em;line-height:1;color:var(--moon);text-shadow:0 0 36px #ff9fc277,0 5px 0 #0008}
+#menu.nh::before{flex:0 0 0}
+#menu h1{margin:0;font-family:var(--serif);font-weight:800;font-size:clamp(52px,min(11vw,10.5vh),118px);letter-spacing:.08em;line-height:1;color:var(--moon);text-shadow:0 0 36px #ff9fc277,0 5px 0 #0008}
 #menu .sub{font-size:14px;letter-spacing:.42em;color:var(--sakura);margin-top:-6px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .lab{font-size:12px;letter-spacing:.3em;opacity:.7;min-width:5.5em}
@@ -100,6 +101,10 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}#hud,#touch,#t
 #stBox{position:fixed;left:50%;top:max(70px,env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:61;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;width:min(90vw,420px)}#stBox div{padding:7px 16px;border-radius:99px;background:#0a0f24ee;border:2px solid #ffb7d0;font-size:15px;font-weight:800;letter-spacing:.06em;animation:stIn .25s cubic-bezier(.2,1.6,.4,1) both;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#stBox div small{font-size:11px;opacity:.75;margin-right:8px;font-weight:600}@keyframes stIn{from{opacity:0;transform:scale(.6) translateY(-10px)}to{opacity:1;transform:none}}
 #rkCard{width:100%;padding:14px;border-radius:12px;background:#141a38e8;border:2px solid var(--c,#ffd27a);text-align:center;--c:#ffd27a}#rkCard .rn{font-family:var(--serif);font-size:44px;font-weight:900;color:var(--c);letter-spacing:.1em}#rkCard .rv{font-size:20px;font-weight:800;margin:2px 0 8px}#rkCard .rb{height:12px;border-radius:6px;background:#ffffff1a;overflow:hidden;margin:6px 0}#rkCard .rb i{display:block;height:100%;background:var(--c);transition:width .8s}#rkCard small{display:block;opacity:.8;font-size:12px;letter-spacing:.06em;line-height:1.7}
 #resRk{width:100%;padding:12px;border-radius:12px;background:#141a38f0;border:2px solid var(--c,#ffd27a);text-align:center;--c:#ffd27a;animation:rsFade .6s 1.2s both}#resRk:empty{display:none}#resRk .rn{font-family:var(--serif);font-size:26px;font-weight:900;color:var(--c);letter-spacing:.1em}#resRk .rv{font-size:17px;font-weight:800}#resRk .up{display:inline-block;margin-top:4px;padding:3px 14px;border-radius:99px;background:linear-gradient(90deg,#ff9fc2,#ffd27a);color:#2a0a18;font-weight:900;letter-spacing:.14em}#resRk .dn{opacity:.8;margin-top:4px;font-size:13px}#resRk .rb{height:10px;border-radius:5px;background:#ffffff1a;overflow:hidden;margin:6px 0}#resRk .rb i{display:block;height:100%;background:var(--c)}
+.rkb .btn.start{font-size:16px;letter-spacing:.2em;padding:10px 22px;display:flex;flex-direction:column;align-items:center;gap:2px}.rkb small{font-size:11px;letter-spacing:.06em;font-weight:700}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs .btn{padding:8px 16px;font-size:14px;letter-spacing:.1em}.tabOff{display:none!important}
+#bpBox{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:min(1040px,100%)}#bpBox .mc{padding:7px 10px}#bpBox .mc b{font-size:14px}#bpBox .btn{padding:6px 12px;font-size:12px;letter-spacing:.06em}#bpHead{width:min(1040px,100%);box-sizing:border-box}
+#shopBox{width:min(640px,100%)}#shopBox .si{padding:6px 10px}#shopBox .btn{padding:6px 12px;font-size:13px}
+@media (max-width:640px){#bpBox{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#bpBox .mc{padding:6px 8px;gap:2px 6px}#bpBox .mc b{font-size:12px;letter-spacing:0}#bpBox .mc small{font-size:10px;display:block;margin-top:1px}#bpBox .mc b{display:block}.row{gap:6px}#setup .btn,.pg .row .btn:not(.start):not(.back){padding:7px 12px;font-size:13px;letter-spacing:.04em}.btn.start{font-size:17px;padding:11px 26px;letter-spacing:.3em}.lab{min-width:4.2em;letter-spacing:.15em}.pgh{margin-bottom:0}#menu{gap:6px;padding-top:16px;padding-bottom:12px}.osec{padding:8px 10px;margin:4px 0}#bpBox .btn{padding:5px 8px;font-size:11px;letter-spacing:0}.pg[data-pg=pass] .tip{display:none}.coinBar{font-size:13px;letter-spacing:0;margin:0}#bpHead{padding:6px 10px!important;gap:4px 8px!important}#bpHead .btn{padding:5px 8px!important;font-size:12px!important}#bpBox .mc{padding:3px 6px!important}#bpBox .mc b{letter-spacing:-.02em}#bpBox{gap:5px}}
 .coinBar{font-size:20px;font-weight:800;letter-spacing:.08em;margin:4px 0;color:#ffd27a}#msBox,#shopBox{display:flex;flex-direction:column;gap:8px;width:min(560px,100%)}.shh{margin-top:8px;font-size:12px;letter-spacing:.2em;color:#ffd27a;opacity:.9}.mc,.si{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 10px;padding:10px 12px;border-radius:10px;background:#141a38e8;border:1.5px solid #f2ecd633}.mc.done{border-color:#7dff9a}.mc.got{opacity:.55}.mc b,.si b{font-size:15px}.mc .mp{grid-column:1/-1;height:10px;border-radius:5px;background:#ffffff1a;overflow:hidden}.mc .mp i{display:block;height:100%;background:linear-gradient(90deg,#ffb86b,#ffd27a)}.mc small,.si small{opacity:.75;font-size:12px}.si .sw{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:-3px;margin-right:8px;border:2px solid #fff8}.si .bt{display:flex;gap:6px}.si.eq{border-color:#ffd27a}.msBadge{display:inline-block;margin-left:6px;padding:0 7px;border-radius:99px;background:#ff4060;color:#fff;font-size:11px}
 #trGuide{position:absolute;right:max(12px,env(safe-area-inset-right,0px));top:120px;z-index:22;width:min(300px,52vw);max-height:70vh;overflow:auto;padding:10px 12px;border-radius:10px;background:#0a0f24ee;border:1.5px solid #f2ecd666;font-size:12px;line-height:1.7;pointer-events:auto}#trGuide h4,#chGuide h4{margin:6px 0 2px;font-size:13px;color:#ffd27a;letter-spacing:.1em}#trGuide p,#chGuide p{margin:0}.stt{display:grid;grid-template-columns:auto 1fr;gap:0 8px;margin:4px 0}.stt span:nth-child(odd){opacity:.7}
 #chMst{width:100%;margin:6px 0;text-align:center;font-size:13px}#chMst .mb{height:8px;border-radius:4px;background:#ffffff1a;overflow:hidden;margin:3px auto;width:min(260px,80%)}#chMst .mb i{display:block;height:100%;background:linear-gradient(90deg,#7dd3fc,#ffd27a)}#chMst b{color:#ffd27a}
@@ -258,13 +263,9 @@ html{color-scheme:dark}
     <div class="pg" data-pg="rank" hidden>
       <div class="pgh"><button class="btn back" data-go="home">← もどる</button><span class="pgt">ランク戦</span></div>
       <div id="rkCard"></div>
-      <div class="tip">勝つとレートが上がり、負けると下がります。レートが高いほどCPUが強く賢くなります（ふだんのCPUの強さ設定とは別です）。本数・時間・ダメージ・ステージは固定です。</div>
-      <div class="row"><button class="btn start" id="rkSolo">ソロでランク戦（1対1）</button></div>
-      <div class="row"><button class="btn start" id="rkTeam">チームでランク戦（友達と2対2）</button></div>
-      <div class="row"><button class="btn start" id="rkPvp">対人ランク戦（1対1・部屋をつくる）</button></div>
-      <div class="tip">対人ランク戦は人間どうしの1対1です。レートの近い人が選べます。勝敗でレートが動きます（強い相手に勝つほど増えます）。</div>
+      <div class="tip" style="max-width:52em">勝つとレートが上がり、負けると下がります。レートが高いほどCPUが強くなります。本数・時間・ダメージ・ステージは固定です。対人は人間どうしの1対1で、強い相手に勝つほどレートが増えます。</div>
+      <div class="row rkb"><button class="btn start" id="rkSolo">ソロ<small>1対1</small></button><button class="btn start" id="rkTeam">チーム<small>友達と2対2</small></button><button class="btn start" id="rkPvp">対人<small>1対1・部屋をつくる</small></button></div>
       <div class="rh">ひらいている対人ランク戦の部屋</div><div id="rkRooms"></div>
-      <div class="tip">チーム戦は部屋をつくって友達を1人呼べます。呼ばなければ味方はCPUです。相手は2人ともCPUです。</div>
       <div class="row">キャラ：<b class="curCh"></b><button class="btn" data-go="chars">変える</button></div>
     </div>
     <div class="pg" data-pg="mission" hidden>
@@ -284,6 +285,7 @@ html{color-scheme:dark}
       <div class="pgh"><button class="btn back" data-go="home">← もどる</button><span class="pgt">ショップ</span></div>
       <div class="coinBar">🪙 <b id="shCoin">0</b> コイン</div>
       <div class="tip">見た目だけが変わります。強さは変わりません。「試着」で後ろのキャラに反映されます。</div>
+      <div class="tabs"><button class="btn on" data-tb="o">服（色）</button><button class="btn" data-tb="t">技の色</button></div>
       <div id="shopBox"></div>
     </div>
     <div class="pg" data-pg="chars" hidden>
@@ -350,10 +352,11 @@ html{color-scheme:dark}
     <div class="pg" data-pg="online" hidden>
     <div class="pgh"><button class="btn back" data-go="home">← もどる</button><span class="pgt">友達と遊ぶ</span></div>
       <div class="tip">キャラ：<b class="curCh"></b>（変えるにはホームの「キャラクター」）</div>
-      <div id="slotOnline"></div>
+      <div class="tabs" id="onTabs"><button class="btn on" data-tb="make">部屋を作る</button><button class="btn" data-tb="code">コードで入る</button><button class="btn" data-tb="list">開いている部屋</button></div>
+      <div id="slotOnline" data-tab="make"></div>
     <div id="onPanel" hidden>
       <div id="notice" hidden></div>
-      <div class="osec"><div class="oh"><i>1</i>部屋を作って、友達を呼ぶ</div>
+      <div class="osec" data-tab="make"><div class="oh"><i>1</i>部屋を作って、友達を呼ぶ</div>
         <div class="row"><button class="btn start" id="hostBtn">部屋を作る</button></div>
         <div id="roomCode"></div>
         <div id="onMsg" class="tip"></div>
@@ -361,10 +364,10 @@ html{color-scheme:dark}
         <div class="row"><input class="tin" id="roomPw" maxlength="8" placeholder="合言葉（なくてもOK）" autocomplete="off" style="width:11em"></div><div class="row"><button class="btn" id="pubBtn" hidden>部屋を公開：OFF</button></div>
         <div class="tip" id="pubTip">公開をONにして部屋を作ると、ログイン中の人の「開いている部屋」に出ます。</div>
       </div>
-      <div class="osec"><div class="oh"><i>2</i>友達のコードで入る</div>
+      <div class="osec tabOff" data-tab="code"><div class="oh"><i>2</i>友達のコードで入る</div>
         <div class="row"><input id="codeIn" maxlength="4" placeholder="コード" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text"><input class="tin" id="joinPw" maxlength="8" placeholder="合言葉（あれば）" autocomplete="off" style="width:10em"><button class="btn start sm" id="joinBtn">入る</button></div>
       </div>
-      <div class="osec"><div class="oh"><i>3</i>開いている部屋から入る</div>
+      <div class="osec tabOff" data-tab="list"><div class="oh"><i>3</i>開いている部屋から入る</div>
         <div id="acct" class="tip"></div>
         <div id="acctForm" hidden><div class="tip">ユーザー名とパスワードを決めて「はじめて」を押します。2回目からは「ログイン」を押します。</div><div class="row"><input class="tin" id="uName" maxlength="10" placeholder="ユーザー名" autocomplete="username" autocapitalize="off"><input class="tin" id="uPass" type="password" maxlength="40" placeholder="パスワード" autocomplete="current-password"></div><div class="row"><button class="btn start sm" id="loginBtn">ログイン</button><button class="btn" id="signupBtn">はじめて（新規登録）</button></div></div>
         <div id="acctOn" hidden><div class="row"><span id="acctName"></span><button class="btn sm" id="logoutBtn">ログアウト</button></div><div class="tip" id="onCnt"></div><div class="oh" style="font-size:14px;margin-top:6px">フレンド</div><div class="row"><input class="tin" id="frName" maxlength="10" placeholder="友達のユーザー名" autocomplete="off"><button class="btn" id="frAdd">追加</button></div><div id="frMsg" class="tip"></div><div id="frList"></div><div class="oh" style="font-size:14px;margin-top:8px">パスワードを変える</div><div class="row"><input class="tin" id="newPw" type="password" maxlength="40" placeholder="新しいパスワード" autocomplete="new-password"><button class="btn" id="pwChg">変更</button></div><div id="pwMsg" class="tip"></div></div>
@@ -386,7 +389,8 @@ html{color-scheme:dark}
     </div>
     <div class="pg" data-pg="rules" hidden>
     <div class="pgh"><button class="btn back" data-go="home">← もどる</button><span class="pgt">ルール設定</span></div>
-    <div id="rulePanel">
+    <div class="tabs" id="ruleTabs"><button class="btn on" data-tb="rule">対戦ルール</button><button class="btn" data-tb="look">見た目・音</button><button class="btn" data-tb="cam">視点・操作</button></div>
+    <div id="rulePanel" data-tab="rule">
       <div class="row"><span class="lab">本数</span><button class="btn" data-r="win" data-v="1">1本</button><button class="btn on" data-r="win" data-v="2">2本先取</button><button class="btn" data-r="win" data-v="3">3本先取</button></div>
       <div class="row"><span class="lab">時間</span><button class="btn" data-r="time" data-v="30">30秒</button><button class="btn on" data-r="time" data-v="60">60秒</button><button class="btn" data-r="time" data-v="90">90秒</button><button class="btn" data-r="time" data-v="0">なし</button></div>
       <div class="row"><span class="lab">必殺ゲージ</span><button class="btn on" data-r="gm" data-v="1">ふつう</button><button class="btn" data-r="gm" data-v="1.8">溜まりやすい</button></div>
@@ -394,11 +398,17 @@ html{color-scheme:dark}
       <div class="tip">オンラインでは、部屋を作った人の設定が使われます。</div>
     </div>
     <div id="atmPanel">
-      <div class="oh" style="font-size:14px;margin-top:14px">見た目（自分の画面だけ）</div>
+      <div data-tab="look" class="tabOff">
+      <div class="oh" style="font-size:14px;margin-top:6px">見た目（自分の画面だけ）</div>
       <div class="row"><span class="lab">時間帯</span><button class="btn on" data-a="t" data-v="auto">ステージのまま</button><button class="btn" data-a="t" data-v="asa">朝</button><button class="btn" data-a="t" data-v="hiru">昼</button><button class="btn" data-a="t" data-v="yu">夕</button><button class="btn" data-a="t" data-v="yoru">夜</button></div>
       <div class="row"><span class="lab">天気</span><button class="btn on" data-a="w" data-v="auto">ステージのまま</button><button class="btn" data-a="w" data-v="clear">晴れ</button><button class="btn" data-a="w" data-v="rain">雨</button><button class="btn" data-a="w" data-v="snow">雪</button><button class="btn" data-a="w" data-v="fog">霧</button></div>
       <div class="tip">オンラインでも、変えた見た目はあなたの画面にだけ反映されます。</div>
-      <div class="oh tc" style="font-size:14px;margin-top:14px">操作ボタンの大きさ（タッチ操作）</div>
+      <div class="oh" style="font-size:14px;margin-top:14px">音量（自分の端末だけ）</div>
+      <div class="row"><span class="lab">BGM</span><button class="btn" data-au="bgm" data-v="0">なし</button><button class="btn" data-au="bgm" data-v="0.5">小</button><button class="btn on" data-au="bgm" data-v="1">中</button><button class="btn" data-au="bgm" data-v="1.5">大</button></div>
+      <div class="row"><span class="lab">効果音</span><button class="btn" data-au="se" data-v="0.5">小</button><button class="btn on" data-au="se" data-v="1">中</button><button class="btn" data-au="se" data-v="1.5">大</button></div>
+      </div>
+      <div data-tab="cam" class="tabOff">
+      <div class="oh tc" style="font-size:14px;margin-top:6px">操作ボタンの大きさ（タッチ操作）</div>
       <div class="row tc"><span class="lab">右のボタン</span><button class="btn" data-tz="0.8">小</button><button class="btn on" data-tz="1">中</button><button class="btn" data-tz="1.2">大</button></div>
       <div class="oh" style="font-size:14px;margin-top:14px">視点（カメラ）</div>
       <div class="tip">戦闘中、画面の何もない所をドラッグすると、視点を動かせます（フリー方式では、軽くタップすると相手の方へ向き直します）。<br>※は「相手を追う」方式のときだけ使われます。</div>
@@ -407,9 +417,7 @@ html{color-scheme:dark}
       <div class="row"><span class="lab">離すと※</span><button class="btn on" data-cam="ret" data-v="1">元に戻る</button><button class="btn" data-cam="ret" data-v="0">そのまま</button></div>
       <div class="row"><span class="lab">視点の速さ</span><button class="btn" data-cam="sens" data-v="0.6">ゆっくり</button><button class="btn on" data-cam="sens" data-v="1">ふつう</button><button class="btn" data-cam="sens" data-v="1.6">はやい</button></div>
       <div class="row"><span class="lab">ドラッグの向き</span><button class="btn on" data-cam="inv" data-v="1">通常</button><button class="btn" data-cam="inv" data-v="-1">反転</button></div>
-      <div class="oh" style="font-size:14px;margin-top:14px">音量（自分の端末だけ）</div>
-      <div class="row"><span class="lab">BGM</span><button class="btn" data-au="bgm" data-v="0">なし</button><button class="btn" data-au="bgm" data-v="0.5">小</button><button class="btn on" data-au="bgm" data-v="1">中</button><button class="btn" data-au="bgm" data-v="1.5">大</button></div>
-      <div class="row"><span class="lab">効果音</span><button class="btn" data-au="se" data-v="0.5">小</button><button class="btn on" data-au="se" data-v="1">中</button><button class="btn" data-au="se" data-v="1.5">大</button></div>
+      </div>
     </div>
     </div>
     <div class="pg" data-pg="admin" hidden>
@@ -564,7 +572,7 @@ function msRender(){ const r=recLoad(), m=msEnsure(r), box=$('msBox'); $('msCoin
     const pb=document.createElement('div'); pb.className='mp'; const i=document.createElement('i'); i.style.width=Math.round(Math.min(1,x.p/d.n)*100)+'%'; pb.appendChild(i);
     c.appendChild(l); c.appendChild(bt); c.appendChild(pb); box.appendChild(c); }); }
 function shopRender(){ const r=recLoad(), box=$('shopBox'); $('shCoin').textContent=coinsOf(); box.textContent=''; const own=r.sk||(r.sk=[]), eq=r.eq||(r.eq={o:0,t:0});
-  const sec=(title,list,pre,kind)=>{ const h=document.createElement('div'); h.className='shh'; h.textContent=title; box.appendChild(h);
+  const sec=(title,list,pre,kind)=>{ const wrap=document.createElement('div'); wrap.setAttribute('data-tab',kind); wrap.style.cssText='display:flex;flex-direction:column;gap:8px'; const pgE=box.closest('.pg'); if(pgE&&pgE.dataset.tab!==kind)wrap.classList.add('tabOff'); box.appendChild(wrap);
     list.forEach((it,i)=>{ if(!it)return; const id=pre+i, has=own.indexOf(id)>=0, on=(eq[kind]===i); const c=document.createElement('div'); c.className='si'+(on?' eq':'');
       const l=document.createElement('div'); const b=document.createElement('b'); const sw=document.createElement('span'); sw.className='sw'; sw.style.background='#'+('000000'+(kind==='o'?it[3]:it[2]).toString(16)).slice(-6); b.appendChild(sw); b.appendChild(document.createTextNode(it[0])); const sm=document.createElement('small'); sm.textContent=has?(on?'　装備中':'　持っている'):'　🪙'+it[1]; l.appendChild(b); l.appendChild(sm);
       const bt=document.createElement('div'); bt.className='bt';
@@ -572,7 +580,7 @@ function shopRender(){ const r=recLoad(), box=$('shopBox'); $('shCoin').textCont
       const ac=document.createElement('button'); ac.className='btn sm';
       if(has){ ac.textContent=on?'はずす':'装備'; ac.addEventListener('click',()=>{ audioInit(); sfx('ui'); eq[kind]=on?0:i; shopPrev=null; recSave(); skinSync(); shopRender(); }); }
       else { ac.textContent='買う'; ac.disabled=(coinsOf()<it[1]); ac.addEventListener('click',()=>{ audioInit(); if(coinsOf()<it[1])return; sfx('ui'); r.cn-=it[1]; own.push(id); eq[kind]=i; shopPrev=null; recSave(); skinSync(); shopRender(); homeInfo(); }); }
-      bt.appendChild(tr); bt.appendChild(ac); c.appendChild(l); c.appendChild(bt); box.appendChild(c); }); };
+      bt.appendChild(tr); bt.appendChild(ac); c.appendChild(l); c.appendChild(bt); wrap.appendChild(c); }); };
   sec('服（色）',OUTFITS,'o','o'); sec('技の色（軌跡・エフェクト）',TRAILS,'t','t'); }
 const RANKS=[['見習い',0,'#9fb0c8'],['足軽',1100,'#c49a5a'],['剣士',1250,'#7dd3fc'],['侍',1400,'#7dff9a'],['武将',1600,'#ffd27a'],['剣豪',1800,'#ff9f6a'],['剣聖',2000,'#ff6a8a'],['桜閃',2200,'#ff9fc2']];
 function seasonDays(){ return Math.floor((Date.parse(dayKey())-Date.parse('2026-12-07'))/86400000); }
@@ -2987,6 +2995,8 @@ document.querySelectorAll('[data-rk]').forEach(b=>b.addEventListener('click',()=
 $('frAdd').addEventListener('click',()=>{ sfx('ui'); frAdd(); });
 $('recClose').addEventListener('click',()=>{ sfx('ui'); $('rec').hidden=true; });
 $('recReset').addEventListener('click',()=>{ const b=$('recReset'); if(b.textContent==='戦績を消す'){ b.textContent='本当に消す？もう一度押す'; return; } const keep=REC?{cn:REC.cn,sk:REC.sk,eq:REC.eq,ms:REC.ms}:{}; REC=null; try{ localStorage.removeItem('sakurasen_rec'); }catch(e){} recLoad(); Object.assign(REC,keep); recSave(); recRender(); b.textContent='戦績を消す'; });
+function applyTab(pg){ pg.querySelectorAll('[data-tab]').forEach(e=>e.classList.toggle('tabOff',e.getAttribute('data-tab')!==pg.dataset.tab)); }
+document.querySelectorAll('.tabs').forEach(t=>{ const pg=t.closest('.pg'); if(!pg)return; pg.dataset.tab=t.querySelector('.btn.on').dataset.tb; applyTab(pg); t.querySelectorAll('.btn').forEach(b=>b.addEventListener('click',()=>{ audioInit(); sfx('ui'); pg.dataset.tab=b.dataset.tb; t.querySelectorAll('.btn').forEach(x=>x.classList.toggle('on',x===b)); applyTab(pg); })); });
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{ audioInit(); sfx('ui'); let g=b.getAttribute('data-go'); if(g==='home'&&net.role!=='off'&&game.state==='menu'&&b.closest('.pg')&&['rules','chars'].indexOf(b.closest('.pg').getAttribute('data-pg'))>=0)g='lobby'; goPage(g); }));
 document.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{ audioInit(); sfx('ui'); const k=b.getAttribute('data-r'); rules[k]=parseFloat(b.getAttribute('data-v'));
   document.querySelectorAll('[data-r]').forEach(x=>{ if(x.getAttribute('data-r')===k)x.classList.toggle('on',x===b); }); }));
@@ -3036,7 +3046,7 @@ $('brGo').addEventListener('click',()=>{ audioInit(); if(net.role==='host'&&net.
 function goPage(p){
   curPage=p;
   document.querySelectorAll('.pg').forEach(x=>{ x.hidden=(x.getAttribute('data-pg')!==p); });
-  $('brand').hidden=(p!=='home'); const sl=(p==='online')?$('slotOnline'):$('slotSolo'); if(p==='online'||p==='solo')sl.appendChild($('setup')); if(p==='lobby')renderLobby();
+  $('brand').hidden=(p!=='home'); $('menu').classList.toggle('nh',p!=='home'); const sl=(p==='online')?$('slotOnline'):$('slotSolo'); if(p==='online'||p==='solo')sl.appendChild($('setup')); if(p==='lobby')renderLobby();
   { const cb=$('charBlock'); const dst=(p==='lobby')?$('slotLobbyCh'):$('slotChars'); if(cb&&dst&&cb.parentNode!==dst)dst.appendChild(cb); }
   if(p==='lobby'&&net.role==='host')$('slotLobby').appendChild($('setup'));
   const on=$('onPanel'); on.hidden=(p!=='online'); if(p==='online'){ renderAcct(); fbInit(); }
