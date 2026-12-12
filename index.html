@@ -412,7 +412,7 @@ html{color-scheme:dark}
     <div class="pgh"><button class="btn back" data-go="home">← もどる</button><span class="pgt">あそびかた</span></div>
     <div class="help pc">移動 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>／矢印　攻撃 <kbd>J</kbd>　打ち上げ <kbd>K</kbd><br>ジャンプ <kbd>Space</kbd>　ダッシュ <kbd>L</kbd>　必殺 <kbd>E</kbd>（ゲージ満タン）<br>マウス：左クリック＝攻撃　右クリック＝打ち上げ</div>
     <div class="help tc">左のスティックで移動、右のボタンで攻撃・打ち上げ・ジャンプ・ダッシュ・必殺。</div>
-    <div class="tip">連続技：攻撃を3回連打 ／ 打ち上げ → ジャンプ → 空中で攻撃連打 → 打ち上げで叩きつけ<br>空中ダッシュは、スティックを離すと敵を高さごと追いかけます。空中で技を当てると、ジャンプとダッシュが1回戻ります。</div>
+    <div class="tip">受け身：連続技を受けている最中にダッシュを押すと、必殺ゲージを20使って体勢を立て直し、連続技を止められます（受けてから少したったあと・約1秒に1回）。<br>連続技：攻撃を3回連打 ／ 打ち上げ → ジャンプ → 空中で攻撃連打 → 打ち上げで叩きつけ<br>空中ダッシュは、スティックを離すと敵を高さごと追いかけます。空中で技を当てると、ジャンプとダッシュが1回戻ります。</div>
     <div class="soon">バトルロイヤル：3〜4人で最後の一人を目指す乱戦。友達は最大3人まで入れて、空き枠はCPUが埋めます。部屋を作った人が「開始」を押すと始まります。</div>
     <div class="soon">オンライン：1人が「部屋を作る」、もう1人がそのコードを入れて「入る」。キャラは各自で選べます。</div>
     </div>
@@ -2142,6 +2142,7 @@ class Fighter{
     if(this.flash>0)this.flash=Math.max(0,this.flash-dt*5);
     if(this.invuln>0)this.invuln-=dt;
     if(this.dashCd>0)this.dashCd-=dt;
+    if(this.tcd>0)this.tcd-=dt;
     this.st+=dt;
     if(this.frozen){ this.pose(dt); return; }
     const dx=foe.pos.x-this.pos.x, dz=foe.pos.z-this.pos.z; const dist=Math.hypot(dx,dz)||0.0001;
@@ -2150,7 +2151,7 @@ class Fighter{
       case 'idle': this.stateIdle(dt,inp,foe,nx,nz,faceFoe); break;
       case 'attack': this.stateAttack(dt,inp,foe,nx,nz); break;
       case 'dash': this.stateDash(dt); break;
-      case 'hit': this.stateHit(dt); break;
+      case 'hit': this.stateHit(dt,inp); break;
       case 'down': this.stateDown(dt); break;
       case 'special': this.stateSpecial(dt,this.spTarget||foe); break;
       case 'ko': { const f=Math.exp((this.onGround?-6:-1)*dt); this.vel.x*=f; this.vel.z*=f; break; }
@@ -2273,7 +2274,14 @@ class Fighter{
     this.combo++; this.comboT=1.5; this.comboDmg+=r.dmg; { const sm=S_(this); if(this.combo>sm.m)sm.m=this.combo; }
     if(a.heavy)flashScreen('#fff',0.18);
   }
-  stateHit(dt){
+  breakFall(){
+    this.gauge=Math.max(0,this.gauge-20); this.tcd=1.2; this.state='idle'; this.stun=0; this.slammed=false; this.juggle=0; this.st=0; this.atk=null; this.buf=null;
+    this.invuln=Math.max(this.invuln,0.55); this.vel.x*=0.3; this.vel.z*=0.3; if(!this.onGround)this.vel.y=Math.max(this.vel.y,3);
+    const l=this.lastBy; if(l&&l!==this){ l.combo=0; l.comboT=0; l.comboDmg=0; }
+    burst(this.pos.x,this.pos.y+1,this.pos.z,22,6,0x9afcff,0.3); spawnRing(this.pos.x,this.pos.z,0x9afcff); sfx('dash');
+  }
+  stateHit(dt,inp){
+    if(inp&&inp.dash&&this.ctrl!=='cpu'&&this.st>0.15&&this.stun<90&&this.gauge>=20&&!(this.tcd>0)&&game.state==='fight'&&!game.cine&&!this.dead){ this.breakFall(); return; }
     this.stun-=dt;
     const f=Math.exp((this.onGround?-7:-1.5)*dt); this.vel.x*=f; this.vel.z*=f;
     if(this.stun<=0&&!this.slammed){ this.state='idle'; this.juggle=0; this.st=0; this.invuln=Math.max(this.invuln,((game.mode==='br')?this.ctrl!=='cpu':this===P)?0.28:0.12); }
