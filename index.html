@@ -61,6 +61,7 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}#hud,#touch,#t
 #lbox i:first-child{top:0}
 #lbox i:last-child{bottom:0}
 #lbox.on i{height:11%}
+#fmk{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:hidden}.fm{position:absolute;left:0;top:0;width:44px;display:none;will-change:transform}.fm i{display:block;margin:0 auto;width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-bottom:20px solid #ff6a8a;filter:drop-shadow(0 0 6px #ff6a8a)}.fm b{display:block;margin-top:3px;text-align:center;font:700 12px/1 sans-serif;color:#ffd6e0;text-shadow:0 1px 3px #000}
 #lines{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:repeating-conic-gradient(from 0deg at 50% 50%,#ffffff00 0deg 3.5deg,#ffffff30 3.5deg 4.5deg);-webkit-mask-image:radial-gradient(circle at 50% 50%,transparent 26%,#000 72%);mask-image:radial-gradient(circle at 50% 50%,transparent 26%,#000 72%);animation:spinl 5s linear infinite}
 #lines.on{opacity:1}
 @keyframes spinl{to{transform:rotate(360deg)}}
@@ -187,6 +188,7 @@ html{color-scheme:dark}
   <div id="vig"></div>
   <div id="lines"></div>
   <div id="lbox"><i></i><i></i></div>
+  <div id="fmk"><div class="fm"><i></i><b></b></div><div class="fm"><i></i><b></b></div><div class="fm"><i></i><b></b></div></div>
   <div id="flash"></div>
   <div id="touch" hidden>
     <div id="stick"><div id="knob"></div></div>
@@ -2820,6 +2822,29 @@ function camPtrInit(){
 let menuT=0,showAcc=0,showK=-1;
 const _v=new T.Vector3(),_w=new T.Vector3();
 let cineOn=false,linesOn=false;
+const _fv=new T.Vector3(); let fmEls=null;
+function foeMarks(){
+  if(!fmEls){ const c=$('fmk'); fmEls=c?Array.from(c.children):[]; } if(!fmEls.length)return;
+  const L=VF||LOC; let list=[];
+  if(L&&game.state!=='menu'&&game.state!=='mend'&&!game.cine&&!game.replay){
+    const tm=game.team||game.coop;
+    for(const o of AF){ if(o===L||o.dead||(tm&&tmOf(o)===tmOf(L)))continue;
+      _fv.set(o.pos.x,o.pos.y+1.4,o.pos.z).project(camera); const behind=_fv.z>1;
+      if(!behind&&Math.abs(_fv.x)<0.9&&Math.abs(_fv.y)<0.85)continue;
+      let nx=_fv.x,ny=_fv.y; if(behind){ nx=-nx; ny=-ny; if(Math.abs(nx)<0.01&&Math.abs(ny)<0.01)ny=-1; }
+      list.push({d:Math.hypot(o.pos.x-L.pos.x,o.pos.z-L.pos.z),nx:nx,ny:ny,c:o.color}); }
+    list.sort((a,b)=>a.d-b.d); if(list.length>3)list.length=3;
+  }
+  const W=innerWidth,H=innerHeight;
+  for(let i=0;i<fmEls.length;i++){ const el=fmEls[i], m=list[i];
+    if(!m){ if(el._on){ el.style.display='none'; el._on=false; } continue; }
+    const px=m.nx*W/2, py=-m.ny*H/2, k=Math.min((W/2-60)/(Math.abs(px)||1e-3),(H/2-80)/(Math.abs(py)||1e-3),1e6);
+    const x=W/2+px*k, y=H/2+py*k, ang=Math.atan2(px,-py);
+    if(!el._on){ el.style.display='block'; el._on=true; }
+    el.style.transform='translate('+(x-22)+'px,'+(y-18)+'px)';
+    el.firstChild.style.transform='rotate('+ang.toFixed(3)+'rad)';
+    const t=Math.round(m.d)+'m'; if(el._t!==t){ el._t=t; el.lastChild.textContent=t; } }
+}
 function cineFx(){ const cn=!!game.cine; if(cn!==cineOn){ cineOn=cn; $('lbox').classList.toggle('on',cn); } const ln=cn&&game.cine.st<0.75; if(ln!==linesOn){ linesOn=ln; $('lines').classList.toggle('on',ln); } }
 function updateCamera(rdt){
   if(game.state==='menu'||game.state==='mend'){
@@ -2923,7 +2948,7 @@ function frame(now){
     }
     updateFx(dt); updateParticles(dt); updatePetals(dt,worldT);
   }
-  cineFx();
+  cineFx(); try{ foeMarks(); }catch(e){}
   updateCamera(rdt);
   renderer.render(scene,camera);
 }
