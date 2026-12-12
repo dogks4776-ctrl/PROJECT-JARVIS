@@ -390,6 +390,9 @@ html{color-scheme:dark}
       <div class="row"><span class="lab">時間帯</span><button class="btn on" data-a="t" data-v="auto">ステージのまま</button><button class="btn" data-a="t" data-v="asa">朝</button><button class="btn" data-a="t" data-v="hiru">昼</button><button class="btn" data-a="t" data-v="yu">夕</button><button class="btn" data-a="t" data-v="yoru">夜</button></div>
       <div class="row"><span class="lab">天気</span><button class="btn on" data-a="w" data-v="auto">ステージのまま</button><button class="btn" data-a="w" data-v="clear">晴れ</button><button class="btn" data-a="w" data-v="rain">雨</button><button class="btn" data-a="w" data-v="snow">雪</button><button class="btn" data-a="w" data-v="fog">霧</button></div>
       <div class="tip">オンラインでも、変えた見た目はあなたの画面にだけ反映されます。</div>
+      <div class="oh" style="font-size:14px;margin-top:14px">音量（自分の端末だけ）</div>
+      <div class="row"><span class="lab">BGM</span><button class="btn" data-au="bgm" data-v="0">なし</button><button class="btn" data-au="bgm" data-v="0.5">小</button><button class="btn on" data-au="bgm" data-v="1">中</button><button class="btn" data-au="bgm" data-v="1.5">大</button></div>
+      <div class="row"><span class="lab">効果音</span><button class="btn" data-au="se" data-v="0.5">小</button><button class="btn on" data-au="se" data-v="1">中</button><button class="btn" data-au="se" data-v="1.5">大</button></div>
     </div>
     </div>
     <div class="pg" data-pg="admin" hidden>
@@ -1360,7 +1363,7 @@ const STAGES={
 /* ===================== 大草原 ===================== */
 plain:{name:'大草原',seed:11,R:46,sp:34,sd:19,camR:50,B:{R:74,sp:46,camR:78},day:true,clouds:true,
   sky:[0xcfe8ff,0x3c7ee0],fog:0xcfe8ff,fogN:80,fogF:260,hemi:[0xeaf4ff,0x6f9a55,0.95],key:0xfff1cf,rim:0xffd9a0,moon:0xfff6d0,halo:0xffe7a0,mount:0x5f86a8,
-  petal:0xfff8d0,psize:0.35,mode:'fall',fall:0.25,mus:{root:196,scale:[0,2,4,7,9],bpm:104},
+  petal:0xfff8d0,psize:0.35,mode:'fall',fall:0.25,mus:{root:196,scale:[0,2,4,7,9],bpm:104,ld:'triangle'},
   gen(g){
     const m=g.mb,r=g.rng;
     g.hill(0,0,17,3.0,0.45);
@@ -1413,7 +1416,7 @@ plain:{name:'大草原',seed:11,R:46,sp:34,sd:19,camR:50,B:{R:74,sp:46,camR:78},
 /* ===================== 王城闘技場 ===================== */
 castle:{name:'王城',seed:23,R:34,sp:20,sd:13,camR:35,B:{R:54,sp:33,camR:55},day:true,clouds:true,
   sky:[0xffe2b8,0x3a5aa8],fog:0xf2d4a8,fogN:90,fogF:280,hemi:[0xfff0dc,0x8a6a4a,0.95],key:0xfff0d0,rim:0xffb070,moon:0xffe6a8,halo:0xffcc80,mount:0x8a7a8a,
-  petal:0xfff0c0,psize:0.3,mode:'fall',fall:0.3,mus:{root:130.81,scale:[0,2,3,7,8],bpm:100},
+  petal:0xfff0c0,psize:0.3,mode:'fall',fall:0.3,mus:{root:130.81,scale:[0,2,3,7,8],bpm:100,ld:'square'},
   gen(g){
     const m=g.mb,r=g.rng,R=g.R;
     const SAND=0xd9c392,STONE=0xb9ae98,DARK=0x7a7062,CRIM=0xb8283a,GOLD=0xe9c46a;
@@ -1473,7 +1476,7 @@ castle:{name:'王城',seed:23,R:34,sp:20,sd:13,camR:35,B:{R:54,sp:33,camR:55},da
 /* ===================== 桜の社 ===================== */
 shrine:{name:'桜社',seed:35,R:40,sp:30,sd:13,camR:44,B:{R:64,sp:40,camR:68},day:false,
   sky:[0x3a3f86,0x04061a],fog:0x1b2050,fogN:60,fogF:210,hemi:[0x9fb4ff,0x2a1a3a,0.6],key:0xcfe0ff,rim:0xff9fc2,moon:0xfff3d2,halo:0xfff0c0,mount:0x10153a,
-  petal:0xffb3cf,psize:0.42,mode:'fall',fall:1,mus:{root:146.83,scale:[0,1,5,7,8],bpm:100},
+  petal:0xffb3cf,psize:0.42,mode:'fall',fall:1,mus:{root:146.83,scale:[0,1,5,7,8],bpm:100,ld:'sine'},
   gen(g){
     const m=g.mb,r=g.rng,R=g.R,RED=0xc8283a,STONE=0x8a90a8,WOOD=0x3a2428;
     // kagura stage platform (3 steps on 4 sides)
@@ -1521,7 +1524,7 @@ shrine:{name:'桜社',seed:35,R:40,sp:30,sd:13,camR:44,B:{R:64,sp:40,camR:68},da
 /* ===================== 月見台 ===================== */
 tsukimi:{name:'月見台',seed:71,R:38,sp:29,sd:14,camR:42,B:{R:60,sp:38,camR:64},day:false,
   sky:[0x2a2f6a,0x07081c],fog:0x232850,fogN:60,fogF:210,hemi:[0xb4c4ff,0x2a2a40,0.62],key:0xdfe6ff,rim:0xffc080,moon:0xfff6dc,halo:0xfff0c8,mount:0x0e1233,
-  petal:0xf0a850,psize:0.38,mode:'fall',fall:0.7,mus:{root:164.81,scale:[0,2,3,7,8],bpm:92},
+  petal:0xf0a850,psize:0.38,mode:'fall',fall:0.7,mus:{root:164.81,scale:[0,2,3,7,8],bpm:92,ld:'triangle'},
   gen(g){
     const m=g.mb,r=g.rng,R=g.R,STONE=0x9a9eb0,WOOD=0x4a3426;
     // three-tier moon-viewing platform
@@ -1556,7 +1559,7 @@ tsukimi:{name:'月見台',seed:71,R:38,sp:29,sd:14,camR:42,B:{R:60,sp:38,camR:64
 /* ===================== 雪原の砦 ===================== */
 snow:{name:'雪砦',seed:47,R:40,sp:31,sd:14,camR:44,B:{R:64,sp:40,camR:68},day:false,
   sky:[0x4a68a8,0x050a24],fog:0x22346a,fogN:60,fogF:210,hemi:[0xc0d8ff,0x2a3252,0.65],key:0xe0ecff,rim:0x9fd0ff,moon:0xeaf5ff,halo:0xbfdfff,mount:0x17234a,
-  petal:0xffffff,psize:0.5,mode:'fall',fall:0.6,mus:{root:174.61,scale:[0,2,4,7,9],bpm:92},
+  petal:0xffffff,psize:0.5,mode:'fall',fall:0.6,mus:{root:174.61,scale:[0,2,4,7,9],bpm:92,ld:'sine'},
   gen(g){
     const m=g.mb,r=g.rng,R=g.R,ICE=0xbcd8ee;
     g.rot4((p)=>{ const q=p(27,27); g.hill(q[0],q[1],13,2.4,0.3); });
@@ -1592,7 +1595,7 @@ snow:{name:'雪砦',seed:47,R:40,sp:31,sd:14,camR:44,B:{R:64,sp:40,camR:68},day:
 /* ===================== 紅蓮の火山 ===================== */
 volcano:{name:'火山',seed:59,R:36,sp:28,sd:15,camR:40,B:{R:58,sp:36,camR:62},day:false,
   sky:[0x7a2230,0x10030a],fog:0x35101a,fogN:55,fogF:190,hemi:[0xff9a7a,0x3a1018,0.65],key:0xffd2b0,rim:0xff6a30,moon:0xffb070,halo:0xff7a40,mount:0x220810,
-  petal:0xff8a3a,psize:0.4,mode:'rise',fall:1,mus:{root:110,scale:[0,1,5,7,8],bpm:120},
+  petal:0xff8a3a,psize:0.4,mode:'rise',fall:1,mus:{root:110,scale:[0,1,5,7,8],bpm:120,ld:'sawtooth'},
   gen(g){
     const m=g.mb,r=g.rng,R=g.R,OBS=0x1c1824;
     g.haz.push({x:0,z:0,r:10,dps:16}); g.pools.push({k:'lava',x:0,z:0,r:10.6,y:0.05,c:0xff5a1a});
@@ -1700,6 +1703,7 @@ function applyAtmos(S){
   paintSky(s1,s2); scene.fog.color.set(fg); scene.fog.near=fn; scene.fog.far=ff; hemi.intensity=hi; keyLight.intensity=ki;
   if(world.stars)world.stars.visible=(tp?!tp.day:!S.day)&&(w==='auto'||w==='clear'); if(w==='auto'&&tp&&world.clouds)world.clouds.visible=!!S.clouds;
 }
+function audInit(){ document.querySelectorAll('[data-au]').forEach(b=>{ const k=b.dataset.au; b.classList.toggle('on',AUD[k]===parseFloat(b.dataset.v)); b.addEventListener('click',()=>{ audioInit(); AUD[k]=parseFloat(b.dataset.v); try{ localStorage.setItem('sakurasen_aud',JSON.stringify(AUD)); }catch(e){} document.querySelectorAll('[data-au="'+k+'"]').forEach(x=>x.classList.toggle('on',x===b)); sfx('ui'); }); }); }
 function atmInit(){ document.querySelectorAll('[data-a]').forEach(b=>{ const k=b.dataset.a; b.classList.toggle('on',ATM[k]===b.dataset.v); b.addEventListener('click',()=>{ audioInit(); sfx('ui'); ATM[k]=b.dataset.v; try{ localStorage.setItem('sakurasen_atm',JSON.stringify(ATM)); }catch(e){} document.querySelectorAll('[data-a="'+k+'"]').forEach(x=>x.classList.toggle('on',x===b)); try{ setStage(curStage,curBig); }catch(e){} }); }); }
 
 (function buildWorld(){
@@ -1800,7 +1804,7 @@ const hexStr=h=>'#'+('000000'+h.toString(16)).slice(-6);
 function addHit(h,sh,fv){ hitstop=Math.max(hitstop,h); shake=Math.max(shake,sh); fovKick=Math.max(fovKick,fv||0); qev('hs',[h,sh,fv||0]); }
 function flashScreen(color,a){ qev('fl',[color,a]); const f=$('flash'); f.style.transition='none'; f.style.background=color; f.style.opacity=a; void f.offsetWidth; f.style.transition='opacity .35s ease-out'; f.style.opacity=0; }
 function roundBanner(wi,timeout){ const mine=game.team?(tmOf(LOC)===(wi>>1)):(LOC===FS[wi]); banner(timeout?'時間切れ':(mine?'一閃':'無念'),timeout?'':(mine?'見事':'もう一度'),true); }
-function banner(main,sub,noq){ if(!noq)qev('bn',[main,sub]); const b=$('banner'); b.querySelector('b').textContent=main; b.querySelector('small').textContent=sub||''; b.classList.remove('show'); void b.offsetWidth; b.classList.add('show'); }
+function banner(main,sub,noq){ if(!noq)qev('bn',[main,sub]); try{ if(sub==='必殺')sfxL('spec'); else if(/^(ROUND|最終ラウンド)/.test(main))sfxL('gong'); else if(main==='一閃')sfxL('win'); else if(main==='無念')sfxL('lose'); }catch(e){} const b=$('banner'); b.querySelector('b').textContent=main; b.querySelector('small').textContent=sub||''; b.classList.remove('show'); void b.offsetWidth; b.classList.add('show'); }
 
 /* ---------- audio ---------- */
 let AC=null,master=null,noiseBuf=null,muted=false;
@@ -1810,13 +1814,14 @@ function audioInit(){
     const n=AC.sampleRate; noiseBuf=AC.createBuffer(1,n,AC.sampleRate); const d=noiseBuf.getChannelData(0); for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
     musicTick(); }catch(e){ AC=null; }
 }
+let inMusic=false; const AUD={bgm:1,se:1}; try{ const a=JSON.parse(localStorage.getItem('sakurasen_aud')||'null'); if(a){ if(typeof a.bgm==='number')AUD.bgm=a.bgm; if(typeof a.se==='number')AUD.se=a.se; } }catch(e){}
 function tone(f,dur,type,vol,f2){
-  if(!AC||muted)return; const t=AC.currentTime; const o=AC.createOscillator(),g=AC.createGain();
+  if(!AC||muted)return; vol*=inMusic?AUD.bgm:AUD.se; if(vol<=0.0005)return; const t=AC.currentTime; const o=AC.createOscillator(),g=AC.createGain();
   o.type=type; o.frequency.setValueAtTime(f,t); if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);
   g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(0.0001,t+dur); o.connect(g); g.connect(master); o.start(t); o.stop(t+dur+0.03);
 }
 function noise(dur,f0,f1,vol,type){
-  if(!AC||muted)return; const t=AC.currentTime; const s=AC.createBufferSource(); s.buffer=noiseBuf;
+  if(!AC||muted)return; vol*=inMusic?AUD.bgm:AUD.se; if(vol<=0.0005)return; const t=AC.currentTime; const s=AC.createBufferSource(); s.buffer=noiseBuf;
   const f=AC.createBiquadFilter(); f.type=type||'bandpass'; f.frequency.setValueAtTime(f0,t); f.frequency.exponentialRampToValueAtTime(f1,t+dur); f.Q.value=1.2;
   const g=AC.createGain(); g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(0.0001,t+dur); s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t+dur+0.03);
 }
@@ -1825,7 +1830,7 @@ function sfx(n){
   if(!AC)return;
   switch(n){
     case 'slash': noise(0.18,3200,700,0.35); break;
-    case 'hit': noise(0.12,2200,260,0.55,'lowpass'); tone(150,0.14,'sine',0.7,55); break;
+    case 'hit': { const k=0.88+Math.random()*0.26; noise(0.12,2200*k,260,0.55,'lowpass'); tone(150*k,0.14,'sine',0.7,55); } break;
     case 'heavy': noise(0.28,1800,120,0.8,'lowpass'); tone(95,0.3,'sine',0.95,38); break;
     case 'jump': tone(320,0.14,'square',0.08,720); break;
     case 'dash': noise(0.24,500,4200,0.28); break;
@@ -1834,13 +1839,22 @@ function sfx(n){
     case 'ui': tone(660,0.09,'triangle',0.2,880); break;
   }
 }
+function sfxL(n){ if(!AC||muted)return;
+  switch(n){
+    case 'gong': tone(110,1.6,'sine',0.55,98); tone(220,1.4,'triangle',0.2,196); tone(331,1.0,'sine',0.1); noise(0.5,1800,300,0.18,'lowpass'); break;
+    case 'spec': tone(392,0.5,'sawtooth',0.1,1568); tone(196,0.9,'sine',0.35,98); noise(0.7,400,6000,0.2); break;
+    case 'win': [0,4,7,12].forEach((k,i)=>setTimeout(()=>{ tone(523*semi(k),0.5,'triangle',0.22); tone(1046*semi(k),0.3,'sine',0.06); },i*110)); break;
+    case 'lose': [0,-3,-7].forEach((k,i)=>setTimeout(()=>tone(330*semi(k),0.6,'sine',0.22,330*semi(k)*0.96),i*220)); break;
+  } }
+const LDV={triangle:1,sine:1.3,square:0.55,sawtooth:0.6};
 const semi=n=>Math.pow(2,n/12);
 let mStep=0,mWalk=2,motif=[];
 function newMotif(S){ motif=[]; let w=mWalk; for(let i=0;i<16;i++){ if((i%2===0&&Math.random()<0.7)||Math.random()<0.18){ w=clamp(w+Math.floor(rand(-2,3)),0,S.scale.length*2-1); motif.push(w); } else motif.push(-1); } mWalk=w; }
 function degFreq(S,d){ const oct=Math.floor(d/S.scale.length),i=d%S.scale.length; return S.root*semi(S.scale[i]+12*oct); }
+function s0(n){ return n%16; }
 function musicTick(){
-  if(!AC)return;
-  const S=(STAGES[curStage]||STAGES.plain).mus;
+  if(!AC)return; inMusic=true;
+  const S=(STAGES[curStage]||STAGES.plain).mus, LD=S.ld||'triangle', LV=LDV[LD]||1;
   const fighting=(game.state==='fight'||game.state==='intro'||game.state==='rend');
   const hot=fighting&&((game.pw===rules.win-1&&game.ew===rules.win-1)||(LOC&&OPP&&(LOC.hp<30||OPP.hp<30))||(game.mode==='br'&&AF.filter(f=>!f.dead).length<=2));
   const bpm=fighting?S.bpm*(hot?1.14:1):S.bpm*0.6, stepMs=60000/bpm/4;
@@ -1852,6 +1866,8 @@ function musicTick(){
       if(s===0||s===10||(hot&&s===6)){ const bf=degFreq(S,bd)/2; tone(bf,0.4,'triangle',0.22,bf*0.97); }
       if(s===0||s===8){ tone(88,0.38,'sine',0.6,38); noise(0.14,700,150,0.22,'lowpass'); }
       else if(s===4||s===12||(hot&&(s===14||s===6)))tone(120,0.16,'sine',0.25,60);
+      if(s===0&&bar%2===0)[0,2,4].forEach(k=>tone(degFreq(S,bd+k),1.9,'sine',0.03));
+      if(hot&&s%2===1)tone(degFreq(S,(s>>1)%5+bd+7),0.11,'square',0.022);
       if(s%4===2)noise(0.05,7000,9500,0.07);
       if(s===15&&hot)noise(0.1,5000,9000,0.1);
     } else {
@@ -1859,9 +1875,11 @@ function musicTick(){
       if(s%4===0)tone(degFreq(S,(s/4+bd*2)%5+5),1.2,'triangle',0.05);
     }
     const m=motif[s];
-    if(m!==undefined&&m>=0&&(fighting||s%4===2)){ const f=degFreq(S,m+5); tone(f,fighting?0.45:0.9,'triangle',fighting?0.085:0.06,f*0.995); tone(f*2,0.2,'sine',0.025); }
+    if(m!==undefined&&m>=0&&(fighting||s%4===2)){ const f=degFreq(S,m+5); tone(f,fighting?0.45:0.9,LD,(fighting?0.085:0.06)*LV,f*0.995); tone(f*2,0.2,'sine',0.025); }
   }
-  mStep++; setTimeout(musicTick,stepMs);
+  if(!muted&&ATM.w==='rain'&&s0(mStep)%2===0)noise(0.35,5200,7200,0.05,'highpass');
+  else if(!muted&&(ATM.w==='snow'||ATM.w==='fog')&&mStep%16===0)noise(2.6,260,520,0.05);
+  inMusic=false; mStep++; setTimeout(musicTick,stepMs);
 }
 
 /* ---------- attack data ---------- */
@@ -2936,7 +2954,7 @@ muteBtn.addEventListener('click',()=>{ muted=!muted; audioInit(); if(master)mast
 window.addEventListener('keydown',e=>{ if(e.code==='Escape'&&(game.state==='fight'||game.state==='intro'))leaveOnline(); });
 
 P=new Fighter('P','nagi',0); E=new Fighter('E','onimaru',1); FS=[P,E,new Fighter('F3','mio',2),new Fighter('F4','kage',3)]; for(let i=4;i<10;i++)FS.push(new Fighter('N'+i,'nagi',i)); AF=[P,E]; LOC=P; OPP=E;
-try{ atmInit(); }catch(e){}
+try{ atmInit(); audInit(); }catch(e){}
 showMenu();
 if(!FB_CONFIG)$('gate').hidden=true; else { try{ fbInit(); }catch(e){} }
 $('loading').style.display='none';
