@@ -142,6 +142,8 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}#hud,#touch,#t
 #stick{position:absolute;left:max(24px,env(safe-area-inset-left,0px));bottom:34px;width:150px;height:150px;border-radius:50%;pointer-events:auto;touch-action:none;background:radial-gradient(circle,#ffffff14,#ffffff06 70%);border:2px solid #f2ecd655}
 #knob{position:absolute;left:43px;top:43px;width:64px;height:64px;border-radius:50%;background:#f2ecd6aa;border:2px solid #fff;box-shadow:0 0 14px #5be7ff66}
 #btns{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:22px;width:300px;height:250px}
+#lockB{position:absolute;right:10px;top:-8px;padding:6px 12px;border-radius:14px;font-weight:800;font-size:13px;font-family:inherit;color:var(--moon);background:#0a0f24a8;border:2px solid #f2ecd68a;pointer-events:auto;touch-action:none;cursor:pointer;letter-spacing:.04em}
+#lockB.on{background:#c2305fcc;border-color:#ffd6e4;box-shadow:0 0 14px #ff5a8c99}
 .tb{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:50%;pointer-events:auto;touch-action:none;font-weight:800;color:var(--moon);background:#0a0f24a8;border:2.5px solid #f2ecd6bb;text-align:center;line-height:1.1;letter-spacing:.04em;cursor:pointer}
 .tb.act{background:#f2ecd6dd;color:var(--ink)}
 .tb small{display:block;font-size:10px;font-weight:700;opacity:.8}
@@ -193,6 +195,7 @@ html{color-scheme:dark}
   <div id="touch" hidden>
     <div id="stick"><div id="knob"></div></div>
     <div id="btns">
+      <button id="lockB" type="button">ロック OFF</button>
       <div class="tb" id="bAtk" data-act="attack">攻撃</div>
       <div class="tb" id="bLn" data-act="launch">打上<small>うちあげ</small></div>
       <div class="tb" id="bJp" data-act="jump">ジャンプ</div>
@@ -2813,9 +2816,10 @@ function camPtrInit(){
   const live=()=>game.state!=='menu'&&game.state!=='mend'&&!game.cine;
   window.addEventListener('pointerdown',e=>{ if(CAMV.id>=0||!live()||bad(e.target))return; CAMV.id=e.pointerId; CAMV.lx=e.clientX; CAMV.ly=e.clientY; CAMV.x0=e.clientX; CAMV.y0=e.clientY; CAMV.t0=performance.now(); CAMV.hold=2.2; });
   window.addEventListener('pointermove',e=>{ if(e.pointerId!==CAMV.id)return; const dx=(e.clientX-CAMV.lx)*CAMV.sens, dy=(e.clientY-CAMV.ly)*CAMV.sens; CAMV.lx=e.clientX; CAMV.ly=e.clientY; CAMV.hold=2.2;
-    if(CAMV.mode===1){ CAMV.fyaw-=dx*0.006*CAMV.inv; CAMV.fpitch=clamp(CAMV.fpitch-dy*0.005*CAMV.inv,-0.5,0.95); CAMV.snap=0; }
+    if(CAMV.mode===1&&!CAMV.lock){ CAMV.fyaw-=dx*0.006*CAMV.inv; CAMV.fpitch=clamp(CAMV.fpitch-dy*0.005*CAMV.inv,-0.5,0.95); CAMV.snap=0; }
     else{ CAMV.yaw=clamp(CAMV.yaw-dx*0.006*CAMV.inv,-1.7,1.7); CAMV.pitch=clamp(CAMV.pitch-dy*0.005*CAMV.inv,-0.55,0.95); } });
   const up=e=>{ if(e.pointerId===CAMV.id){ CAMV.id=-1; CAMV.hold=CAMV.ret?1.2:1e9; if(CAMV.mode===1&&e.type==='pointerup'&&performance.now()-CAMV.t0<260&&Math.hypot(e.clientX-CAMV.x0,e.clientY-CAMV.y0)<12)CAMV.snap=0.6; } };
+  const lb=$('lockB'); if(lb){ const tg=e=>{ e.preventDefault(); e.stopPropagation(); audioInit(); sfx('ui'); CAMV.lock=!CAMV.lock; lb.classList.toggle('on',!!CAMV.lock); lb.textContent=CAMV.lock?'ロック ON':'ロック OFF'; }; lb.addEventListener('pointerdown',tg); lb.addEventListener('click',e=>e.preventDefault()); }
   window.addEventListener('pointerup',up); window.addEventListener('pointercancel',up);
   document.querySelectorAll('[data-cam]').forEach(b=>{ const k=b.dataset.cam, v=parseFloat(b.dataset.v); b.classList.toggle('on',CAMV[k]===v);
     b.addEventListener('click',()=>{ audioInit(); sfx('ui'); CAMV[k]=v; try{ localStorage.setItem('sakurasen_cam',JSON.stringify({ret:CAMV.ret,fol:CAMV.fol,inv:CAMV.inv,mode:CAMV.mode,sens:CAMV.sens})); }catch(e){} document.querySelectorAll('[data-cam="'+k+'"]').forEach(x=>x.classList.toggle('on',x===b)); }); });
@@ -2867,6 +2871,7 @@ function updateCamera(rdt){
     const L=VF||LOC; const dx=OPP.pos.x-L.pos.x,dz=OPP.pos.z-L.pos.z,sep=Math.hypot(dx,dz)||0.001,fx=dx/sep,fz=dz/sep;
     if(CAMV.mode===1){
       if(CAMV.init){ CAMV.fyaw=Math.atan2(fx,fz); CAMV.init=false; }
+      if(CAMV.lock&&CAMV.snap<=0)CAMV.snap=0.2;
       if(CAMV.snap>0){ let d=Math.atan2(fx,fz)-CAMV.fyaw; d=Math.atan2(Math.sin(d),Math.cos(d)); CAMV.fyaw+=d*damp(10,rdt); CAMV.snap-=rdt; }
       camDir.x=Math.sin(CAMV.fyaw); camDir.z=Math.cos(CAMV.fyaw);
       const D=(game.mode==='br'?9.5:8.6), p=CAMV.fpitch, ty=L.pos.y+1.5;
