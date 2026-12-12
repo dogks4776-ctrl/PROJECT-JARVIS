@@ -2846,6 +2846,14 @@ function foeMarks(){
     el.firstChild.style.transform='rotate('+ang.toFixed(3)+'rad)';
     const t=Math.round(m.d)+'m'; if(el._t!==t){ el._t=t; el.lastChild.textContent=t; } }
 }
+function trDummy(f,tg,mode){
+  const inp=blank(); if(!tg)return inp; const dx=tg.pos.x-f.pos.x, dz=tg.pos.z-f.pos.z, d=Math.hypot(dx,dz)||1, ux=dx/d, uz=dz/d;
+  if(mode===2){ if(d>2.4){ inp.mx=ux; inp.mz=uz; } }
+  else { const R=ARENA_R*0.72, r=Math.hypot(f.pos.x,f.pos.z); let mx=-ux, mz=-uz;
+    if(r>R){ const k=Math.min(1,(r-R)/4); mx=mx*(1-k)+(-f.pos.z/r)*k*1.0-(f.pos.x/r)*k*0.5; mz=mz*(1-k)+(f.pos.x/r)*k*1.0-(f.pos.z/r)*k*0.5; }
+    const l=Math.hypot(mx,mz)||1; inp.mx=mx/l; inp.mz=mz/l; }
+  return inp;
+}
 function cineFx(){ const cn=!!game.cine; if(cn!==cineOn){ cineOn=cn; $('lbox').classList.toggle('on',cn); } const ln=cn&&game.cine.st<0.75; if(ln!==linesOn){ linesOn=ln; $('lines').classList.toggle('on',ln); } }
 function updateCamera(rdt){
   if(game.state==='menu'||game.state==='mend'){
@@ -2926,7 +2934,7 @@ function frame(now){
       for(const f of AF){
         if(game.cine&&f!==game.cine&&f!==game.cine.spTarget){ f.pose(dt); continue; }
         const tg=targetOf(f); let inp;
-        if(!fighting||f.dead||(game.coop&&game.wbreak>0&&f.ctrl==='cpu'))inp=blank(); else if(f.ctrl==='human')inp=pin; else if(f.ctrl==='peer'&&f.peer)inp=remoteInput(f); else if(game.train&&f===E&&!game.trAi)inp=blank(); else inp=aiInput(f,tg,dt);
+        if(!fighting||f.dead||(game.coop&&game.wbreak>0&&f.ctrl==='cpu'))inp=blank(); else if(f.ctrl==='human')inp=pin; else if(f.ctrl==='peer'&&f.peer)inp=remoteInput(f); else if(game.train&&f===E&&!game.trAi)inp=blank(); else if(game.train&&f===E&&game.trAi>=2)inp=trDummy(f,tg,game.trAi); else inp=aiInput(f,tg,dt);
         f.update(dt,inp,tg);
       }
       separate(); hazardTick(dt);
@@ -2984,7 +2992,8 @@ $('rkPvp').addEventListener('click',()=>{ audioInit(); sfx('ui'); hostRoom('pvp'
 $('rkTeam').addEventListener('click',()=>{ audioInit(); sfx('ui'); hostRoom(true); });
 $('trainBtn').addEventListener('click',()=>{ netReset(); setOnMsg(''); $('roomCode').textContent=''; sel.train=true; startMatch(); });
 $('trEnemy').addEventListener('click',()=>{ sfx('ui'); const i=CHKEYS.indexOf(E.key); let k=CHKEYS[(i+1)%CHKEYS.length]; if(k===P.key)k=CHKEYS[(CHKEYS.indexOf(k)+1)%CHKEYS.length]; E.setChar(k,k===sel.me); setNames(); $('trEnemy').textContent='相手：'+(CH[k].name)+' ▶'; trReset(); });
-$('trAi').addEventListener('click',()=>{ sfx('ui'); game.trAi=!game.trAi; $('trAi').textContent=game.trAi?'相手：反撃する':'相手：動かない'; });
+const TRAI=['相手：動かない','相手：反撃する','相手：近づくだけ','相手：逃げ回る'];
+$('trAi').addEventListener('click',()=>{ sfx('ui'); game.trAi=((game.trAi|0)+1)%4; $('trAi').textContent=TRAI[game.trAi]; });
 $('trGauge').addEventListener('click',()=>{ sfx('ui'); game.trG=!game.trG; $('trGauge').textContent='必殺ゲージMAX：'+(game.trG?'ON':'OFF'); });
 $('trGuideBtn').addEventListener('click',()=>{ sfx('ui'); const g=$('trGuide'); g.hidden=!g.hidden; if(!g.hidden)g.innerHTML=guideHtml(P.key)+'<hr>'+guideHtml(E.key); });
 $('trReset').addEventListener('click',()=>{ sfx('ui'); trReset(); });
