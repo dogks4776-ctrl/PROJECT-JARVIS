@@ -232,6 +232,7 @@ html{color-scheme:dark}
     <div id="brand"><h1>桜閃</h1>
     <div class="sub">SAKURASEN ／ 剣戟バトル</div></div>
     <div class="pg" data-pg="home">
+      <div class="tip" id="lbNote" hidden style="color:#ffd27a"></div>
       <div class="tip" id="homeNote"></div>
       <div class="tiles">
         <button class="tile big" style="background:#ff9fc2" data-go="solo"><b>ひとりで遊ぶ</b><span>CPUと戦う（1対1・乱戦・チーム戦・協力）</span></button>
@@ -2572,6 +2573,7 @@ function setMenuPose(){
   P.reset(-2.4,0,Math.PI/2); E.reset(2.4,0,-Math.PI/2); P.gauge=0; E.gauge=0;
 }
 function menuChars(){ const prev=(sel.me==='onimaru')?'nagi':'onimaru'; P.setChar(sel.me,false); E.setChar(prev,false); }
+function lbClear(){ const r=recLoad(); if(r.lbm){ r.lbm=null; recSave(); } }
 function showMenu(){
   game.state='menu'; game.rank=false; game.pvp=false; if(game.rulesBak){ Object.assign(rules,game.rulesBak); game.rulesBak=null; } game.train=false; game.replay=null; $('trHud').hidden=true; $('trGuide').hidden=true; $('rpBar').hidden=true; goPage(net.role!=='off'?'lobby':'home'); if(net.role!=='off')renderLobby(); chLabel(); fbRoomSync(); game.cine=null; game.winner=null; timeScale=1; $('vig').style.opacity=0; setMode('duel',2); setTeam(false,false); LOC=P; refreshView();
   $('menu').hidden=false; $('result').hidden=true; $('hud').hidden=true; $('touch').hidden=true; $('pause').hidden=true; setMenuPose(); menuChars(); if(sel.stage!=='rand')setStage(sel.stage,false); else if(curBig)setStage(curStage,false); updateLobby();
@@ -2967,7 +2969,10 @@ function rankRender(){ const b=$('rkCard'); if(!b)return; const rt=myRt(), SS=re
   mk({t:'small'},'シーズン'+seasonNo()+'　あと'+seasonLeft()+'日（終わると最高段位に応じてコイン＋称号。レートは半分だけ戻ります）');
   if(r.sMsg){ const m=r.sMsg; const e=mk({t:'small'},'🎉 シーズン'+m.s+' 終了！最高段位「'+m.n+'」（レート'+m.r+'）　ごほうび 🪙'+m.c); e.style.color='#ffd27a'; r.sMsg=null; recSave(); }
   if(r.hist&&r.hist.length){ mk({t:'small'},'これまでの称号：'+r.hist.slice().reverse().map(h=>'S'+h.s+' '+h.n).join(' ／ ')); } }
-function homeInfo(){ { const a=$('tileMs'), c=$('tileCn'); if(a){ const n=msClaimable(); a.textContent=n?('受け取れる報酬が '+n+' つ！'):'毎日の課題でコインをもらう'; } { const q=$('tileBp'); if(q){ const k=bpClaimable(); q.textContent=k?('受け取れる報酬が '+k+' つ！'):'パス '+bpTier(bpEnsure(recLoad()).x)+' 段'; } } if(c)c.textContent='🪙 '+coinsOf()+'　色違い・技の色'; } const t=$('tileRk'); if(t){ const q=rankInfo(myRt()); t.textContent=q.name+'　レート '+myRt(); } const e=$('homeNote'); if(e)e.textContent=sel.daily?'今日のルール：'+DAILY[todayRule()].n+'（ONで遊べます）':''; }
+function lbCheck(){ const r=recLoad(), dk=dayKey(); if(r.lb&&r.lb.d===dk)return null;
+  const yd=new Date(Date.parse(dk)-86400000).toISOString().slice(0,10), st=(r.lb&&r.lb.d===yd)?(r.lb.s||0)+1:1;
+  const coin=20+10*(Math.min(st,7)-1)+((st%7===0)?100:0); r.cn=(r.cn||0)+coin; r.lb={d:dk,s:st}; r.lbm={s:st,c:coin}; recSave(); return r.lbm; }
+function homeInfo(){ try{ lbCheck(); const r0=recLoad(), e0=$('lbNote'); if(e0){ if(r0.lbm&&r0.lb&&r0.lb.d===dayKey()){ e0.hidden=false; e0.textContent='🎁 ログインボーナス！ '+r0.lbm.s+'日連続　🪙'+r0.lbm.c+'（7日連続ごとに +100）'; } else e0.hidden=true; } }catch(e){} { const a=$('tileMs'), c=$('tileCn'); if(a){ const n=msClaimable(); a.textContent=n?('受け取れる報酬が '+n+' つ！'):'毎日の課題でコインをもらう'; } { const q=$('tileBp'); if(q){ const k=bpClaimable(); q.textContent=k?('受け取れる報酬が '+k+' つ！'):'パス '+bpTier(bpEnsure(recLoad()).x)+' 段'; } } if(c)c.textContent='🪙 '+coinsOf()+'　色違い・技の色'; } const t=$('tileRk'); if(t){ const q=rankInfo(myRt()); t.textContent=q.name+'　レート '+myRt(); } const e=$('homeNote'); if(e)e.textContent=sel.daily?'今日のルール：'+DAILY[todayRule()].n+'（ONで遊べます）':''; }
 function chLabel(){ const n=(CH[sel.me]&&CH[sel.me].name)||''; const t=$('tileCh'); if(t)t.textContent='いま：'+n; document.querySelectorAll('.curCh').forEach(x=>{ x.textContent=n; }); }
 function syncModeUI(){ const br=(sel.mode==='br'),tm=br&&sel.team,co=br&&sel.coop; $('cntRow').hidden=(!br)||tm||co; $('startBtn').textContent=co?'CPUと協力戦':(tm?'CPUとチーム戦':(br?'CPUと乱戦':'CPUと戦う')); $('hostBtn').textContent=co?'部屋を作る（協力）':(tm?'部屋を作る（チーム戦）':(br?'部屋を作る（乱戦）':'部屋を作る')); }
 function resetOnlineForChange(){ if(net.role!=='off'){ netReset(); setOnMsg(''); $('roomCode').textContent=''; } }
