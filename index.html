@@ -396,7 +396,8 @@ html{color-scheme:dark}
       <div class="oh tc" style="font-size:14px;margin-top:14px">操作ボタンの大きさ（タッチ操作）</div>
       <div class="row tc"><span class="lab">右のボタン</span><button class="btn" data-tz="0.8">小</button><button class="btn on" data-tz="1">中</button><button class="btn" data-tz="1.2">大</button></div>
       <div class="oh" style="font-size:14px;margin-top:14px">視点（カメラ）</div>
-      <div class="tip">戦闘中、画面の何もない所をドラッグすると、視点を左右・上下に動かせます。</div>
+      <div class="tip">戦闘中、画面の何もない所をドラッグすると、視点を動かせます（フリー方式では、軽くタップすると相手の方へ向き直します）。</div>
+      <div class="row"><span class="lab">カメラ方式</span><button class="btn on" data-cam="mode" data-v="1">フリー（三人称）</button><button class="btn" data-cam="mode" data-v="0">相手を追う</button></div>
       <div class="row"><span class="lab">相手への追尾</span><button class="btn on" data-cam="fol" data-v="5">強い</button><button class="btn" data-cam="fol" data-v="2">弱い</button></div>
       <div class="row"><span class="lab">手を離すと</span><button class="btn on" data-cam="ret" data-v="1">元に戻る</button><button class="btn" data-cam="ret" data-v="0">そのまま</button></div>
       <div class="row"><span class="lab">ドラッグの向き</span><button class="btn on" data-cam="inv" data-v="1">通常</button><button class="btn" data-cam="inv" data-v="-1">反転</button></div>
@@ -422,7 +423,7 @@ html{color-scheme:dark}
     <div class="pgh"><button class="btn back" data-go="home">← もどる</button><span class="pgt">あそびかた</span></div>
     <div class="help pc">移動 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>／矢印　攻撃 <kbd>J</kbd>　打ち上げ <kbd>K</kbd><br>ジャンプ <kbd>Space</kbd>　ダッシュ <kbd>L</kbd>　必殺 <kbd>E</kbd>（ゲージ満タン）<br>マウス：左クリック＝攻撃　右クリック＝打ち上げ</div>
     <div class="help tc">左のスティックで移動、右のボタンで攻撃・打ち上げ・ジャンプ・ダッシュ・必殺。</div>
-    <div class="tip">受け身：連続技を受けている最中にダッシュを押すと、必殺ゲージを20使って体勢を立て直し、連続技を止められます（受けてから少したったあと・約1秒に1回）。<br>視点：画面の何もない所をドラッグすると、視点を上下左右に動かせます（離すと戻ります）。設定は「ルール設定」にあります。<br>連続技：攻撃を3回連打 ／ 打ち上げ → ジャンプ → 空中で攻撃連打 → 打ち上げで叩きつけ<br>空中ダッシュは、スティックを離すと敵を高さごと追いかけます。空中で技を当てると、ジャンプとダッシュが1回戻ります。</div>
+    <div class="tip">受け身：連続技を受けている最中にダッシュを押すと、必殺ゲージを20使って体勢を立て直し、連続技を止められます（受けてから少したったあと・約1秒に1回）。<br>視点：画面の何もない所をドラッグすると、視点を動かせます。軽くタップで相手の方へ向き直します。スティックはカメラの向き基準で動きます。「相手を追う」方式は「ルール設定」で選べます。<br>連続技：攻撃を3回連打 ／ 打ち上げ → ジャンプ → 空中で攻撃連打 → 打ち上げで叩きつけ<br>空中ダッシュは、スティックを離すと敵を高さごと追いかけます。空中で技を当てると、ジャンプとダッシュが1回戻ります。</div>
     <div class="soon">バトルロイヤル：3〜4人で最後の一人を目指す乱戦。友達は最大3人まで入れて、空き枠はCPUが埋めます。部屋を作った人が「開始」を押すと始まります。</div>
     <div class="soon">オンライン：1人が「部屋を作る」、もう1人がそのコードを入れて「入る」。キャラは各自で選べます。</div>
     </div>
@@ -2802,18 +2803,19 @@ function separate(){
 
 /* ---------- camera ---------- */
 const cam={pos:new T.Vector3(0,6,-14),look:new T.Vector3(0,1.5,0)};
-const CAMV={yaw:0,pitch:0,hold:0,id:-1,lx:0,ly:0,ret:1,fol:5,inv:1};
-try{ const a=JSON.parse(localStorage.getItem('sakurasen_cam')||'null'); if(a){ if(a.ret===0||a.ret===1)CAMV.ret=a.ret; if(a.fol>0&&a.fol<=8)CAMV.fol=a.fol; if(a.inv===1||a.inv===-1)CAMV.inv=a.inv; } }catch(e){}
+const CAMV={yaw:0,pitch:0,hold:0,id:-1,lx:0,ly:0,ret:1,fol:5,inv:1,mode:1,fyaw:0,fpitch:0.05,init:true,snap:0,t0:0,x0:0,y0:0};
+try{ const a=JSON.parse(localStorage.getItem('sakurasen_cam')||'null'); if(a){ if(a.ret===0||a.ret===1)CAMV.ret=a.ret; if(a.fol>0&&a.fol<=8)CAMV.fol=a.fol; if(a.inv===1||a.inv===-1)CAMV.inv=a.inv; if(a.mode===0||a.mode===1)CAMV.mode=a.mode; } }catch(e){}
 function camPtrInit(){
   const bad=t=>t&&t.closest&&t.closest('.tb,#stick,#pause,#menu,#result,#trHud,#trGuide,#gate,button,input,select,a,textarea');
   const live=()=>game.state!=='menu'&&game.state!=='mend'&&!game.cine;
-  window.addEventListener('pointerdown',e=>{ if(CAMV.id>=0||!live()||bad(e.target))return; CAMV.id=e.pointerId; CAMV.lx=e.clientX; CAMV.ly=e.clientY; CAMV.hold=2.2; });
+  window.addEventListener('pointerdown',e=>{ if(CAMV.id>=0||!live()||bad(e.target))return; CAMV.id=e.pointerId; CAMV.lx=e.clientX; CAMV.ly=e.clientY; CAMV.x0=e.clientX; CAMV.y0=e.clientY; CAMV.t0=performance.now(); CAMV.hold=2.2; });
   window.addEventListener('pointermove',e=>{ if(e.pointerId!==CAMV.id)return; const dx=e.clientX-CAMV.lx, dy=e.clientY-CAMV.ly; CAMV.lx=e.clientX; CAMV.ly=e.clientY; CAMV.hold=2.2;
-    CAMV.yaw=clamp(CAMV.yaw-dx*0.006*CAMV.inv,-1.7,1.7); CAMV.pitch=clamp(CAMV.pitch-dy*0.005*CAMV.inv,-0.55,0.95); });
-  const up=e=>{ if(e.pointerId===CAMV.id){ CAMV.id=-1; CAMV.hold=CAMV.ret?1.2:1e9; } };
+    if(CAMV.mode===1){ CAMV.fyaw-=dx*0.006*CAMV.inv; CAMV.fpitch=clamp(CAMV.fpitch-dy*0.005*CAMV.inv,-0.5,0.95); CAMV.snap=0; }
+    else{ CAMV.yaw=clamp(CAMV.yaw-dx*0.006*CAMV.inv,-1.7,1.7); CAMV.pitch=clamp(CAMV.pitch-dy*0.005*CAMV.inv,-0.55,0.95); } });
+  const up=e=>{ if(e.pointerId===CAMV.id){ CAMV.id=-1; CAMV.hold=CAMV.ret?1.2:1e9; if(CAMV.mode===1&&e.type==='pointerup'&&performance.now()-CAMV.t0<260&&Math.hypot(e.clientX-CAMV.x0,e.clientY-CAMV.y0)<12)CAMV.snap=0.6; } };
   window.addEventListener('pointerup',up); window.addEventListener('pointercancel',up);
   document.querySelectorAll('[data-cam]').forEach(b=>{ const k=b.dataset.cam, v=parseFloat(b.dataset.v); b.classList.toggle('on',CAMV[k]===v);
-    b.addEventListener('click',()=>{ audioInit(); sfx('ui'); CAMV[k]=v; try{ localStorage.setItem('sakurasen_cam',JSON.stringify({ret:CAMV.ret,fol:CAMV.fol,inv:CAMV.inv})); }catch(e){} document.querySelectorAll('[data-cam="'+k+'"]').forEach(x=>x.classList.toggle('on',x===b)); }); });
+    b.addEventListener('click',()=>{ audioInit(); sfx('ui'); CAMV[k]=v; try{ localStorage.setItem('sakurasen_cam',JSON.stringify({ret:CAMV.ret,fol:CAMV.fol,inv:CAMV.inv,mode:CAMV.mode})); }catch(e){} document.querySelectorAll('[data-cam="'+k+'"]').forEach(x=>x.classList.toggle('on',x===b)); }); });
 }
 let menuT=0,showAcc=0,showK=-1;
 const _v=new T.Vector3(),_w=new T.Vector3();
@@ -2821,7 +2823,7 @@ let cineOn=false,linesOn=false;
 function cineFx(){ const cn=!!game.cine; if(cn!==cineOn){ cineOn=cn; $('lbox').classList.toggle('on',cn); } const ln=cn&&game.cine.st<0.75; if(ln!==linesOn){ linesOn=ln; $('lines').classList.toggle('on',ln); } }
 function updateCamera(rdt){
   if(game.state==='menu'||game.state==='mend'){
-    CAMV.yaw=0; CAMV.pitch=0; menuT+=rdt*0.16; const gh0=groundAt(0,0,50),R=15; _v.set(Math.cos(menuT)*R,gh0+6.5,Math.sin(menuT)*R); _w.set(0,gh0+1.8,0);
+    CAMV.yaw=0; CAMV.pitch=0; CAMV.init=true; CAMV.snap=0; menuT+=rdt*0.16; const gh0=groundAt(0,0,50),R=15; _v.set(Math.cos(menuT)*R,gh0+6.5,Math.sin(menuT)*R); _w.set(0,gh0+1.8,0);
     cam.pos.lerp(_v,damp(3,rdt)); cam.look.lerp(_w,damp(3,rdt));
   } else if(game.cine){
     const A=game.cine,B=A.spTarget||targetOf(A); const dx=B.pos.x-A.pos.x,dz=B.pos.z-A.pos.z,d=Math.hypot(dx,dz)||1,fx=dx/d,fz=dz/d;
@@ -2829,6 +2831,16 @@ function updateCamera(rdt){
     else { const ang=A.st*0.9; const mx=(A.pos.x+B.pos.x)/2,mz=(A.pos.z+B.pos.z)/2; _v.set(mx+Math.cos(ang)*8,B.pos.y+3.2,mz+Math.sin(ang)*8); _w.set(B.pos.x,B.pos.y+1.2,B.pos.z); cam.pos.lerp(_v,damp(8,rdt)); cam.look.lerp(_w,damp(10,rdt)); }
   } else {
     const L=VF||LOC; const dx=OPP.pos.x-L.pos.x,dz=OPP.pos.z-L.pos.z,sep=Math.hypot(dx,dz)||0.001,fx=dx/sep,fz=dz/sep;
+    if(CAMV.mode===1){
+      if(CAMV.init){ CAMV.fyaw=Math.atan2(fx,fz); CAMV.init=false; }
+      if(CAMV.snap>0){ let d=Math.atan2(fx,fz)-CAMV.fyaw; d=Math.atan2(Math.sin(d),Math.cos(d)); CAMV.fyaw+=d*damp(10,rdt); CAMV.snap-=rdt; }
+      camDir.x=Math.sin(CAMV.fyaw); camDir.z=Math.cos(CAMV.fyaw);
+      const D=(game.mode==='br'?9.5:8.6), p=CAMV.fpitch, ty=L.pos.y+1.5;
+      _v.set(L.pos.x-camDir.x*D,ty+2.4-p*6.5,L.pos.z-camDir.z*D);
+      const r=Math.hypot(_v.x,_v.z); const cr=(curS&&curS.camR)||(ARENA_R+4); if(r>cr){ _v.x*=cr/r; _v.z*=cr/r; }
+      _w.set(L.pos.x,ty+0.4+p*5,L.pos.z);
+      cam.pos.lerp(_v,damp(12,rdt)); cam.look.lerp(_w,damp(14,rdt));
+    } else {
     camDir.x+=(fx-camDir.x)*damp(CAMV.fol,rdt); camDir.z+=(fz-camDir.z)*damp(CAMV.fol,rdt);
     if(CAMV.id<0&&CAMV.ret&&(CAMV.yaw||CAMV.pitch)){ if(CAMV.hold>0)CAMV.hold-=rdt; else{ const k=Math.exp(-2.4*rdt); CAMV.yaw*=k; CAMV.pitch*=k; if(Math.abs(CAMV.yaw)<0.002)CAMV.yaw=0; if(Math.abs(CAMV.pitch)<0.002)CAMV.pitch=0; } }
     const l=Math.hypot(camDir.x,camDir.z)||1; camDir.x/=l; camDir.z/=l;
@@ -2839,6 +2851,7 @@ function updateCamera(rdt){
     if(CAMV.yaw||CAMV.pitch){ const ox=_v.x-_w.x, oz=_v.z-_w.z, c=Math.cos(CAMV.yaw), sn=Math.sin(CAMV.yaw); _v.x=_w.x+ox*c+oz*sn; _v.z=_w.z-ox*sn+oz*c; _v.y-=CAMV.pitch*3.2; _w.y+=CAMV.pitch*6.5;
       const r2=Math.hypot(_v.x,_v.z); if(r2>cr+3){ _v.x*=(cr+3)/r2; _v.z*=(cr+3)/r2; } }
     cam.pos.lerp(_v,damp(7,rdt)); cam.look.lerp(_w,damp(9,rdt));
+    }
   }
   shake*=Math.exp(-9*rdt);
   fovKick*=Math.exp(-8*rdt); { const tf=baseFov-fovKick; if(Math.abs(camera.fov-tf)>0.01){ camera.fov=tf; camera.updateProjectionMatrix(); } }
