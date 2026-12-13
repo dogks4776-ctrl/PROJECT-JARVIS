@@ -2916,6 +2916,15 @@ function trDummy(f,tg,mode){
   return inp;
 }
 function cineFx(){ const cn=!!game.cine; if(cn!==cineOn){ cineOn=cn; $('lbox').classList.toggle('on',cn); } const ln=cn&&game.cine.st<0.75; if(ln!==linesOn){ linesOn=ln; $('lines').classList.toggle('on',ln); } }
+function camClip(ox,oy,oz,v){
+  const dx=v.x-ox,dy=v.y-oy,dz=v.z-oz,len=Math.hypot(dx,dy,dz); if(len<0.01||!SOL.length)return;
+  const n=Math.ceil(len/0.5); let last=0;
+  for(let i=1;i<=n;i++){ const t=i/n,x=ox+dx*t,y=oy+dy*t,z=oz+dz*t; let hit=false;
+    for(let k=0;k<SOL.length;k++){ const so=SOL[k]; if(so.h<y-0.2)continue; if(solidInside(so,x,z,0.7)){ hit=true; break; } }
+    if(hit)break; last=t; }
+  if(last>=1)return;
+  const t=Math.max(last,Math.min(1,3.5/len)); v.set(ox+dx*t,oy+dy*t+(1-t)*2.2,oz+dz*t);
+}
 function updateCamera(rdt){
   if(game.state==='menu'||game.state==='mend'){
     CAMV.yaw=0; CAMV.pitch=0; CAMV.init=true; CAMV.snap=0; menuT+=rdt*0.16; const gh0=groundAt(0,0,50),R=15; _v.set(Math.cos(menuT)*R,gh0+6.5,Math.sin(menuT)*R); _w.set(0,gh0+1.8,0);
@@ -2934,7 +2943,7 @@ function updateCamera(rdt){
       const D=(game.mode==='br'?9.5:8.6), p=CAMV.fpitch, ty=L.pos.y+1.5;
       _v.set(L.pos.x-camDir.x*D,ty+2.4-p*6.5,L.pos.z-camDir.z*D);
       const r=Math.hypot(_v.x,_v.z); const cr=(curS&&curS.camR)||(ARENA_R+4); if(r>cr){ _v.x*=cr/r; _v.z*=cr/r; }
-      _w.set(L.pos.x,ty+0.4+p*5,L.pos.z);
+      _w.set(L.pos.x,ty+0.4+p*5,L.pos.z); camClip(L.pos.x,ty,L.pos.z,_v);
       cam.pos.lerp(_v,damp(12,rdt)); cam.look.lerp(_w,damp(14,rdt));
     } else {
     camDir.x+=(fx-camDir.x)*damp(CAMV.fol,rdt); camDir.z+=(fz-camDir.z)*damp(CAMV.fol,rdt);
@@ -2946,6 +2955,7 @@ function updateCamera(rdt){
     _w.set(L.pos.x*0.55+OPP.pos.x*0.45,1.5+avgY*0.55,L.pos.z*0.55+OPP.pos.z*0.45);
     if(CAMV.yaw||CAMV.pitch){ const ox=_v.x-_w.x, oz=_v.z-_w.z, c=Math.cos(CAMV.yaw), sn=Math.sin(CAMV.yaw); _v.x=_w.x+ox*c+oz*sn; _v.z=_w.z-ox*sn+oz*c; _v.y-=CAMV.pitch*3.2; _w.y+=CAMV.pitch*6.5;
       const r2=Math.hypot(_v.x,_v.z); if(r2>cr+3){ _v.x*=(cr+3)/r2; _v.z*=(cr+3)/r2; } }
+    camClip(L.pos.x,L.pos.y+1.5,L.pos.z,_v);
     cam.pos.lerp(_v,damp(7,rdt)); cam.look.lerp(_w,damp(9,rdt));
     }
   }
