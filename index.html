@@ -59,6 +59,12 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}#hud,#touch,#t
 #gasHud{position:absolute;left:50%;top:82px;transform:translateX(-50%);padding:5px 16px;border-radius:14px;background:#0a1a10c8;border:2px solid #8aff6acc;color:#d8ffb0;font-weight:800;font-size:14px;letter-spacing:.12em;pointer-events:none;white-space:nowrap;z-index:5}
 #gasHud.in{background:#3a0a14d8;border-color:#ff5a6a;color:#ffd0d6;animation:gaspulse .6s infinite alternate}
 @keyframes gaspulse{to{box-shadow:0 0 18px #ff5a6a}}
+#vsI{position:absolute;left:0;right:0;top:36%;display:flex;justify-content:center;align-items:center;gap:4vw;pointer-events:none;opacity:0;font-family:var(--serif);color:#fff;text-shadow:0 2px 10px #000a}
+#vsI.show{animation:vsi 1.6s ease forwards}
+#vsI .c{display:flex;flex-direction:column;align-items:center;padding:1.2vh 3vw;background:linear-gradient(90deg,#0000,#000b 20%,#000b 80%,#0000)}
+#vsI .c b{font-size:min(5.2vh,6vw);font-weight:900;letter-spacing:.08em}#vsI .c i{font-style:normal;font-size:min(2.6vh,3.4vw);color:var(--cc,#ffc8dc);letter-spacing:.2em}
+#vsI .v{font-size:min(7vh,9vw);font-weight:900;color:#ffd36a}
+@keyframes vsi{0%{opacity:0;transform:scale(1.25)}15%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0}}
 #spcut{position:absolute;left:-12%;right:-12%;top:27%;height:34%;pointer-events:none;opacity:0;transform:skewY(-5deg);background:linear-gradient(90deg,#0000,var(--cc,#ff9fc2cc) 16%,var(--cc,#ff9fc2cc) 84%,#0000);overflow:hidden;display:flex;align-items:center;justify-content:flex-start;padding-left:16%}
 #spcut i{font-style:normal;font-family:var(--serif);font-weight:900;font-size:min(30vh,30vw);line-height:1;color:#fff;opacity:.34;letter-spacing:.05em;text-shadow:0 0 30px #fff8}
 #spcut.show{animation:spcut 1.35s cubic-bezier(.2,.8,.3,1) forwards}
@@ -208,6 +214,7 @@ html{color-scheme:dark}
   <div id="gasTint"></div>
   <div id="gasHud" hidden></div>
   <div id="spcut"><i></i></div>
+  <div id="vsI"></div>
   <div id="banner"><b></b><small></small></div>
   <div id="vig"></div>
   <div id="lines"></div>
@@ -2279,7 +2286,7 @@ class Fighter{
   fwd(){ return {x:Math.sin(this.yaw),z:Math.cos(this.yaw)}; }
   update(dt,inp,foe){
     if(this.flash>0)this.flash=Math.max(0,this.flash-dt*5);
-    if(this.invuln>0)this.invuln-=dt;
+    if(this.invuln>0)this.invuln-=dt; if(this.jdCd>0)this.jdCd-=dt;
     if(this.dashCd>0)this.dashCd-=dt;
     if(this.tcd>0)this.tcd-=dt;
     this.st+=dt;
@@ -2387,6 +2394,7 @@ class Fighter{
     return d<a.range+0.6&&Math.abs(dy)<2.5&&(dx*Math.sin(this.yaw)+dz*Math.cos(this.yaw))>-0.3;
   }
   takeHit(a,src){
+    if(this.invuln>0&&this.state==='dash'&&this.st<0.2&&!(this.jdCd>0)&&a.dmg>0&&game.state==='fight'&&!game.cine&&!game.train&&net.role!=='guest'){ this.jdCd=1.6; this.gauge=Math.min(100,this.gauge+15); game.jd=0.55; timeScale=0.35; try{ banner('見切り','回避成功'); flashScreen('#cfeaff',0.25); burst(this.pos.x,this.pos.y+1,this.pos.z,18,5,0x9afcff,0.3); }catch(e){} }
     if(this.invuln>0||this.state==='ko'||game.state!=='fight')return null;
     const scale=Math.max(0.35,1-0.13*this.juggle); this.juggle++;
     const dmg=a.dmg*scale*this.ch.def*(rules.dm*RX.dm)*this.dmgIn*(src.dmgOut||1); this.hp=Math.max(0,this.hp-dmg);
@@ -2988,11 +2996,17 @@ function camClip(ox,oy,oz,v){
 }
 function lockNext(){ const f=VF||LOC; if(!f)return; const l=lkFoes(f); if(l.length<2)return; const cur=lkValid(f,LKP)?LKP:targetOf(f); const j=l.indexOf(cur); LKP=l[(j+1)%l.length]; CAMV.snap=0.6; }
 let _lnVis=null;
+let _vsPrev='';
+function vsShow(){ try{ if(game.train||game.coop||game.replay)return; const el=$('vsI'); const fs=AF.slice(0,game.mode==='br'?AF.length:2); el.innerHTML=''; fs.forEach((f,i)=>{ if(i&&(fs.length===2||true)){ if(fs.length===2&&i===1){ const v=document.createElement('div'); v.className='v'; v.textContent='VS'; el.appendChild(v); } } const c=document.createElement('div'); c.className='c'; const b=document.createElement('b'); b.textContent=nameOf(f); const k=document.createElement('i'); k.textContent=(f.ch&&f.ch.name)||''; c.appendChild(b); c.appendChild(k); el.appendChild(c); }); el.classList.remove('show'); void el.offsetWidth; el.classList.add('show'); }catch(e){} }
 function updateCamera(rdt){
   { const ln=document.getElementById('lockN'); if(ln){ const f=VF||LOC; const v=!!(LKON&&f&&lkFoes(f).length>1&&game.state==='fight'); if(v!==_lnVis){ _lnVis=v; ln.hidden=!v; } } }
   if(game.state==='menu'||game.state==='mend'){
     CAMV.yaw=0; CAMV.pitch=0; CAMV.init=true; CAMV.snap=0; menuT+=rdt*0.16; const gh0=groundAt(0,0,50),R=15; _v.set(Math.cos(menuT)*R,gh0+6.5,Math.sin(menuT)*R); _w.set(0,gh0+1.8,0);
     cam.pos.lerp(_v,damp(3,rdt)); cam.look.lerp(_w,damp(3,rdt));
+  } else if(game.state==='intro'&&!game.train&&!game.coop&&!game.cine&&!game.replay){
+    const L=VF||LOC, gh=groundAt(0,0,50), base=Math.atan2(L.pos.z,L.pos.x), ang=base-1.7+Math.min(game.t,1.5)*1.13, R=(game.mode==='br'?13:11.5);
+    _v.set(Math.cos(ang)*R,gh+3.6+Math.min(game.t,1.5)*0.6,Math.sin(ang)*R); _w.set(0,gh+1.5,0);
+    cam.pos.lerp(_v,damp(9,rdt)); cam.look.lerp(_w,damp(10,rdt));
   } else if(game.cine){
     const A=game.cine,B=A.spTarget||targetOf(A); const dx=B.pos.x-A.pos.x,dz=B.pos.z-A.pos.z,d=Math.hypot(dx,dz)||1,fx=dx/d,fz=dz/d;
     if(A.st<0.7){ const u=A.st/0.7; fovKick=Math.max(fovKick,3+u*8); _v.set(A.pos.x+fx*(2.9-u*0.5)-fz*0.9,A.pos.y+1.7+u*0.2,A.pos.z+fz*(2.9-u*0.5)+fx*0.9); _w.set(A.pos.x,A.pos.y+1.6,A.pos.z); cam.pos.lerp(_v,damp(14,rdt)); cam.look.lerp(_w,damp(14,rdt)); }
@@ -3076,6 +3090,7 @@ function frame(now){
       }
       separate(); hazardTick(dt); if(net.role!=='guest'&&fighting)gasTick(dt);
       game.t+=rdt;
+      if(game.jd>0){ game.jd-=rdt; if(game.jd<=0||game.state!=='fight'||game.cine){ game.jd=0; if(game.state==='fight')timeScale=1; } }
       if(game.state==='intro'){
         if(game.introStage===0&&game.t>1.5){ game.introStage=1; banner('開始','FIGHT'); }
         if(game.t>2.1){ game.state='fight'; game.t=0; }
@@ -3095,6 +3110,7 @@ function frame(now){
     updateFx(dt); updateParticles(dt); updatePetals(dt,worldT);
   }
   cineFx(); try{ foeMarks(); gasView(); specView(); }catch(e){}
+  if(game.state!==_vsPrev){ if(game.state==='intro')vsShow(); _vsPrev=game.state; }
   updateCamera(rdt);
   renderer.render(scene,camera);
 }
