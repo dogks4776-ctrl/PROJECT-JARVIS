@@ -2102,6 +2102,16 @@ const CH={
     atk:mkAtk({dmg:0.95,dur:0.72,lunge:1.35,range:2.7,launchRange:2.7,airRange:2.9}),sp:{n:8,iv:0.1,dmg:4.5,fin:14,tFin:1.75,tEnd:2.3,name:'疾風千裂',pat:'line',fx:'pierce',ff:'cross',c2:0xd0ffb0,txt:'疾風'}}
 };
 const CHKEYS=['nagi','onimaru','kage','mio','raiga','momiji','gantetsu','kitsune','tsukikage','hisame','homura','hisui','miyabi','arashi','soryu','tesshin','tsubaki','yasha','chidori','hotaru','hakuro','genbu'];
+const CHX={
+ nagi:{hs:'spike',sheath:1}, onimaru:{hs:'spike',armor:0x2b2b2b,cape:0x2b1018}, kage:{hs:'knot',cape:0x16171f,sheath:1},
+ mio:{flower:0xff9fc2}, raiga:{hs:'spike',armor:0xe9c46a,cape:0x1f2a4a}, momiji:{flower:0xff7a3a},
+ gantetsu:{hs:'knot',armor:0x6a6a74,sleeveK:1.25}, kitsune:{mark:0xc8283a,hs:'twin'}, tsukikage:{hs:'bob',cape:0x2a3248},
+ hisame:{flower:0xbfe8ff}, homura:{hs:'spike',cape:0x7a1a14,sheath:1,mark:0xff4a2a}, hisui:{sheath:1,hs:'bob'},
+ miyabi:{hs:'twin',flower:0xf2d28a}, soryu:{hs:'knot',armor:0x3a6aff,cape:0x1f3f8a}, tesshin:{armor:0xd0a040,hs:'knot',sleeveK:1.2},
+ tsubaki:{flower:0xff3a5a}, yasha:{hs:'spike',cape:0x1a0f2a,mark:0x9a3aff}, chidori:{hs:'bob',flower:0xfff08a},
+ hotaru:{hs:'twin',flower:0x9aff9a}, hakuro:{hs:'bob',fur:0xf4f8ff,cape:0xe8eef8,mark:0x7aa8d8}, genbu:{hs:'knot',armor:0x2a5a42,sleeveK:1.25},
+ arashi:{hs:'spike',sheath:1}
+};
 function buildModel(c){
   curMats=[];
   const root=new T.Group(), model=new T.Group(); model.rotation.order='YXZ'; root.add(model);
@@ -2128,6 +2138,25 @@ function buildModel(c){
     const a=part(new T.CylinderGeometry(0.09,0.075,0.6,10),c.kimono,0.05); a.position.y=-0.3; g.add(a);
     const h=part(new T.SphereGeometry(0.09,10,8),c.skin,0.05); h.position.y=-0.64; g.add(h); return g; }
   const rArm=arm(1), lArm=arm(-1); body.add(rArm); body.add(lArm);
+  { // 見た目の追加パーツ（全キャラ共通＋個別）
+    const hb=part(new T.CylinderGeometry(0.525,0.535,0.09,16),c.band,0.02); hb.position.y=0.045; model.add(hb);
+    for(const s of[-1,1]){ const ft=part(new T.BoxGeometry(0.17,0.07,0.3),0x1b1b24,0.03); ft.position.set(s*0.18,0.035,0.4); model.add(ft); }
+    for(const s of[-1,1]){ const cl=part(new T.BoxGeometry(0.045,0.34,0.03),0xf6f0e0,0); cl.position.set(s*0.085,0.68,0.29); cl.rotation.z=s*0.42; body.add(cl); }
+    for(const s of[-1,1]){ const br=new T.Mesh(new T.BoxGeometry(0.11,0.024,0.03),new T.MeshBasicMaterial({color:0x14151f})); br.position.set(s*0.1,0.065,0.255); br.rotation.z=s*0.25; head.add(br); }
+    const sk=c.sleeveK||1;
+    for(const a of[rArm,lArm]){ const sl=part(new T.CylinderGeometry(0.1,0.2*sk,0.42,10),c.kimono,0.04); sl.position.y=-0.4; a.add(sl); const tr=part(new T.CylinderGeometry(0.205*sk,0.205*sk,0.05,10),c.obi,0.02); tr.position.y=-0.6; a.add(tr); }
+    if(c.cape){ const cp=part(new T.BoxGeometry(0.7,1.25,0.05),c.cape,0.03); cp.position.set(0,0.28,-0.42); cp.rotation.x=0.1; body.add(cp); }
+    if(c.armor){ for(const s of[-1,1]){ const ar=part(new T.SphereGeometry(0.17,10,8),c.armor,0.04); ar.scale.set(1.1,0.6,1.05); ar.position.set(s*0.42,0.9,0); body.add(ar); const ar2=part(new T.SphereGeometry(0.15,10,8),c.armor,0.04); ar2.scale.set(1.0,0.5,1.0); ar2.position.set(s*0.45,0.8,0); body.add(ar2); } }
+    if(c.fur){ const fr=part(new T.TorusGeometry(0.36,0.1,8,16),c.fur,0.03); fr.rotation.x=Math.PI/2; fr.position.y=0.86; body.add(fr); }
+    if(c.sheath){ const sh=part(new T.BoxGeometry(0.07,0.07,0.95),0x1b1b24,0.03); sh.position.set(-0.36,-0.05,-0.15); sh.rotation.set(-0.3,0.12,0); body.add(sh); const tb=part(new T.CylinderGeometry(0.085,0.085,0.02,10),0xe9c46a,0); tb.rotation.x=Math.PI/2; tb.position.set(-0.36,-0.02,0.3); tb.rotation.set(Math.PI/2-0.3,0.12,0); body.add(tb); }
+    if(c.mark){ const mm=new T.MeshBasicMaterial({color:c.mark}); for(const s of[-1,1])for(let i=0;i<2;i++){ const ln=new T.Mesh(new T.BoxGeometry(0.1,0.018,0.02),mm); ln.position.set(s*0.19,-0.07-i*0.045,0.19); ln.rotation.set(0,s*0.78,s*(i?-0.15:0.15)); head.add(ln); } }
+    if(c.flower){ const fm=new T.MeshBasicMaterial({color:c.flower}); [[0.2,0.2,0.1,0.07],[0.27,0.12,0.06,0.055],[0.16,0.27,-0.02,0.05]].forEach(p=>{ const f=new T.Mesh(new T.SphereGeometry(p[3],8,6),fm); f.position.set(p[0],p[1],p[2]); head.add(f); }); }
+    const hs=c.hs;
+    if(hs==='spike'){ for(let i=0;i<5;i++){ const k=(i-2); const sp=part(new T.ConeGeometry(0.085,0.36,6),c.hair,0.05); sp.position.set(k*0.1,0.3-Math.abs(k)*0.03,-0.05); sp.rotation.set(-0.4,0,-k*0.35); head.add(sp); } }
+    else if(hs==='knot'){ const kn=part(new T.SphereGeometry(0.12,10,8),c.hair,0.05); kn.position.set(0,0.4,-0.04); head.add(kn); const kb=part(new T.CylinderGeometry(0.05,0.05,0.07,8),c.band,0); kb.position.set(0,0.3,-0.04); head.add(kb); }
+    else if(hs==='bob'){ const bb=part(new T.CylinderGeometry(0.3,0.285,0.34,16,1,true,Math.PI*0.32,Math.PI*1.36),c.hair,0.04); bb.position.set(0,-0.1,-0.01); head.add(bb); }
+    else if(hs==='twin'){ for(const s of[-1,1]){ const tw=part(new T.ConeGeometry(0.1,0.62,8),c.hair,0.05); tw.position.set(s*0.3,-0.12,-0.12); tw.rotation.set(Math.PI,0,s*0.12); head.add(tw); } }
+  }
   const glowMat=new T.MeshBasicMaterial({color:c.glow,transparent:true,opacity:0.3,blending:T.AdditiveBlending,depthWrite:false});
   function addBlade(armG,bl){
     const sw=new T.Group(); sw.position.y=-0.64; armG.add(sw);
@@ -2173,7 +2202,7 @@ class Fighter{
   setChar(key,alt,force){
     alt=!!alt; if(this.m&&this.key===key&&this.alt===alt&&!force)return;
     const ch=CH[key]; if(this.m)scene.remove(this.m.root);
-    const sk=skinParse(this.skinStr); this.key=key; this.alt=alt; this.ch=ch; this.color=sk.t?TRAILS[sk.t][2]:ch.glow; this.m=buildModel(Object.assign({},ch.model,alt?ch.alt:{},sk.o?OUTFITS[sk.o][2]:{})); scene.add(this.m.root);
+    const sk=skinParse(this.skinStr); this.key=key; this.alt=alt; this.ch=ch; this.color=sk.t?TRAILS[sk.t][2]:ch.glow; this.m=buildModel(Object.assign({},ch.model,CHX[key]||{},alt?ch.alt:{},sk.o?OUTFITS[sk.o][2]:{})); scene.add(this.m.root);
   }
   constructor(id,key,idx){
     this.id=id; this.idx=idx; this.active=(idx<2); this.ctrl='cpu'; this.peer=null; this.m=null; this.setChar(key,false);
