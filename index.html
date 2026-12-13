@@ -51,6 +51,9 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}#hud,#touch,#t
 @keyframes pop{0%{transform:scale(1.55)}100%{transform:scale(1)}}
 #ready{position:absolute;left:50%;top:84px;transform:translateX(-50%);padding:3px 18px;background:#e9c46a;color:#2a1a02;font-weight:700;letter-spacing:.3em;font-size:13px;opacity:0;transition:opacity .2s;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
 #ready.on{opacity:1;animation:glint .45s infinite alternate}
+#gasHud{position:absolute;left:50%;top:82px;transform:translateX(-50%);padding:5px 16px;border-radius:14px;background:#0a1a10c8;border:2px solid #8aff6acc;color:#d8ffb0;font-weight:800;font-size:14px;letter-spacing:.12em;pointer-events:none;white-space:nowrap;z-index:5}
+#gasHud.in{background:#3a0a14d8;border-color:#ff5a6a;color:#ffd0d6;animation:gaspulse .6s infinite alternate}
+@keyframes gaspulse{to{box-shadow:0 0 18px #ff5a6a}}
 #spcut{position:absolute;left:-12%;right:-12%;top:27%;height:34%;pointer-events:none;opacity:0;transform:skewY(-5deg);background:linear-gradient(90deg,#0000,var(--cc,#ff9fc2cc) 16%,var(--cc,#ff9fc2cc) 84%,#0000);overflow:hidden;display:flex;align-items:center;justify-content:flex-start;padding-left:16%}
 #spcut i{font-style:normal;font-family:var(--serif);font-weight:900;font-size:min(30vh,30vw);line-height:1;color:#fff;opacity:.34;letter-spacing:.05em;text-shadow:0 0 30px #fff8}
 #spcut.show{animation:spcut 1.35s cubic-bezier(.2,.8,.3,1) forwards}
@@ -196,6 +199,7 @@ html{color-scheme:dark}
     <div id="ready">必殺 READY</div>
     <div id="combo"><b id="comboN">0</b><span>連撃</span><em id="comboD"></em></div>
   </div>
+  <div id="gasHud" hidden></div>
   <div id="spcut"><i></i></div>
   <div id="banner"><b></b><small></small></div>
   <div id="vig"></div>
@@ -401,6 +405,8 @@ html{color-scheme:dark}
       <div class="row"><span class="lab">時間</span><button class="btn" data-r="time" data-v="30">30秒</button><button class="btn on" data-r="time" data-v="60">60秒</button><button class="btn" data-r="time" data-v="90">90秒</button><button class="btn" data-r="time" data-v="0">なし</button></div>
       <div class="row"><span class="lab">必殺ゲージ</span><button class="btn on" data-r="gm" data-v="1">ふつう</button><button class="btn" data-r="gm" data-v="1.8">溜まりやすい</button></div>
       <div class="row"><span class="lab">ダメージ</span><button class="btn" data-r="dm" data-v="0.7">小</button><button class="btn on" data-r="dm" data-v="1">ふつう</button><button class="btn" data-r="dm" data-v="1.4">大</button></div>
+      <div class="row"><span class="lab">毒ガス</span><button class="btn on" data-r="gas" data-v="1">あり</button><button class="btn" data-r="gas" data-v="0">なし</button></div>
+      <div class="tip">毒ガスあり：試合が長引くと、外側から毒ガスが広がって安全な場所が狭まります。ガスの中ではHPが減ります（対戦・バトルロイヤル・チーム戦）。</div>
       <div class="tip">オンラインでは、部屋を作った人の設定が使われます。</div>
     </div>
     <div id="atmPanel">
@@ -487,7 +493,7 @@ let LKP=null,LKON=false; let P=null,E=null,LOC=null,OPP=null,VF=null,FS=[],AF=[]
 /* ---------- online (P2P: host simulates, guest sends input and shows snapshots) ---------- */
 const CODE_CH='ABCDEFGHJKMNPQRSTVWXYZ23456789', PFX='sakurasen-v1-';
 const sel={me:'nagi',guest:'onimaru',stage:'plain',mode:'duel',count:4,team:false,coop:false};
-const rules={win:2,time:60,gm:1,dm:1};
+const rules={win:2,time:60,gm:1,dm:1,gas:1};
 const ATM={t:'auto',w:'auto'}; try{ const a=JSON.parse(localStorage.getItem('sakurasen_atm')||'null'); if(a){ if(a.t)ATM.t=a.t; if(a.w)ATM.w=a.w; } }catch(e){}
 let curAtm='';
 const TOD={asa:{sky:[0xffc9b0,0x5a7fc0],fog:0xf3cdb8,hemi:[0xffe4d0,0x7a6a5a,0.85],key:0xffd8b0,rim:0xffb0a0,day:1},
@@ -1117,7 +1123,7 @@ function netTick(rdt){
     net.acc+=rdt;
     if(net.acc>=0.033){ net.acc=0;
       const cn=game.cine?AF.indexOf(game.cine)+1:0, ct=(game.cine&&game.cine.spTarget)?AF.indexOf(game.cine.spTarget):-1;
-      const g={s:game.state,tm:rd2(game.time),rd:game.round,pw:game.pw,ew:game.ew,ts:rd2(timeScale),sg:curStage,bg:curBig?1:0,tq:(game.team&&!game.coop)?1:0,co:game.coop?1:0,wv:game.wave||0,wm:game.waveMax||0,wb:rd2(game.wbreak||0),cw:(game.coopWin===undefined?-1:game.coopWin),rw:rules.win,rt:rules.time,md:game.mode,n:AF.length,cn:cn,ct:ct,wi:game.winner?AF.indexOf(game.winner):-1,rk:game.rank?1:0,pv:game.pvp?1:0,hr:game.hr,gr:game.gr,rs:(game.state==='mend'&&game.rs)?game.rs:undefined};
+      const g={gx:game.gas?1:0,gt:rd2(game.gt||0),s:game.state,tm:rd2(game.time),rd:game.round,pw:game.pw,ew:game.ew,ts:rd2(timeScale),sg:curStage,bg:curBig?1:0,tq:(game.team&&!game.coop)?1:0,co:game.coop?1:0,wv:game.wave||0,wm:game.waveMax||0,wb:rd2(game.wbreak||0),cw:(game.coopWin===undefined?-1:game.coopWin),rw:rules.win,rt:rules.time,md:game.mode,n:AF.length,cn:cn,ct:ct,wi:game.winner?AF.indexOf(game.winner):-1,rk:game.rank?1:0,pv:game.pvp?1:0,hr:game.hr,gr:game.gr,rs:(game.state==='mend'&&game.rs)?game.rs:undefined};
       const m={t:'s',g:g,f:AF.map(snapF),ev:net.q}; net.q=[];
       for(const pr of net.peers){ if(pr.ready&&pr.conn.open){ try{ pr.conn.send(m); }catch(e){} } } for(const sp of net.specs){ if(sp.conn.open){ try{ sp.conn.send(m); }catch(e){} } } }
   } else if(net.role==='guest'){
@@ -1188,6 +1194,7 @@ function guestStep(dt){
   setMode(g.md||'duel',g.n||2); setTeam(!!g.tq,!!g.co); if(g.co){ game.wave=g.wv; game.waveMax=g.wm; game.wbreak=g.wb; game.coopWin=g.cw; goneTick(dt); } if(FS[net.slot])LOC=FS[net.slot];
   game.rank=!!g.rk; game.pvp=!!g.pv; if(g.hr!==undefined){ game.hr=g.hr; game.gr=g.gr; }
   if(g.rw)rules.win=g.rw; if(g.rt!==undefined)rules.time=g.rt;
+  game.gas=!!g.gx; game.gt=g.gt||0;
   game.round=g.rd; game.pw=g.pw; game.ew=g.ew; game.time=g.tm; timeScale=g.ts;
   game.cine=g.cn>0?(FS[g.cn-1]||null):null; if(game.cine)game.cine.spTarget=(g.ct>=0)?(FS[g.ct]||null):null;
   $('vig').style.opacity=game.cine?1:0;
@@ -1791,6 +1798,10 @@ function atmInit(){ document.querySelectorAll('[data-a]').forEach(b=>{ const k=b
     const fg=new T.BufferGeometry(); fg.setAttribute('position',new T.BufferAttribute(fp,3));
     const ff=new T.Points(fg,new T.PointsMaterial({size:0.55,color:0xd8ffa0,map:dotTex,transparent:true,opacity:0.95,blending:T.AdditiveBlending,depthWrite:false})); ff.frustumCulled=false; scene.add(ff);
     world.ff=ff; world.ffp=fp; world.ffn=FN; world.ffMat=ff.material; }
+  { const wm=new T.MeshBasicMaterial({color:0x7aff3a,transparent:true,opacity:0.25,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide,fog:false}); world.gasWallMat=wm;
+    const wall=new T.Mesh(new T.CylinderGeometry(1,1,16,56,1,true),wm); wall.position.y=6; wall.visible=false; scene.add(wall); world.gasWall=wall;
+    const fm=new T.MeshBasicMaterial({color:0x5acc2a,transparent:true,opacity:0.34,depthWrite:false,side:T.DoubleSide,fog:false}); world.gasFloorMat=fm;
+    const fl=new T.Mesh(new T.RingGeometry(1,12,56,1),fm); fl.rotation.x=-Math.PI/2; fl.position.y=0.35; fl.visible=false; scene.add(fl); world.gasFloor=fl; }
   setStage('plain');
 })();
 function updatePetals(dt,t){
@@ -2626,6 +2637,7 @@ function drawMinimap(){
   const cx=camDir.x,cz=camDir.z; c.setTransform(-cz,-cx,cx,-cz,128,128); c.drawImage(mmBase,-128,-128);
   for(const f of AF){ if(f.dead||f.state==='ko'&&game.mode==='br')continue; c.fillStyle=(game.mode==='br'?SLOTC[f.idx]:(f===LOC?'#5be7ff':'#ff4a5a')); c.beginPath(); c.arc(f.pos.x*k,f.pos.z*k,f===LOC?7:5.5,0,7); c.fill();
     if(f===LOC){ c.strokeStyle='#fff'; c.lineWidth=2.5; c.stroke(); c.beginPath(); c.moveTo(f.pos.x*k,f.pos.z*k); c.lineTo((f.pos.x+Math.sin(f.yaw)*3.2)*k,(f.pos.z+Math.cos(f.yaw)*3.2)*k); c.stroke(); } }
+  if(game.gas&&game.state==='fight'){ const gr=gasR(game.gt); if(gr>0){ c.setTransform(-cz,-cx,cx,-cz,128,128); c.strokeStyle='rgba(140,255,100,0.95)'; c.lineWidth=3; c.beginPath(); c.arc(0,0,gr*k,0,7); c.stroke(); c.fillStyle='rgba(120,255,80,0.12)'; c.beginPath(); c.arc(0,0,118,0,7); c.arc(0,0,gr*k,0,7,true); c.fill('evenodd'); } }
   c.setTransform(1,0,0,1,0,0);
 }
 const hudEls={hpP:$('hpP'),hpPd:$('hpPd'),hpE:$('hpE'),hpEd:$('hpEd'),gP:$('gP'),gE:$('gE'),gaugeP:$('gaugeP'),timer:$('timer'),rnd:$('rnd'),ready:$('ready'),bSp:$('bSp'),combo:$('combo'),comboN:$('comboN'),comboD:$('comboD')};
@@ -2713,6 +2725,22 @@ function trainTick(dt){
 }
 function trReset(){ const SS=curS||STAGES.plain, sr=SS.sd; P.reset(0,-sr,0); E.reset(0,sr,Math.PI); E.hp=100; P.hp=100; P.S=null; E.S=null; trLast='－'; trPrev=0; trHit=0; }
 function rankTag(){ if(!game.rank)return ''; return '　ランク戦 '+rankInfo(myRt()).name+' '+myRt()+(game.cpuLv>=0?'　CPU Lv.'+lvNum(game.cpuLv):''); }
+const GAS_S0=30, GAS_S1=40, GAS_D=55;
+function gasStart(){ return game.mode==='br'?GAS_S1:GAS_S0; }
+function gasR(gt){ const S=gasStart(); if(gt<S)return -1; const u=Math.min(1,(gt-S)/GAS_D), rmin=Math.max(3.5,ARENA_R*0.22); return ARENA_R+(rmin-ARENA_R)*u; }
+function gasTick(dt){
+  if(!game.gas||game.cine)return; const S=gasStart(), was=game.gt; game.gt+=dt;
+  if(was<S&&game.gt>=S){ banner('毒ガス発生','安全な場所へ！'); }
+  const r=gasR(game.gt); if(r<0)return; const dps=4+8*Math.min(1,(game.gt-S)/GAS_D);
+  for(const f of AF){ if(f.dead||f.hp<=0)continue; if(Math.hypot(f.pos.x,f.pos.z)>r){ f.hp=Math.max(0,f.hp-dps*dt); f.flash=Math.max(f.flash||0,0.25); } }
+}
+function gasView(){
+  const on=!!game.gas&&(game.state==='fight'||game.state==='rend'), r=on?gasR(game.gt):-1;
+  if(world.gasWall){ const v=r>0; world.gasWall.visible=v; world.gasFloor.visible=v; if(v){ const p=0.5+0.5*Math.sin(worldT*3); world.gasWall.scale.set(r,1,r); world.gasFloor.scale.set(r,r,1); world.gasWallMat.opacity=0.22+0.1*p; world.gasFloorMat.opacity=0.32+0.1*p; } }
+  const h=$('gasHud'); if(!h)return; let txt='',inn=false;
+  if(on&&(game.state==='fight')){ const S=gasStart(), left=Math.ceil(S-game.gt); if(r<0){ if(left<=10)txt='毒ガスまで '+left+'秒'; } else { const f=VF||LOC; inn=!!f&&Math.hypot(f.pos.x,f.pos.z)>r; txt=inn?'毒ガスの中！ 中央へ':'毒ガス拡大中'; } }
+  if(txt!==h._t||inn!==h._i){ h._t=txt; h._i=inn; h.hidden=!txt; h.textContent=txt; h.classList.toggle('in',inn); }
+}
 function startRound(){
   const br=(game.mode==='br');
   const SS=curS||STAGES.plain, sr=br?SS.sp:SS.sd;
@@ -2721,6 +2749,7 @@ function startRound(){
   else { P.reset(0,-sr,0); E.reset(0,sr,Math.PI); P.gauge*=0.5; E.gauge*=0.5; }
   for(const f of AF){ f.ai.t=1.1; f.ai.act=null; f.ai.canAir=false; }
   if(game.train){ trLast='－'; trPrev=0; trHit=0; }
+  game.gas=!!(rules.gas!==0&&!game.coop&&!game.train); game.gt=0;
   game.state='intro'; game.t=0; game.introStage=0; game.time=game.coop?99999:((rules.time>0)?rules.time*(br?2:1):999); game.combo=0; game.comboT=0; game.comboDmg=0; game.cine=null; game.winner=null; timeScale=1;
   camDir.x=0; camDir.z=1; clearPressed(); for(const pr of net.peers)pr.rin=newRin();
   if(br)banner(game.coop?'協力ウェーブ戦':(game.team?'チーム戦 2対2':'バトルロイヤル'),(game.coop?'WAVE 1 / '+WAVES.length:(game.team?'味方と敵を倒せ':'最後の一人になれ'))+(game.dr>=0?'　今日のルール：'+DAILY[game.dr].n:'')+rankTag());
@@ -3020,10 +3049,10 @@ function frame(now){
       for(const f of AF){
         if(game.cine&&f!==game.cine&&f!==game.cine.spTarget){ f.pose(dt); continue; }
         const tg=targetOf(f); let inp;
-        if(!fighting||f.dead||(game.coop&&game.wbreak>0&&f.ctrl==='cpu'))inp=blank(); else if(f.ctrl==='human')inp=pin; else if(f.ctrl==='peer'&&f.peer)inp=remoteInput(f); else if(game.train&&f===E&&!game.trAi)inp=blank(); else if(game.train&&f===E&&game.trAi>=2)inp=trDummy(f,tg,game.trAi); else inp=aiInput(f,tg,dt);
+        if(!fighting||f.dead||(game.coop&&game.wbreak>0&&f.ctrl==='cpu'))inp=blank(); else if(f.ctrl==='human')inp=pin; else if(f.ctrl==='peer'&&f.peer)inp=remoteInput(f); else if(game.train&&f===E&&!game.trAi)inp=blank(); else if(game.train&&f===E&&game.trAi>=2)inp=trDummy(f,tg,game.trAi); else { inp=aiInput(f,tg,dt); if(game.gas&&f.ctrl==='cpu'){ const gr=gasR(game.gt),pr=Math.hypot(f.pos.x,f.pos.z); if(gr>0&&pr>gr-2){ inp.mx=-f.pos.x/pr; inp.mz=-f.pos.z/pr; inp.attack=false; } } }
         f.update(dt,inp,tg);
       }
-      separate(); hazardTick(dt);
+      separate(); hazardTick(dt); if(net.role!=='guest'&&fighting)gasTick(dt);
       game.t+=rdt;
       if(game.state==='intro'){
         if(game.introStage===0&&game.t>1.5){ game.introStage=1; banner('開始','FIGHT'); }
@@ -3043,7 +3072,7 @@ function frame(now){
     }
     updateFx(dt); updateParticles(dt); updatePetals(dt,worldT);
   }
-  cineFx(); try{ foeMarks(); }catch(e){}
+  cineFx(); try{ foeMarks(); gasView(); }catch(e){}
   updateCamera(rdt);
   renderer.render(scene,camera);
 }
