@@ -51,6 +51,10 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}#hud,#touch,#t
 @keyframes pop{0%{transform:scale(1.55)}100%{transform:scale(1)}}
 #ready{position:absolute;left:50%;top:84px;transform:translateX(-50%);padding:3px 18px;background:#e9c46a;color:#2a1a02;font-weight:700;letter-spacing:.3em;font-size:13px;opacity:0;transition:opacity .2s;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
 #ready.on{opacity:1;animation:glint .45s infinite alternate}
+#spcut{position:absolute;left:-12%;right:-12%;top:27%;height:34%;pointer-events:none;opacity:0;transform:skewY(-5deg);background:linear-gradient(90deg,#0000,var(--cc,#ff9fc2cc) 16%,var(--cc,#ff9fc2cc) 84%,#0000);overflow:hidden;display:flex;align-items:center;justify-content:flex-start;padding-left:16%}
+#spcut i{font-style:normal;font-family:var(--serif);font-weight:900;font-size:min(30vh,30vw);line-height:1;color:#fff;opacity:.34;letter-spacing:.05em;text-shadow:0 0 30px #fff8}
+#spcut.show{animation:spcut 1.35s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes spcut{0%{opacity:0;transform:skewY(-5deg) translateX(-60%)}14%{opacity:.9;transform:skewY(-5deg) translateX(0)}78%{opacity:.8;transform:skewY(-5deg) translateX(2%)}100%{opacity:0;transform:skewY(-5deg) translateX(18%)}}
 #banner{position:absolute;left:0;right:0;top:34%;text-align:center;pointer-events:none;opacity:0}
 #banner b{display:block;font-family:var(--serif);font-weight:800;font-size:clamp(44px,11vw,104px);letter-spacing:.14em;text-shadow:0 4px 0 #0007,0 0 28px #ff9fc2aa;line-height:1.05}
 #banner small{display:block;margin-top:6px;font-size:clamp(13px,2.4vw,20px);letter-spacing:.5em;color:var(--sakura)}
@@ -192,6 +196,7 @@ html{color-scheme:dark}
     <div id="ready">必殺 READY</div>
     <div id="combo"><b id="comboN">0</b><span>連撃</span><em id="comboD"></em></div>
   </div>
+  <div id="spcut"><i></i></div>
   <div id="banner"><b></b><small></small></div>
   <div id="vig"></div>
   <div id="lines"></div>
@@ -1867,7 +1872,8 @@ const hexStr=h=>'#'+('000000'+h.toString(16)).slice(-6);
 function addHit(h,sh,fv){ hitstop=Math.max(hitstop,h); shake=Math.max(shake,sh); fovKick=Math.max(fovKick,fv||0); qev('hs',[h,sh,fv||0]); }
 function flashScreen(color,a){ qev('fl',[color,a]); const f=$('flash'); f.style.transition='none'; f.style.background=color; f.style.opacity=a; void f.offsetWidth; f.style.transition='opacity .35s ease-out'; f.style.opacity=0; }
 function roundBanner(wi,timeout){ const mine=game.team?(tmOf(LOC)===(wi>>1)):(LOC===FS[wi]); banner(timeout?'時間切れ':(mine?'一閃':'無念'),timeout?'':(mine?'見事':'もう一度'),true); }
-function banner(main,sub,noq){ if(!noq)qev('bn',[main,sub]); try{ if(sub==='必殺')sfxL('spec'); else if(/^(ROUND|最終ラウンド)/.test(main))sfxL('gong'); else if(main==='一閃')sfxL('win'); else if(main==='無念')sfxL('lose'); }catch(e){} const b=$('banner'); b.querySelector('b').textContent=main; b.querySelector('small').textContent=sub||''; b.classList.remove('show'); void b.offsetWidth; b.classList.add('show'); }
+function banner(main,sub,noq){ if(!noq)qev('bn',[main,sub]); try{ if(sub==='必殺')sfxL('spec'); else if(/^(ROUND|最終ラウンド)/.test(main))sfxL('gong'); else if(main==='一閃')sfxL('win'); else if(main==='無念')sfxL('lose'); }catch(e){} if(sub==='必殺'){ try{ const cf=game.cine, col=(cf&&typeof cf.color==='number')?cf.color:0xff9fc2, sc=$('spcut'); sc.style.setProperty('--cc','#'+col.toString(16).padStart(6,'0')+'d0'); sc.querySelector('i').textContent=(cf&&cf.ch&&cf.ch.name)||''; sc.classList.remove('show'); void sc.offsetWidth; sc.classList.add('show'); }catch(e){} }
+  const b=$('banner'); b.querySelector('b').textContent=main; b.querySelector('small').textContent=sub||''; b.classList.remove('show'); void b.offsetWidth; b.classList.add('show'); }
 
 /* ---------- audio ---------- */
 let AC=null,master=null,noiseBuf=null,muted=false;
@@ -2469,7 +2475,7 @@ class Fighter{
       this.yaw=Math.atan2(foe.pos.x-this.pos.x,foe.pos.z-this.pos.z);
       this.spSlash(foe,S.fin,true); this.sp.step=S.n+1;
       foe.frozen=false; foe.state='hit'; foe.stun=0.7; foe.vel.set(0,-30,0); foe.slammed=true; foe.onGround=false; foe.pos.y=Math.max(foe.pos.y,0.2); foe.invuln=0;
-      banner(S.txt||'一閃','');
+      banner(S.txt||'一閃',''); flashScreen('#ffffff',0.8); addHit(0.08,1.4,0); fovKick=-7;
     }
     if(this.sp.step===S.n+1&&t>=S.tEnd){ this.state='idle'; this.st=0; this.invuln=0.4; game.cine=null; this.spTarget=null; $('vig').style.opacity=0; }
   }
@@ -2939,7 +2945,7 @@ function updateCamera(rdt){
     cam.pos.lerp(_v,damp(3,rdt)); cam.look.lerp(_w,damp(3,rdt));
   } else if(game.cine){
     const A=game.cine,B=A.spTarget||targetOf(A); const dx=B.pos.x-A.pos.x,dz=B.pos.z-A.pos.z,d=Math.hypot(dx,dz)||1,fx=dx/d,fz=dz/d;
-    if(A.st<0.7){ const u=A.st/0.7; _v.set(A.pos.x+fx*(2.9-u*0.5)-fz*0.9,A.pos.y+1.7+u*0.2,A.pos.z+fz*(2.9-u*0.5)+fx*0.9); _w.set(A.pos.x,A.pos.y+1.6,A.pos.z); cam.pos.lerp(_v,damp(14,rdt)); cam.look.lerp(_w,damp(14,rdt)); }
+    if(A.st<0.7){ const u=A.st/0.7; fovKick=Math.max(fovKick,3+u*8); _v.set(A.pos.x+fx*(2.9-u*0.5)-fz*0.9,A.pos.y+1.7+u*0.2,A.pos.z+fz*(2.9-u*0.5)+fx*0.9); _w.set(A.pos.x,A.pos.y+1.6,A.pos.z); cam.pos.lerp(_v,damp(14,rdt)); cam.look.lerp(_w,damp(14,rdt)); }
     else { const ang=A.st*0.9; const mx=(A.pos.x+B.pos.x)/2,mz=(A.pos.z+B.pos.z)/2; _v.set(mx+Math.cos(ang)*8,B.pos.y+3.2,mz+Math.sin(ang)*8); _w.set(B.pos.x,B.pos.y+1.2,B.pos.z); cam.pos.lerp(_v,damp(8,rdt)); cam.look.lerp(_w,damp(10,rdt)); }
   } else {
     const L=VF||LOC; const dx=OPP.pos.x-L.pos.x,dz=OPP.pos.z-L.pos.z,sep=Math.hypot(dx,dz)||0.001,fx=dx/sep,fz=dz/sep;
