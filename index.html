@@ -2725,7 +2725,7 @@ function trainTick(dt){
 }
 function trReset(){ const SS=curS||STAGES.plain, sr=SS.sd; P.reset(0,-sr,0); E.reset(0,sr,Math.PI); E.hp=100; P.hp=100; P.S=null; E.S=null; trLast='－'; trPrev=0; trHit=0; }
 function rankTag(){ if(!game.rank)return ''; return '　ランク戦 '+rankInfo(myRt()).name+' '+myRt()+(game.cpuLv>=0?'　CPU Lv.'+lvNum(game.cpuLv):''); }
-const GAS_S0=30, GAS_S1=40, GAS_D=55;
+const GAS_S0=30, GAS_S1=30, GAS_D=55;
 function gasStart(){ return game.mode==='br'?GAS_S1:GAS_S0; }
 function gasR(gt){ const S=gasStart(); if(gt<S)return -1; const u=Math.min(1,(gt-S)/GAS_D), rmin=Math.max(3.5,ARENA_R*0.22); return ARENA_R+(rmin-ARENA_R)*u; }
 function gasTick(dt){
