@@ -3038,12 +3038,13 @@ function replayEnd(){
   if(!game.replay)return; game.replay=null; game.cine=null; $('vig').style.opacity=0; $('rpBar').hidden=true; $('result').hidden=false; timeScale=1;
 }
 function replayStep(rdt){
-  const R=game.replay; R.t+=rdt; const idx=Math.min(R.n-1,Math.floor(R.t/0.033));
+  const R=game.replay, slow=(R.n*0.033-R.t)<1.6&&R.n>45; R.t+=rdt*(slow?0.35:1); if(slow!==R.slow){ R.slow=slow; const sp=$('rpBar').querySelector('span'); if(sp)sp.textContent=slow?'ハイライト再生中　スロー':'ハイライト再生中'; }
+  const idx=Math.min(R.n-1,Math.floor(R.t/0.033));
   while(R.i<idx){ R.i++; const fr=rec.fr[R.i]; if(fr&&fr.ev){ for(const e of fr.ev){ if(e[0]!=='bn'&&e[0]!=='rb'&&e[0]!=='fl')playEv(e); } } }
   const fr=rec.fr[idx];
   if(fr){ for(let i=0;i<AF.length&&i<fr.f.length;i++)applyF(AF[i],fr.f[i],rdt);
     game.cine=fr.cn>0?(FS[fr.cn-1]||null):null; if(game.cine)game.cine.spTarget=(fr.ct>=0)?(FS[fr.ct]||null):null; $('vig').style.opacity=game.cine?1:0; }
-  if(R.t>R.n*0.033+0.8)replayEnd();
+  if(R.t>R.n*0.033+0.45)replayEnd();
 }
 
 /* ---------- main loop ---------- */
