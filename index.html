@@ -51,6 +51,8 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}#hud,#touch,#t
 @keyframes pop{0%{transform:scale(1.55)}100%{transform:scale(1)}}
 #ready{position:absolute;left:50%;top:84px;transform:translateX(-50%);padding:3px 18px;background:#e9c46a;color:#2a1a02;font-weight:700;letter-spacing:.3em;font-size:13px;opacity:0;transition:opacity .2s;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
 #ready.on{opacity:1;animation:glint .45s infinite alternate}
+#gasTint{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(ellipse at center,#7aff3a00 35%,#6aff3a66 75%,#3aaa1aa8 100%);mix-blend-mode:screen}
+#gasTint.on{opacity:1}
 #gasHud{position:absolute;left:50%;top:82px;transform:translateX(-50%);padding:5px 16px;border-radius:14px;background:#0a1a10c8;border:2px solid #8aff6acc;color:#d8ffb0;font-weight:800;font-size:14px;letter-spacing:.12em;pointer-events:none;white-space:nowrap;z-index:5}
 #gasHud.in{background:#3a0a14d8;border-color:#ff5a6a;color:#ffd0d6;animation:gaspulse .6s infinite alternate}
 @keyframes gaspulse{to{box-shadow:0 0 18px #ff5a6a}}
@@ -199,6 +201,7 @@ html{color-scheme:dark}
     <div id="ready">必殺 READY</div>
     <div id="combo"><b id="comboN">0</b><span>連撃</span><em id="comboD"></em></div>
   </div>
+  <div id="gasTint"></div>
   <div id="gasHud" hidden></div>
   <div id="spcut"><i></i></div>
   <div id="banner"><b></b><small></small></div>
@@ -2729,14 +2732,18 @@ const GAS_S0=30, GAS_S1=30, GAS_D=55;
 function gasStart(){ return game.mode==='br'?GAS_S1:GAS_S0; }
 function gasR(gt){ const S=gasStart(); if(gt<S)return -1; const u=Math.min(1,(gt-S)/GAS_D), rmin=Math.max(3.5,ARENA_R*0.22); return ARENA_R+(rmin-ARENA_R)*u; }
 function gasTick(dt){
-  if(!game.gas||game.cine)return; const S=gasStart(), was=game.gt; game.gt+=dt;
+  if(!game.gas||game.cine)return; const S=gasStart(), was=game.gt;
+  let mult=1; if(game.mode==='br'&&!game.coop&&was>=S){ const n=AF.length, al=AF.filter(f=>!f.dead).length; mult=1+0.6*(n-al)/Math.max(1,n-1); }
+  game.gt+=dt*mult;
   if(was<S&&game.gt>=S){ banner('毒ガス発生','安全な場所へ！'); }
   const r=gasR(game.gt); if(r<0)return; const dps=4+8*Math.min(1,(game.gt-S)/GAS_D);
-  for(const f of AF){ if(f.dead||f.hp<=0)continue; if(Math.hypot(f.pos.x,f.pos.z)>r){ f.hp=Math.max(0,f.hp-dps*dt); f.flash=Math.max(f.flash||0,0.25); } }
+  for(const f of AF){ if(f.dead||f.hp<=0)continue; if(Math.hypot(f.pos.x,f.pos.z)>r){ f.hp=Math.max(0,f.hp-dps*dt); f.flash=Math.max(f.flash||0,0.25); if(f.hp<=0&&!f.gasKO){ f.gasKO=true; if(game.mode==='br'&&!game.coop)banner('毒ガスで脱落',f.ch.name); } } }
 }
 function gasView(){
   const on=!!game.gas&&(game.state==='fight'||game.state==='rend'), r=on?gasR(game.gt):-1;
   if(world.gasWall){ const v=r>0; world.gasWall.visible=v; world.gasFloor.visible=v; if(v){ const p=0.5+0.5*Math.sin(worldT*3); world.gasWall.scale.set(r,1,r); world.gasFloor.scale.set(r,r,1); world.gasWallMat.opacity=0.22+0.1*p; world.gasFloorMat.opacity=0.32+0.1*p; } }
+  if(r>0){ for(const f of AF){ if(f.dead)continue; if(Math.hypot(f.pos.x,f.pos.z)>r&&worldT>(f._gpt||0)){ f._gpt=worldT+0.16; burst(f.pos.x+(Math.random()-0.5)*0.8,f.pos.y+0.3+Math.random()*1.4,f.pos.z+(Math.random()-0.5)*0.8,2,1.6,0x86ff3a,1); } } }
+  { const gt=$('gasTint'); if(gt){ const f=VF||LOC, inn=r>0&&!!f&&Math.hypot(f.pos.x,f.pos.z)>r; if(inn!==gt._i){ gt._i=inn; gt.classList.toggle('on',inn); } } }
   const h=$('gasHud'); if(!h)return; let txt='',inn=false;
   if(on&&(game.state==='fight')){ const S=gasStart(), left=Math.ceil(S-game.gt); if(r<0){ if(left<=10)txt='毒ガスまで '+left+'秒'; } else { const f=VF||LOC; inn=!!f&&Math.hypot(f.pos.x,f.pos.z)>r; txt=inn?'毒ガスの中！ 中央へ':'毒ガス拡大中'; } }
   if(txt!==h._t||inn!==h._i){ h._t=txt; h._i=inn; h.hidden=!txt; h.textContent=txt; h.classList.toggle('in',inn); }
@@ -2749,7 +2756,7 @@ function startRound(){
   else { P.reset(0,-sr,0); E.reset(0,sr,Math.PI); P.gauge*=0.5; E.gauge*=0.5; }
   for(const f of AF){ f.ai.t=1.1; f.ai.act=null; f.ai.canAir=false; }
   if(game.train){ trLast='－'; trPrev=0; trHit=0; }
-  game.gas=!!(rules.gas!==0&&!game.coop&&!game.train); game.gt=0;
+  game.gas=!!(rules.gas!==0&&!game.coop&&!game.train); game.gt=0; for(const f of AF)f.gasKO=false;
   game.state='intro'; game.t=0; game.introStage=0; game.time=game.coop?99999:((rules.time>0)?rules.time*(br?2:1):999); game.combo=0; game.comboT=0; game.comboDmg=0; game.cine=null; game.winner=null; timeScale=1;
   camDir.x=0; camDir.z=1; clearPressed(); for(const pr of net.peers)pr.rin=newRin();
   if(br)banner(game.coop?'協力ウェーブ戦':(game.team?'チーム戦 2対2':'バトルロイヤル'),(game.coop?'WAVE 1 / '+WAVES.length:(game.team?'味方と敵を倒せ':'最後の一人になれ'))+(game.dr>=0?'　今日のルール：'+DAILY[game.dr].n:'')+rankTag());
