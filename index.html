@@ -51,6 +51,9 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}#hud,#touch,#t
 @keyframes pop{0%{transform:scale(1.55)}100%{transform:scale(1)}}
 #ready{position:absolute;left:50%;top:84px;transform:translateX(-50%);padding:3px 18px;background:#e9c46a;color:#2a1a02;font-weight:700;letter-spacing:.3em;font-size:13px;opacity:0;transition:opacity .2s;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
 #ready.on{opacity:1;animation:glint .45s infinite alternate}
+#spBar{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:18px;background:#0a0f24c8;border:2px solid #f2ecd68a;color:var(--moon);font-weight:800;font-size:14px;letter-spacing:.08em;z-index:6;pointer-events:auto}
+#spBar button{width:44px;height:38px;border-radius:12px;border:2px solid #ffd6e4aa;background:#c2305fcc;color:#fff;font-size:18px;font-weight:800;font-family:inherit;touch-action:none;cursor:pointer}
+#spName{min-width:12em;text-align:center}
 #gasTint{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(ellipse at center,#7aff3a00 35%,#6aff3a66 75%,#3aaa1aa8 100%);mix-blend-mode:screen}
 #gasTint.on{opacity:1}
 #gasHud{position:absolute;left:50%;top:82px;transform:translateX(-50%);padding:5px 16px;border-radius:14px;background:#0a1a10c8;border:2px solid #8aff6acc;color:#d8ffb0;font-weight:800;font-size:14px;letter-spacing:.12em;pointer-events:none;white-space:nowrap;z-index:5}
@@ -201,6 +204,7 @@ html{color-scheme:dark}
     <div id="ready">必殺 READY</div>
     <div id="combo"><b id="comboN">0</b><span>連撃</span><em id="comboD"></em></div>
   </div>
+  <div id="spBar" hidden><button id="spPrev" type="button">◀</button><span id="spName"></span><button id="spNext" type="button">▶</button></div>
   <div id="gasTint"></div>
   <div id="gasHud" hidden></div>
   <div id="spcut"><i></i></div>
@@ -667,9 +671,17 @@ function targetOf(f){
   if(!b){ for(const o of AF){ if(o!==f){ b=o; break; } } }
   return b;
 }
+let SPF=null;
+function specList(){ return AF.filter(o=>!o.dead&&o.idx<4); }
+function specStep(d){ const l=specList(); if(!l.length)return; const i=l.indexOf(SPF); SPF=l[((i<0?0:i)+d+l.length)%l.length]; if(typeof CAMV!=='undefined')CAMV.snap=0.6; }
+function specView(){
+  const bar=$('spBar'); if(!bar)return; const on=game.mode==='br'&&LOC&&LOC.dead&&(game.state==='fight'||game.state==='rend'), l=on?specList():[];
+  const v=on&&l.length>0; if(v!==bar._v){ bar._v=v; bar.hidden=!v; }
+  if(v){ const f=VF; const t='観戦中：'+(f?(nameOf(f)+'（'+f.ch.name+'）'):''); if(t!==bar._t){ bar._t=t; $('spName').textContent=t; } }
+}
 function refreshView(){
   let F=LOC;
-  if(game.mode==='br'&&LOC.dead){ F=null; for(const o of AF){ if(!o.dead&&o.idx<4){ F=o; break; } } if(!F)F=LOC; }
+  if(game.mode==='br'&&LOC.dead){ const l=specList(); F=(SPF&&l.indexOf(SPF)>=0)?SPF:(l[0]||null); if(F)SPF=F; if(!F)F=LOC; }
   VF=F; OPP=targetOf(F)||OPP;
 }
 function setMode(md,n){
@@ -2923,6 +2935,7 @@ function camPtrInit(){
     if(CAMV.mode===1&&!CAMV.lock){ CAMV.fyaw-=dx*0.006*CAMV.inv; CAMV.fpitch=clamp(CAMV.fpitch-dy*0.005*CAMV.inv,-0.5,0.95); CAMV.snap=0; }
     else{ CAMV.yaw=clamp(CAMV.yaw-dx*0.006*CAMV.inv,-1.7,1.7); CAMV.pitch=clamp(CAMV.pitch-dy*0.005*CAMV.inv,-0.55,0.95); } });
   const up=e=>{ if(e.pointerId===CAMV.id){ CAMV.id=-1; CAMV.hold=CAMV.ret?1.2:1e9; if(CAMV.mode===1&&e.type==='pointerup'&&performance.now()-CAMV.t0<260&&Math.hypot(e.clientX-CAMV.x0,e.clientY-CAMV.y0)<12)CAMV.snap=0.6; } };
+  for(const [id,d] of [['spPrev',-1],['spNext',1]]){ const b=$(id); if(b){ b.addEventListener('pointerdown',e=>{ e.preventDefault(); e.stopPropagation(); audioInit(); sfx('ui'); specStep(d); }); b.addEventListener('click',e=>e.preventDefault()); } }
   const lb=$('lockB'); if(lb){ const tg=e=>{ e.preventDefault(); e.stopPropagation(); audioInit(); sfx('ui'); CAMV.lock=!CAMV.lock; LKON=!!CAMV.lock; if(!LKON)LKP=null; lb.classList.toggle('on',!!CAMV.lock); lb.textContent=CAMV.lock?'ロック ON':'ロック OFF'; }; lb.addEventListener('pointerdown',tg);
     const ln=$('lockN'); if(ln){ ln.addEventListener('pointerdown',e=>{ e.preventDefault(); e.stopPropagation(); audioInit(); sfx('ui'); lockNext(); }); ln.addEventListener('click',e=>e.preventDefault()); } lb.addEventListener('click',e=>e.preventDefault()); }
   window.addEventListener('pointerup',up); window.addEventListener('pointercancel',up);
@@ -3080,7 +3093,7 @@ function frame(now){
     }
     updateFx(dt); updateParticles(dt); updatePetals(dt,worldT);
   }
-  cineFx(); try{ foeMarks(); gasView(); }catch(e){}
+  cineFx(); try{ foeMarks(); gasView(); specView(); }catch(e){}
   updateCamera(rdt);
   renderer.render(scene,camera);
 }
