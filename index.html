@@ -181,8 +181,8 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}#hud,#touch,#t
 #stick{position:absolute;left:max(24px,env(safe-area-inset-left,0px));bottom:34px;width:150px;height:150px;border-radius:50%;pointer-events:auto;touch-action:none;background:radial-gradient(circle,#ffffff14,#ffffff06 70%);border:2px solid #f2ecd655}
 #knob{position:absolute;left:43px;top:43px;width:64px;height:64px;border-radius:50%;background:#f2ecd6aa;border:2px solid #fff;box-shadow:0 0 14px #5be7ff66}
 #btns{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:22px;width:300px;height:250px}
-#lockB{position:absolute;right:10px;top:-8px;padding:6px 12px;border-radius:14px;font-weight:800;font-size:13px;font-family:inherit;color:var(--moon);background:#0a0f24a8;border:2px solid #f2ecd68a;pointer-events:auto;touch-action:none;cursor:pointer;letter-spacing:.04em}
-#lockN{position:absolute;right:112px;top:-8px;padding:6px 12px;border-radius:14px;font-weight:800;font-size:13px;font-family:inherit;color:var(--moon);background:#0a0f24a8;border:2px solid #ffd6e4aa;pointer-events:auto;touch-action:none;cursor:pointer;white-space:nowrap}
+#lockB{position:absolute;right:10px;top:-86px;padding:6px 12px;border-radius:14px;font-weight:800;font-size:13px;font-family:inherit;color:var(--moon);background:#0a0f24a8;border:2px solid #f2ecd68a;pointer-events:auto;touch-action:none;cursor:pointer;letter-spacing:.04em}
+#lockN{position:absolute;right:112px;top:-86px;padding:6px 12px;border-radius:14px;font-weight:800;font-size:13px;font-family:inherit;color:var(--moon);background:#0a0f24a8;border:2px solid #ffd6e4aa;pointer-events:auto;touch-action:none;cursor:pointer;white-space:nowrap}
 #lockB.on{background:#c2305fcc;border-color:#ffd6e4;box-shadow:0 0 14px #ff5a8c99}
 .tb{position:absolute;display:flex;align-items:center;justify-content:center;border-radius:50%;pointer-events:auto;touch-action:none;font-weight:800;color:var(--moon);background:#0a0f24a8;border:2.5px solid #f2ecd6bb;text-align:center;line-height:1.1;letter-spacing:.04em;cursor:pointer}
 .tb.act{background:#f2ecd6dd;color:var(--ink)}
@@ -689,7 +689,7 @@ let grI=0,grInfo='',_skB=null;
 function skHud(){
   if(!_skB)_skB=[$('bS1'),$('bS2'),$('bCt')]; const L=LOC; const SK=L&&SKT[L.key]; const show=!!(SK&&game.state!=='menu'&&game.state!=='mend'&&(L.cdm1>0||L.cdm2>0));
   for(let i=0;i<3;i++){ const b=_skB[i]; if(!b)continue; if(b.hidden===show)b.hidden=!show; if(!show)continue; if(i===2){ const cd=L.ctCd>=90?0:L.ctCd, sg='ct'+(L.ctCd>=90?'A':(cd>0?cd.toFixed(1):'R')); if(b._sg!==sg){ b._sg=sg; b.innerHTML='<span>反撃</span><small>'+(L.ctCd>=90?'構え中':(cd>0?cd.toFixed(1)+'秒':'OK'))+'</small>'; } b.classList.toggle('ready',L.ctCd<=0); b.classList.remove('lock'); continue; } const m=i?L.cdm2:L.cdm1, cd=i?L.cd2:L.cd1; const nm=SK[i?'s2':'s1'].n;
-    const sig=nm+'|'+(m<=0?'L':(cd>0?cd.toFixed(cd<10?1:0):'R')); if(b._sg!==sig){ b._sg=sig; b.innerHTML='<span>'+nm+'</span><small>'+(m<=0?'Lv3で解放':(cd>0?cd.toFixed(cd<10?1:0)+'秒':'OK'))+'</small>'; }
+    const sig=nm+'|'+(m<=0?'L':(cd>0?cd.toFixed(cd<10?1:0):'R')); if(b._sg!==sig){ b._sg=sig; b.innerHTML='<span>'+nm+'</span><small>'+(m<=0?'🔒Lv3':(cd>0?cd.toFixed(cd<10?1:0)+'秒':'OK'))+'</small>'; }
     b.classList.toggle('ready',m>0&&cd<=0); b.classList.toggle('lock',m<=0); }
 }
 
