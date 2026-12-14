@@ -2778,7 +2778,10 @@ class Fighter{
     const ls=this.vel.x*Math.cos(this.yaw)-this.vel.z*Math.sin(this.yaw);
     switch(this.state){
       case 'idle':
-        if(this.win){ rA=-2.9;rL=-2.9;rLz=0.3;bob=Math.sin(c*4)*0.03;glow=0.85; }
+        if(this.win){ const v=((this.idx||0)+(this.ch&&this.ch.key?this.ch.key.charCodeAt(0):0))%3;
+          if(v===0){ rA=-2.9;rL=-2.9;rLz=0.3;bob=Math.sin(c*4)*0.03;glow=0.85; }
+          else if(v===1){ rA=-2.9;rL=-0.4;rLz=0.5;twist=Math.sin(c*2.2)*0.5;bob=Math.sin(c*4)*0.03;glow=0.85; }
+          else { rA=-1.5;rL=-1.5;rAz=-1.2;rLz=1.2;bob=Math.abs(Math.sin(c*5))*0.22;glow=0.85; } }
         else if(!this.onGround){ lean=0.12;rA=-0.5;rL=-0.3;glow=0.4; }
         else { lean=clamp(fs/7,-1,1)*0.3; tilt=-clamp(ls/7,-1,1)*0.22;
           if(Math.hypot(this.vel.x,this.vel.z)>1.2){ bob=Math.abs(Math.sin(c*15))*0.08; rA=-0.9+Math.sin(c*15)*0.35; rL=-1.1-Math.sin(c*15)*0.3; }
