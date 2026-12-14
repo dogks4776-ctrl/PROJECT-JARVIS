@@ -921,8 +921,8 @@ const STAMPS=['よろしく！','ナイス！','ありがとう！','すごい�
 let stT=0,stAcc=0;
 function showStamp(name,i){ const t=STAMPS[i]; if(!t)return; const box=$('stBox'); const d=document.createElement('div'); const sm=document.createElement('small'); sm.textContent=String(name||'').slice(0,10); d.appendChild(sm); d.appendChild(document.createTextNode(t)); box.appendChild(d); while(box.children.length>3)box.removeChild(box.firstChild); try{ sfx('ui'); }catch(e){} setTimeout(()=>{ try{ box.removeChild(d); }catch(e){} },2800); }
 function stBroadcast(name,i){ const m={t:'st',n:name,i:i}; for(const pr of net.peers){ if(pr.ready&&pr.conn.open){ try{ pr.conn.send(m); }catch(e){} } } for(const sp of net.specs){ if(sp.conn.open){ try{ sp.conn.send(m); }catch(e){} } } }
-function stSend(i){ const now=Date.now(); if(now-stT<1200)return; stT=now; if(net.role==='host'){ const n=fbName(); showStamp(n,i); stBroadcast(n,i); } else if(net.role==='guest'&&net.connected&&!net.spec){ try{ net.conn.send({t:'st',i:i}); }catch(e){} } }
-function stVis(){ const on=(net.role==='host'&&(net.peers.some(p=>p.ready)||net.specs.length>0))||(net.role==='guest'&&net.connected&&!net.spec); $('stBtn').hidden=!on; if(!on)$('stPanel').hidden=true; }
+function stSend(i){ const now=Date.now(); if(now-stT<1200)return; stT=now; if(net.role==='host'){ const n=fbName(); showStamp(n,i); stBroadcast(n,i); } else if(net.role==='guest'&&(net.connected||net.spec)){ try{ net.conn.send({t:'st',i:i}); }catch(e){} } }
+function stVis(){ const on=(net.role==='host'&&(net.peers.some(p=>p.ready)||net.specs.length>0))||(net.role==='guest'&&(net.connected||net.spec)); $('stBtn').hidden=!on; if(!on)$('stPanel').hidden=true; }
 const rec={fr:[],ev:[],acc:0};
 function recPush(f,g,ev){ rec.fr.push({f:f,cn:g.cn||0,ct:(g.ct===undefined?-1:g.ct),ev:ev}); if(rec.fr.length>380)rec.fr.shift(); }
 function qev(k,a){ if(game.replay)return; if(game.state==='fight'||game.state==='rend'){ if(rec.ev.length<400)rec.ev.push([k,a]); } if(net.role==='host'&&(net.connected||net.specs.length)){ if(net.q.length<500)net.q.push([k,a]); } }
@@ -1293,7 +1293,7 @@ function hostGotConn(conn){
     try{ conn.send({t:'hi',spec:1}); }catch(e){}
     const gone=()=>{ const k=net.specs.indexOf(sp); if(k>=0)net.specs.splice(k,1); };
     conn.on('close',gone); conn.on('error',gone); };
-  conn.on('data',d=>{ if(d&&d.t==='spec')toSpec(d); });
+  conn.on('data',d=>{ if(d&&d.t==='spec')toSpec(d); else if(d&&d.t==='st'&&Number.isInteger(d.i)&&STAMPS[d.i]){ const sp=net.specs.find(x=>x.conn===conn); if(!sp)return; const t=Date.now(); if(t-(sp.stT||0)>1000){ sp.stT=t; const n='👁'+(sp.nm||'観戦'); showStamp(n,d.i); stBroadcast(n,d.i); } } });
   const inM=(game.state!=='menu'); let lateF=null;
   if(inM&&net.mode==='br'&&!net.rank&&game.state!=='mend'&&game.state!=='rend'){
     const cands=AF.filter(f=>f.idx>0&&f.idx<4&&f.ctrl==='cpu'&&!f.peer);
