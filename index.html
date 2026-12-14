@@ -3270,6 +3270,11 @@ function updateCamera(rdt){
     const L=VF||LOC, gh=groundAt(0,0,50), base=Math.atan2(L.pos.z,L.pos.x), ang=base-1.7+Math.min(game.t,1.5)*1.13, R=(game.mode==='br'?13:11.5);
     _v.set(Math.cos(ang)*R,gh+3.6+Math.min(game.t,1.5)*0.6,Math.sin(ang)*R); _w.set(0,gh+1.5,0);
     cam.pos.lerp(_v,damp(9,rdt)); cam.look.lerp(_w,damp(10,rdt));
+  } else if(game.state==='rend'&&!game.train&&!game.cine&&!game.replay&&game.t>0.5&&AF.some(f=>f.win&&!f.dead)){
+    const W=AF.find(f=>f.win&&!f.dead), a=W.yaw+Math.PI+Math.min(game.t,3)*0.35, gh=groundAt(W.pos.x,W.pos.z,50);
+    _v.set(W.pos.x+Math.sin(a)*5.2,Math.max(gh,W.pos.y)+2.1,W.pos.z+Math.cos(a)*5.2); _w.set(W.pos.x,W.pos.y+1.5,W.pos.z);
+    cam.pos.lerp(_v,damp(3.5,rdt)); cam.look.lerp(_w,damp(5,rdt));
+    if(!W._vp||game.t-W._vp>0.18){ W._vp=game.t; burst(W.pos.x+(Math.random()-0.5)*2,W.pos.y+2.2,W.pos.z+(Math.random()-0.5)*2,3,2.5,Math.random()<0.5?0xffc0d8:0xffe9a8,0.6); }
   } else if(game.cine){
     const A=game.cine,B=A.spTarget||targetOf(A); const dx=B.pos.x-A.pos.x,dz=B.pos.z-A.pos.z,d=Math.hypot(dx,dz)||1,fx=dx/d,fz=dz/d;
     if(A.st<0.7){ const u=A.st/0.7; fovKick=Math.max(fovKick,3+u*8); _v.set(A.pos.x+fx*(2.9-u*0.5)-fz*0.9,A.pos.y+1.7+u*0.2,A.pos.z+fz*(2.9-u*0.5)+fx*0.9); _w.set(A.pos.x,A.pos.y+1.6,A.pos.z); cam.pos.lerp(_v,damp(14,rdt)); cam.look.lerp(_w,damp(14,rdt)); }
