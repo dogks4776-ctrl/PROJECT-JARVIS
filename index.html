@@ -463,6 +463,7 @@ html{color-scheme:dark}
       <div class="tip">オンラインでも、変えた見た目はあなたの画面にだけ反映されます。</div>
       <div class="oh" style="font-size:14px;margin-top:14px">音量（自分の端末だけ）</div>
       <div class="row"><span class="lab">BGM</span><button class="btn" data-au="bgm" data-v="0">なし</button><button class="btn" data-au="bgm" data-v="0.5">小</button><button class="btn on" data-au="bgm" data-v="1">中</button><button class="btn" data-au="bgm" data-v="1.5">大</button></div>
+      <div class="row"><span class="lab">曲調</span><button class="btn on" data-ms="auto">ステージ</button><button class="btn" data-ms="wa">和風</button><button class="btn" data-ms="fierce">激しい</button><button class="btn" data-ms="calm">静か</button><button class="btn" data-ms="hero">勇壮</button></div>
       <div class="row"><span class="lab">効果音</span><button class="btn" data-au="se" data-v="0.5">小</button><button class="btn on" data-au="se" data-v="1">中</button><button class="btn" data-au="se" data-v="1.5">大</button></div>
       </div>
       <div data-tab="cam" class="tabOff">
@@ -2189,9 +2190,13 @@ let mStep=0,mWalk=2,motif=[];
 function newMotif(S){ motif=[]; let w=mWalk; for(let i=0;i<16;i++){ if((i%2===0&&Math.random()<0.7)||Math.random()<0.18){ w=clamp(w+Math.floor(rand(-2,3)),0,S.scale.length*2-1); motif.push(w); } else motif.push(-1); } mWalk=w; }
 function degFreq(S,d){ const oct=Math.floor(d/S.scale.length),i=d%S.scale.length; return S.root*semi(S.scale[i]+12*oct); }
 function s0(n){ return n%16; }
+let MUSTY='auto'; try{ const m=localStorage.getItem('sakurasen_ms'); if(m)MUSTY=m; }catch(e){}
+const MSP={wa:{sc:[0,1,5,7,8],ld:'triangle',bm:0.95,rt:0},fierce:{sc:[0,2,3,5,7,8,10],ld:'sawtooth',bm:1.3,rt:-2},calm:{sc:[0,2,4,7,9],ld:'sine',bm:0.8,rt:2},hero:{sc:[0,2,4,5,7,9,11],ld:'square',bm:1.15,rt:0}};
+function msInit(){ document.querySelectorAll('[data-ms]').forEach(b=>{ b.classList.toggle('on',b.dataset.ms===MUSTY); b.addEventListener('click',()=>{ audioInit(); sfx('ui'); MUSTY=b.dataset.ms; try{ localStorage.setItem('sakurasen_ms',MUSTY); }catch(e){} document.querySelectorAll('[data-ms]').forEach(x=>x.classList.toggle('on',x===b)); mStep=Math.floor(mStep/16)*16; motif=[]; }); }); }
 function musicTick(){
   if(!AC)return; inMusic=true;
-  const S=(STAGES[curStage]||STAGES.plain).mus, LD=S.ld||'triangle', LV=LDV[LD]||1;
+  let S=(STAGES[curStage]||STAGES.plain).mus; { const P2=MSP[MUSTY]; if(P2)S={root:S.root*semi(P2.rt),scale:P2.sc,bpm:S.bpm*P2.bm,ld:P2.ld}; }
+  const LD=S.ld||'triangle', LV=LDV[LD]||1;
   const fighting=(game.state==='fight'||game.state==='intro'||game.state==='rend');
   const hot=fighting&&((game.pw===rules.win-1&&game.ew===rules.win-1)||(LOC&&OPP&&(LOC.hp<30||OPP.hp<30))||(game.mode==='br'&&AF.filter(f=>!f.dead).length<=2));
   const bpm=fighting?S.bpm*(hot?1.14:1):S.bpm*0.6, stepMs=60000/bpm/4;
@@ -3487,7 +3492,7 @@ muteBtn.addEventListener('click',()=>{ muted=!muted; audioInit(); if(master)mast
 window.addEventListener('keydown',e=>{ if(e.code==='Escape'&&(game.state==='fight'||game.state==='intro'))leaveOnline(); });
 
 P=new Fighter('P','nagi',0); E=new Fighter('E','onimaru',1); FS=[P,E,new Fighter('F3','mio',2),new Fighter('F4','kage',3)]; for(let i=4;i<10;i++)FS.push(new Fighter('N'+i,'nagi',i)); AF=[P,E]; LOC=P; OPP=E;
-try{ atmInit(); audInit(); tzInit(); bpInit(); camPtrInit(); }catch(e){}
+try{ atmInit(); audInit(); msInit(); tzInit(); bpInit(); camPtrInit(); }catch(e){}
 showMenu();
 if(!FB_CONFIG)$('gate').hidden=true; else { try{ fbInit(); }catch(e){} }
 $('loading').style.display='none';
